@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+
+## [0.3.0] - 2026-12-28
 ### Added
 - **Pure-Python Native Image Decoder Layer + Image Batches 1–5 (`0` → `30` image decoders, zero deps)**:
   - Added `src/garex/backends/native/image_base.py` (`ImageMeta`, `DecodedImage`, strict `16384×16384` / 64 MP guards, stdlib-only PNG encoder `encode_png`, pixel helpers `bgra_to_rgba`/`bgr_to_rgb`/`bgr555_to_rgb`/`bgr565_to_rgb`/`flip_rows`/`apply_palette_indexed`, and deduplicated auto-discovery registry `@register_image_decoder`).

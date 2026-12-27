@@ -25,7 +25,7 @@
   <p align="center">
     <strong>A modern, high-performance visual novel archive extractor, browser, and repacker.</strong>
     <br />
-    <strong>38 pure-Python native handlers</strong> (zero deps) &middot; <strong>831 total formats</strong> via universal bridge
+    <strong>42 pure-Python native handlers</strong> (zero deps) &middot; <strong>831 total formats</strong> via universal bridge
     <br />
     <br />
     <a href="docs/ENGINE_STATUS.md"><strong>Explore Supported Engines »</strong></a>
@@ -203,17 +203,17 @@ garex.replace_entries(
 
 ## Native Python Progress
 
-Current pure-Python cross-platform porting status from [`docs/FORMAT_TRACKER.md`](docs/FORMAT_TRACKER.md) (**v0.2.0**):
+Current pure-Python cross-platform porting status from [`docs/FORMAT_TRACKER.md`](docs/FORMAT_TRACKER.md) (**v0.2.1**):
 
 | Category | Total | Native (Pure Python) | Left on Bridge | Progress |
 | :--- | :---: | :---: | :---: | :---: |
-| **Archive Containers** | **466** | **39** *(38 canonical handlers)* | **427** | **8.4%** |
+| **Archive Containers** | **466** | **42** *(42 canonical handlers + `SIGLUS/PCK`)* | **424** | **9.0%** |
 | **Image Decoders** | **293** | 0 | 293 | 0.0% |
 | **Audio Decoders** | **63** | 0 | 63 | 0.0% |
 | **Script Decoders** | **9** | 0 | 9 | 0.0% |
-| **Total Catalog** | **831** | **39** | **792** | **4.7%** |
+| **Total Catalog** | **831** | **42** | **789** | **5.1%** |
 
-> ✅ **All mainstream visual novel archive engines are already 100% native Python** with **250 passing tests** and zero runtime dependencies (`dependencies = []`).
+> ✅ **All mainstream visual novel archive engines are already 100% native Python** with **279+ passing tests** and zero runtime dependencies (`dependencies = []`).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -254,6 +254,10 @@ GarEx combines native pure-Python format decoders with a universal bridge to cov
 | **Silky's** | `ARC/AI6WIN`, `ARC/AZURITE`, `IFL` | `.arc`, `.ifl` | Native (Pure Python) | AI6WIN, Azurite & IFL archives |
 | **Abel (ADVEngine)** | `ARC/ADVENGINE` | *(no ext)* | Native (Pure Python) | Abel ADVEngine archives |
 | **Kogado** | `ARC/KOGADO` | `.arc` | Native (Pure Python) | Kogado resource archives |
+| **LiveMaker** | `DAT/vf` | `.dat`, `.ext`, `.exe` | Native (Pure Python) | LiveMaker archives (raw/zlib/scrambled) |
+| **AdvHD / WillPlus** | `ARC/WillV2` | `.arc`, `.ar2` | Native (Pure Python) | AdvHD `Rio.arc` & Pulltop v2 archives |
+| **QLIE** | `PACK/QLIE` | `.pack` | Native (Pure Python) | QLIE v1/v2 & `1PC\xff` (v3+ key boundary) |
+| **SiglusEngine** | `SIGLUS/PCK` | `.pck` | Native (Pure Python) | Unencrypted `Scene.pck` (extra key boundary) |
 | **Marmalade / Entis** | `NOA` | `.noa` | Bridge | *Entis GLS* visual novel catalog |
 | **800+ Commercial Engines** | *Various* | *Various* | Bridge | Nitro+, Leaf/Aquaplus, Key/VisualArt's, Innocent Grey |
 

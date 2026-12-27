@@ -18,7 +18,7 @@ def test_cli_version_flag():
         env=env,
     )
     assert result.returncode == 0
-    assert "garex 0.2.0" in result.stdout
+    assert "garex 0.2.1" in result.stdout
 
 
 def test_cli_help_flag():

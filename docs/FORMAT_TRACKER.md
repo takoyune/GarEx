@@ -69,7 +69,7 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `ARC/Tactics/2` | archive | arc | `GameRes.Formats.Tactics.Arc2Opener` | yes | - | - | bridge | Tactics archive file |
 | `ARC/UF01` | archive | arc | `GameRes.Formats.Kaguya.UfOpener` | yes | - | - | bridge | Atelier Kaguya resource archive |
 | `ARC/Will` | archive | arc | `GameRes.Formats.Will.ArcOpener` | yes | - | yes | native | Will Co. game engine resource archive |
-| `ARC/WillV2` | archive | arc, ar2 | `GameRes.Formats.Will.Arc2Opener` | yes | - | yes | bridge | Will Co. game engine resource archive v2 |
+| `ARC/WillV2` | archive | arc, ar2 | `GameRes.Formats.Will.Arc2Opener` | yes | - | yes | native | Will Co. / AdvHD resource archive v2 |
 | `ARC/Xuse` | archive | arc, xarc | `GameRes.Formats.Xuse.ArcOpener` | yes | - | - | bridge | Xuse/Eternal resource archive |
 | `ARC/ZENOS` | archive | arc | `GameRes.Formats.Rpm.ZenosOpener` | yes | - | - | bridge | Zenos resource archive |
 | `ARC/noncolor` | archive | dat | `GameRes.Formats.NonColor.DatOpener` | yes | - | - | bridge | 'non color' resource archive |
@@ -190,7 +190,7 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `DAT/YOX` | archive | dat | `GameRes.Formats.Yox.DatOpener` | yes | - | - | bridge | YOX ADV+++ engine resource archive |
 | `DAT/YaneSDK` | archive | dat | `GameRes.Formats.YaneSDK.PakOpener` | yes | - | - | bridge | YaneSDK engine resource archive |
 | `DAT/hibiki` | archive | dat | `GameRes.Formats.YaneSDK.HDatOpener` | yes | - | - | bridge | YaneSDK engine resource archive |
-| `DAT/vf` | archive | dat, exe | `GameRes.Formats.LiveMaker.VffOpener` | yes | - | - | bridge | LiveMaker resource archive |
+| `DAT/vf` | archive | dat, exe | `GameRes.Formats.LiveMaker.VffOpener` | yes | - | - | native | LiveMaker resource archive |
 | `DAT/yanepack` | archive | , dat | `GameRes.Formats.Parsley.CgOpener` | yes | - | - | bridge | YaneSDK resouce archive |
 | `DATA/UCOM` | archive |  | `GameRes.Formats.Ucom.DataOpener` | yes | - | - | bridge | For/Ucom scripts archive |
 | `DDP2` | archive | dat | `GameRes.Formats.DDSystem.Ddp2Opener` | yes | - | - | bridge | DDSystem engine resource archive |
@@ -340,7 +340,7 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `PACK/CDPA` | archive |  | `GameRes.Formats.Cdpa.PackOpener` | yes | - | - | bridge | CDPA resource archive |
 | `PACK/DX` | archive | pak | `GameRes.Formats.BlackRainbow.PackOpener` | yes | - | - | bridge | DX engine resource archive |
 | `PACK/Irrlicht` | archive | pack | `GameRes.Formats.Irrlicht.PackOpener` | yes | - | - | bridge | Irrlicht engine audio archive |
-| `PACK/QLIE` | archive | pack | `GameRes.Formats.Qlie.PackOpener` | yes | - | - | bridge | QLIE engine resource archive |
+| `PACK/QLIE` | archive | pack | `GameRes.Formats.Qlie.PackOpener` | yes | - | - | native | QLIE engine resource archive |
 | `PACK2/Palette` | archive | pak | `GameRes.Formats.Palette.Pak2Opener` | yes | - | - | bridge | Palette resource archive |
 | `PACKDAT` | archive | pak, dat | `GameRes.Formats.SystemEpsylon.PakOpener` | yes | - | - | bridge | SYSTEM-ε resource archive |
 | `PAK/ABOGADO` | archive | pak | `GameRes.Formats.Abogado.PakOpener` | yes | - | - | bridge | AbogadoPowers resource archive |

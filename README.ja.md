@@ -22,7 +22,7 @@
   <p align="center">
     <strong>モダンで高速なビジュアルノベル向けアーカイブ展開・閲覧・リパックライブラリ & CLI</strong>
     <br />
-    <strong>38 個の純 Python ネイティブハンドラ</strong>（外部依存ゼロ） &middot; ユニバーサルブリッジ経由で <strong>全 831 フォーマット</strong> に対応
+    <strong>42 個の純 Python ネイティブハンドラ</strong>（外部依存ゼロ） &middot; ユニバーサルブリッジ経由で <strong>全 831 フォーマット</strong> に対応
     <br />
     <br />
     <a href="docs/ENGINE_STATUS.md"><strong>対応エンジン一覧を見る »</strong></a>
@@ -112,15 +112,15 @@ garex.replace_entries(
 
 ## 純 Python 移植の進捗状況
 
-[`docs/FORMAT_TRACKER.md`](docs/FORMAT_TRACKER.md) に基づく現在の対応状況（**v0.2.0**）:
+[`docs/FORMAT_TRACKER.md`](docs/FORMAT_TRACKER.md) に基づく現在の対応状況（**v0.2.1**）:
 
 | カテゴリ | 合計 | ネイティブ（純 Python） | ブリッジ残り | 進捗率 |
 | :--- | :---: | :---: | :---: | :---: |
-| **アーカイブ** | **466** | **39** *（重複なし 38 ハンドラ）* | **427** | **8.4%** |
+| **アーカイブ** | **466** | **42** *（42 ハンドラ、`SIGLUS/PCK` 含む）* | **424** | **9.0%** |
 | **画像デコーダ** | **293** | 0 | 293 | 0.0% |
 | **音声デコーダ** | **63** | 0 | 63 | 0.0% |
 | **スクリプト** | **9** | 0 | 9 | 0.0% |
-| **合計** | **831** | **39** | **792** | **4.7%** |
+| **合計** | **831** | **42** | **789** | **5.1%** |
 
 > 主要な商用エンジン（Ren'Py、KiriKiri XP3、CatSystem2、NScripter、YU-RIS、AliceSoft S3/S4、CIRCUS、NekoSDK、Majiro、BGI/Ethornell、Will Co.、Caramel BOX、FVP、Valkyria、FFA、LiLiM、Yuka、Eushully、Nitro+ MAGI/NPP、MAGES.、RealLive OVK、Leaf KCAP/LAC/A、Silky's AI6WIN/Azurite/IFL/MFG、Abel FPK/ADVEngine、Kogado）はすべて純 Python に対応済みです。
 

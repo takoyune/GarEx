@@ -40,6 +40,10 @@ These formats run with **zero external dependencies** across Windows, Linux, mac
 | **Silky's (AI6WIN / Azurite / IFL)** | `ARC/AI6WIN`, `ARC/AZURITE`, `IFL` | `.arc`, `.ifl` | ✅ | ✅ | Planned | AI6WIN, Azurite & Silky's IFL visual novel archives |
 | **Abel (ADVEngine)** | `ARC/ADVENGINE` | *(no ext)* | ✅ | ✅ | Planned | Abel ADVEngine archives (`.acd` / `.cmp`) |
 | **Kogado** | `ARC/KOGADO` | `.arc` | ✅ | ✅ | Planned | Kogado engine `.arc` archives |
+| **LiveMaker** | `DAT/vf` | `.dat`, `.ext`, `.exe` | ✅ | ✅ | Planned | LiveMaker resource archives (raw/zlib/scrambled) |
+| **AdvHD / WillPlus** | `ARC/WillV2` | `.arc`, `.ar2` | ✅ | ✅ | ✅ | AdvHD `Rio.arc` & Pulltop v2 archives (UTF-16LE, `.ws2`/`.psp`) |
+| **QLIE** | `PACK/QLIE` | `.pack` | ✅ | ✅ | Planned | QLIE v1/v2 & `1PC\xff`; encrypted v3+/`key.fkey` raises `EncryptedArchiveError` |
+| **SiglusEngine** | `SIGLUS/PCK` | `.pck` | ✅ | ✅ | Planned | Unencrypted `Scene.pck`; `extra_key_use != 0` raises `EncryptedArchiveError` |
 
 ---
 

@@ -74,13 +74,16 @@ class TestNativeBuriko:
         assert (dest_native / "script.txt").read_text(encoding="utf-8") == "Ethornell Buriko script scenario data!"
         assert (dest_native / "sound.wav").read_bytes() == b"RIFF" + bytes(range(64)) * 8
 
-        # Read back with bridge backend to ensure upstream GARbro compatibility
-        bridge_arc = garex.open_archive(arc_path, backend="bridge")
-        assert bridge_arc.format == "BURIKO ARC"
-        dest_bridge = tmp_path / "extracted_bridge"
-        bridge_arc.extract_all(dest_bridge)
-        assert (dest_bridge / "script.txt").read_text(encoding="utf-8") == "Ethornell Buriko script scenario data!"
-        assert (dest_bridge / "sound.wav").read_bytes() == b"RIFF" + bytes(range(64)) * 8
+        # Read back with bridge backend when available to ensure upstream GARbro compatibility
+        from garex.backends.router import get_bridge_backend
+
+        if get_bridge_backend() is not None:
+            bridge_arc = garex.open_archive(arc_path, backend="bridge")
+            assert bridge_arc.format == "BURIKO ARC"
+            dest_bridge = tmp_path / "extracted_bridge"
+            bridge_arc.extract_all(dest_bridge)
+            assert (dest_bridge / "script.txt").read_text(encoding="utf-8") == "Ethornell Buriko script scenario data!"
+            assert (dest_bridge / "sound.wav").read_bytes() == b"RIFF" + bytes(range(64)) * 8
 
     def test_real_commercial_buriko_differential(self):
         """Test byte-for-byte SHA256 parity against upstream GARbro on commercial Buriko archives."""

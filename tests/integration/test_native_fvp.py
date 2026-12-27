@@ -65,12 +65,15 @@ class TestNativeFvp:
         assert (dest_dir / "script.c").read_bytes() == (src_dir / "script.c").read_bytes()
         assert (dest_dir / "voice.wav").read_bytes() == (src_dir / "voice.wav").read_bytes()
 
-        # Bridge verification
-        bridge_arc = garex.open_archive(arc_path, backend="bridge")
-        assert bridge_arc.format == "BIN/ACPXPK"
-        b_dest = tmp_path / "bridge_out"
-        bridge_arc.extract_all(b_dest)
-        assert (b_dest / "script.c").read_bytes() == (src_dir / "script.c").read_bytes()
+        # Bridge verification (when bridge assemblies are available)
+        from garex.backends.router import get_bridge_backend
+
+        if get_bridge_backend() is not None:
+            bridge_arc = garex.open_archive(arc_path, backend="bridge")
+            assert bridge_arc.format == "BIN/ACPXPK"
+            b_dest = tmp_path / "bridge_out"
+            bridge_arc.extract_all(b_dest)
+            assert (b_dest / "script.c").read_bytes() == (src_dir / "script.c").read_bytes()
 
     @pytest.mark.commercial
     def test_commercial_jforget_bin(self, fvp_format: FvpBinFormat):

@@ -1,0 +1,97 @@
+name: Bug Report
+description: Report a bug, crash, extraction mismatch, or incorrect format detection in GarEx.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please fill in as much detail as possible so we can reproduce and fix it quickly.
+        **Note:** Do **not** upload copyrighted game archives or private decryption keys.
+
+  - type: input
+    id: game_title
+    attributes:
+      label: Visual Novel / Game Title
+      description: Which visual novel or game did you test?
+      placeholder: "e.g., Fate/stay night, Clannad, D.C. ~Da Capo~"
+    validations:
+      required: true
+
+  - type: input
+    id: archive_file
+    attributes:
+      label: Archive Filename & Extension
+      description: Exact filename, extension, and approximate size.
+      placeholder: "e.g., data.xp3 (120 MB), Scene.pck (4.2 MB)"
+    validations:
+      required: true
+
+  - type: input
+    id: format_tag
+    attributes:
+      label: Engine / Format Tag (if known)
+      placeholder: "e.g., XP3, INT, DAT/vf, ARC/WillV2, PACK/QLIE"
+    validations:
+      required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: GarEx & Python Version
+      description: Run `garex --version` and `python --version`.
+      placeholder: "e.g., garex 0.2.1, Python 3.12"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows
+        - Linux
+        - macOS
+        - Steam Deck / Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: backend
+    attributes:
+      label: Backend Mode
+      options:
+        - auto
+        - native
+        - bridge
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce & Command / Code Snippet
+      description: Paste the exact CLI command (try `garex probe <file> --json`) or Python snippet.
+      render: shell
+      placeholder: |
+        garex probe game.xp3 --json
+        garex extract game.xp3 -o ./out/
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual_output
+    attributes:
+      label: Error Message / Actual Output
+      description: Paste the full error message or JSON output.
+      render: text
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Legal & Safety Check
+      options:
+        - label: I have NOT uploaded copyrighted game files or decryption keys.
+          required: true

@@ -22,7 +22,7 @@
   <p align="center">
     <strong>现代、高性能的视觉小说封包浏览、解包与重打包库及 CLI 工具</strong>
     <br />
-    <strong>38 个纯 Python 原生处理器</strong>（零外部依赖） &middot; 通过通用桥接支持 <strong>全部 831 种格式</strong>
+    <strong>42 个纯 Python 原生处理器</strong>（零外部依赖） &middot; 通过通用桥接支持 <strong>全部 831 种格式</strong>
     <br />
     <br />
     <a href="docs/ENGINE_STATUS.md"><strong>查看支持引擎列表 »</strong></a>
@@ -112,15 +112,15 @@ garex.replace_entries(
 
 ## 纯 Python 移植进度
 
-基于 [`docs/FORMAT_TRACKER.md`](docs/FORMAT_TRACKER.md) 的实时统计（**v0.2.0**）：
+基于 [`docs/FORMAT_TRACKER.md`](docs/FORMAT_TRACKER.md) 的实时统计（**v0.2.1**）：
 
 | 类别 | 总计 | 原生（纯 Python） | 剩余桥接 | 进度 |
 | :--- | :---: | :---: | :---: | :---: |
-| **封包容器** | **466** | **39** *（去重后 38 个处理器）* | **427** | **8.4%** |
+| **封包容器** | **466** | **42** *（42 个处理器，含 `SIGLUS/PCK`）* | **424** | **9.0%** |
 | **图像解码** | **293** | 0 | 293 | 0.0% |
 | **音频解码** | **63** | 0 | 63 | 0.0% |
 | **脚本解析** | **9** | 0 | 9 | 0.0% |
-| **总计** | **831** | **39** | **792** | **4.7%** |
+| **总计** | **831** | **42** | **789** | **5.1%** |
 
 > 主流商业视觉小说引擎（Ren'Py、KiriKiri XP3、CatSystem2、NScripter、YU-RIS、AliceSoft S3/S4、CIRCUS、NekoSDK、Majiro、BGI/Ethornell、Will Co.、Caramel BOX、FVP、Valkyria、FFA、LiLiM、Yuka、Eushully、Nitro+ MAGI/NPP、MAGES.、RealLive OVK、Leaf KCAP/LAC/A、Silky's AI6WIN/Azurite/IFL/MFG、Abel FPK/ADVEngine、Kogado）均已实现纯 Python 原生支持。
 

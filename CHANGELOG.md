@@ -1,6 +1,19 @@
 # Changelog
 
 ## [Unreleased]
+
+## [0.2.1] - 2026-12-28
+### Added
+- **Native LiveMaker `DAT/vf` Decoder** (`src/garex/backends/native/formats/livemaker_vf.py`, `docs/formats/DAT_VF.md`):
+  - Full pure-Python `TpRandom`, `TpScramble`, `ReshuffleStream`, `safe_zlib_decompress()`, all 4 flag modes (raw/packed/scrambled/both), companion `.ext` index, and PE overlay `.exe` support (7 tests passing, live bridge SHA-256 parity verified).
+- **Native AdvHD / WillPlus `ARC/WillV2` (`Rio.arc`) Decoder & Creator** (`src/garex/backends/native/formats/will_v2.py`, `docs/formats/ARC_WILLV2.md`):
+  - UTF-16LE filenames, `ROR(2)`/`ROL(2)` `.ws2`/`.json` script rotation, bounded `.psp` decompression, `can_write = True`, declarative aliases `WILLV2`, `ADVHD`, `RIO` (7 tests passing, live bridge SHA-256 parity verified).
+- **Native QLIE `PACK/QLIE` Decoder** (`src/garex/backends/native/formats/qlie.py`, `docs/formats/PACK_QLIE.md`):
+  - `FilePackVerX.Y` tail header parsing, unencrypted v1/v2 extraction, bounded `1PC\xff` decompression, and honest `EncryptedArchiveError` for v3+/`key.fkey` encrypted archives (9 tests passing).
+- **Native SiglusEngine `SIGLUS/PCK` (`Scene.pck`) Reader** (`src/garex/backends/native/formats/siglus_pck.py`, `docs/formats/SIGLUS_PCK.md`):
+  - Standard unencrypted `Scene.pck` UTF-16LE `.ss` scene listing & extraction, strict non-collision with `PCK/CIRCUS`, and honest `EncryptedArchiveError` when `extra_key_use != 0` (6 tests passing).
+- Bumped version to `0.2.1` in `pyproject.toml` and `src/garex/__init__.py`.
+
 ### Fixed
 - Guarded optional `backend="bridge"` round-trip checks in `test_native_{ald,buriko,fvp,majiro,nekopack4,valkyria}.py` with `get_bridge_backend() is not None` so Linux CI (no Windows C# bridge) passes cleanly.
 

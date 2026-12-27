@@ -1,6 +1,11 @@
 # Changelog
 
 ## [Unreleased]
+### Added
+- Added structured GitHub Issue Forms under `.github/ISSUE_TEMPLATE/`:
+  - `bug_report.yml` (visual novel title, archive filename, format tag, GarEx/Python version, OS, backend, repro/output, legal safety checkbox).
+  - `format_request.yml` (game/studio, engine, archive + companion files, optional hex header snippet, encryption status, use case, legal safety checkbox).
+  - `config.yml` (links to `ENGINE_STATUS.md`, `FORMAT_TRACKER.md`, and `CONTRIBUTING.md`).
 
 ## [0.2.1] - 2026-12-28
 ### Added

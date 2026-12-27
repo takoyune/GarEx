@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Supported Engines Guide
+    url: https://github.com/takoyune/GarEx/blob/main/docs/ENGINE_STATUS.md
+    about: Check which visual novel engines are already supported natively in pure Python or via the bridge.
+  - name: Complete Format Tracker (831 Formats)
+    url: https://github.com/takoyune/GarEx/blob/main/docs/FORMAT_TRACKER.md
+    about: Search the full catalog of supported archive, image, audio, and script formats.
+  - name: Contributing Guide
+    url: https://github.com/takoyune/GarEx/blob/main/docs/CONTRIBUTING.md
+    about: Learn how to port a new format to pure Python and run differential tests.

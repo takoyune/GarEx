@@ -1,0 +1,79 @@
+name: Format / Engine Request
+description: Request pure-Python native support for a visual novel archive, image, audio, or script format.
+title: "[Format]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Requesting native pure-Python support for a visual novel format?
+        Providing the header bytes and companion file list helps us implement it quickly — **please do NOT upload full copyrighted archives or game keys.**
+
+  - type: input
+    id: game_title
+    attributes:
+      label: Visual Novel / Game Title & Developer
+      placeholder: "e.g., Game Name (Studio Name)"
+    validations:
+      required: true
+
+  - type: input
+    id: engine_name
+    attributes:
+      label: Engine Name (if known)
+      placeholder: "e.g., Wolf RPG, RPG Maker RGSS, Entis GLS, TanukiSoft"
+    validations:
+      required: false
+
+  - type: textarea
+    id: files_info
+    attributes:
+      label: Archive Filename(s), Extension(s), & File Sizes
+      description: List the main archive(s) and any companion index files (e.g. `.lst`, `.ext`, `.ini`, `key.fkey`).
+      placeholder: |
+        data.wolf (85 MB)
+        BasicData/ (folder)
+    validations:
+      required: true
+
+  - type: textarea
+    id: header_hex
+    attributes:
+      label: First 32–64 Bytes (Hex Header, optional)
+      description: Safe metadata snippet to help identify the exact format variant/version.
+      render: text
+      placeholder: "e.g., 58 50 33 0D 0A 20 0A 1A 8B 67 01 ..."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: encrypted
+    attributes:
+      label: Is the Archive Encrypted?
+      options:
+        - Unknown
+        - No (unencrypted)
+        - Yes (standard/fixed obfuscation)
+        - Yes (per-game key / key file required)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: use_case
+    attributes:
+      label: Primary Use Case
+      options:
+        - Extraction (Read-Only)
+        - In-Memory Reading (Translation / AI Agent)
+        - Repack / Archive Creation
+        - Image / Audio Conversion
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Legal & Safety Check
+      options:
+        - label: I have NOT uploaded copyrighted game archives or private decryption keys.
+          required: true

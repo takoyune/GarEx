@@ -25,7 +25,7 @@
   <p align="center">
     <strong>A modern, high-performance visual novel archive extractor, browser, and repacker.</strong>
     <br />
-    <strong>42 pure-Python native handlers</strong> (zero deps) &middot; <strong>831 total formats</strong> via universal bridge
+    <strong>138 pure-Python native handlers</strong> (108 archives &middot; 30 images, zero deps) &middot; <strong>831 total formats</strong> via universal bridge
     <br />
     <br />
     <a href="docs/ENGINE_STATUS.md"><strong>Explore Supported Engines »</strong></a>
@@ -203,17 +203,17 @@ garex.replace_entries(
 
 ## Native Python Progress
 
-Current pure-Python cross-platform porting status from [`docs/FORMAT_TRACKER.md`](docs/FORMAT_TRACKER.md) (**v0.2.1**):
+Current pure-Python cross-platform porting status from [`docs/FORMAT_TRACKER.md`](docs/FORMAT_TRACKER.md):
 
 | Category | Total | Native (Pure Python) | Left on Bridge | Progress |
 | :--- | :---: | :---: | :---: | :---: |
-| **Archive Containers** | **466** | **42** *(42 canonical handlers + `SIGLUS/PCK`)* | **424** | **9.0%** |
-| **Image Decoders** | **293** | 0 | 293 | 0.0% |
+| **Archive Containers** | **466** | **108** *(108 canonical handlers)* | **358** | **23.2%** |
+| **Image Decoders** | **293** | **30** *(stdlib PNG output)* | **263** | **10.2%** |
 | **Audio Decoders** | **63** | 0 | 63 | 0.0% |
 | **Script Decoders** | **9** | 0 | 9 | 0.0% |
-| **Total Catalog** | **831** | **42** | **789** | **5.1%** |
+| **Total Catalog** | **831** | **138** | **693** | **16.6%** |
 
-> ✅ **All mainstream visual novel archive engines are already 100% native Python** with **279+ passing tests** and zero runtime dependencies (`dependencies = []`).
+> ✅ **108 archive handlers + 30 image decoders run 100% natively in pure Python** with zero runtime dependencies (`dependencies = []`).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -221,7 +221,7 @@ Current pure-Python cross-platform porting status from [`docs/FORMAT_TRACKER.md`
 
 ## Supported Engines
 
-GarEx combines native pure-Python format decoders with a universal bridge to cover both modern and classic visual novel engines:
+GarEx combines **108 pure-Python native archive handlers** with a universal bridge to cover both modern and classic visual novel engines. Below are the most popular flagship engines:
 
 | Engine | Format Tag | Primary Ext | Status | Prominent Visual Novels |
 | :--- | :--- | :---: | :---: | :--- |
@@ -230,36 +230,18 @@ GarEx combines native pure-Python format decoders with a universal bridge to cov
 | **CatSystem2** | `INT` | `.int` | Native (Pure Python) | *Grisaia no Kajitsu*, *Chrono Clock*, Frontwing games |
 | **NScripter** | `SAR` / `NSA` | `.sar`, `.nsa` | Native (Pure Python) | *Higurashi When They Cry*, *Umineko*, *Narcissu* |
 | **YU-RIS** | `YPF` | `.ypf` | Native (Pure Python) | *G Senjou no Maou*, CLOCKUP visual novels |
-| **AliceSoft (System 3)** | `ALD` | `.ald` | Native (Pure Python) | *Rance* series, *Toushin Toshi II*, *Galzoo Island* |
-| **AliceSoft (System 4)** | `AFA` | `.afa` | Native (Pure Python) | *Rance* series, *Evenicle*, *Galzoo Island* |
+| **AliceSoft (System 3 / 4)** | `ALD`, `AFA` | `.ald`, `.afa` | Native (Pure Python) | *Rance* series, *Evenicle*, *Galzoo Island* |
 | **CIRCUS** | `PCK` | `.pck`, `.dat` | Native (Pure Python) | *D.C. ~Da Capo~* series |
-| **Waffle / NekoSDK** | `NEKOPACK/4` | `.pak` | Native (Pure Python) | *Maid to Majutsushi*, Waffle visual novels |
 | **Majiro** | `MAJIRO` | `.arc` | Native (Pure Python) | *Kara no Shoujo*, *Flowers*, Innocent Grey |
 | **BGI / Ethornell** | `BURIKO ARC` | `.arc` | Native (Pure Python) | *Fortune Arterial*, *Tayutama*, August, Lump of Sugar |
-| **Will Co.** | `ARC/Will` | `.arc` | Native (Pure Python) | *Sincere*, Tactics / Nexton, *One ~Kagayaku Kisetsu e~* |
-| **Caramel BOX** | `ARC3` | `.bin`, `.ar3`, `.ac3` | Native (Pure Python) | *Otome wa Boku ni Koishiteru*, *Alicematic*, *Blue Blaster* |
-| **Favorite View Point (FVP)** | `BIN/ACPXPK` | `.bin` | Native (Pure Python) | *Wasurenagusa ~Forget-me-Not~*, Unison Shift, Favorite |
-| **Valkyria** | `DAT/VALKYRIA` | `.dat` | Native (Pure Python) | *Valkyria* visual novels |
-| **FFA System** | `FFA/DAT`, `FFA/JDAT`, `FFA/ARC` | `.dat`, `.lst`, `.arc` | Native (Pure Python) | *X2: Wandering Galaxy* (*X2WIN*), Black Package games |
-| **LiLiM / Le.Chocolat** | `AOS`, `AOSv2` | `.aos` | Native (Pure Python) | LiLiM and Le.Chocolat visual novels |
-| **Yuka Script** | `YKC` | `.ykc`, `.dat` | Native (Pure Python) | Yuka script engine visual novels |
-| **MAGES. / 5pb.** | `MPK/MAGES` | `.mpk` | Native (Pure Python) | MAGES. resource archives |
-| **RealLive (Voice)** | `OVK` | `.ovk`, `.nwk` | Native (Pure Python) | *Clannad*, *Air*, *Kanon* voice archives |
-| **Silky's** | `MFG` | `.mfg`, `.mfm`, `.mfs` | Native (Pure Python) | Silky's `ALPF` resource archives |
-| **Abel** | `DAT/FPK` | `.dat` | Native (Pure Python) | Abel `FPK\0` resource archives |
-| **Nitro+ / MAGI** | `PAK/MAGI` | `.pak` | Native (Pure Python) | Nitro+ MAGI v3/v4 archives |
-| **Eushully** | `ALF` | `.alf` | Native (Pure Python) | *Kamidori Alchemy Meister*, AGE Engine |
-| **Nitro+ (NPP)** | `NPP` | `.npp` | Native (Pure Python) | Nitro+ LZSS resource archives |
-| **Leaf / Aquaplus** | `PAK/KCAP`, `LAC`, `PAK/LAC`, `A/Leaf` | `.pak`, `.lac`, `.a` | Native (Pure Python) | Leaf KCAP, LAC & `.a` resource archives |
-| **Silky's** | `ARC/AI6WIN`, `ARC/AZURITE`, `IFL` | `.arc`, `.ifl` | Native (Pure Python) | AI6WIN, Azurite & IFL archives |
-| **Abel (ADVEngine)** | `ARC/ADVENGINE` | *(no ext)* | Native (Pure Python) | Abel ADVEngine archives |
-| **Kogado** | `ARC/KOGADO` | `.arc` | Native (Pure Python) | Kogado resource archives |
+| **Will Co. / AdvHD** | `ARC/Will`, `ARC/WillV2` | `.arc`, `.ar2` | Native (Pure Python) | *Sincere*, Pulltop v2, *One ~Kagayaku Kisetsu e~* |
 | **LiveMaker** | `DAT/vf` | `.dat`, `.ext`, `.exe` | Native (Pure Python) | LiveMaker archives (raw/zlib/scrambled) |
-| **AdvHD / WillPlus** | `ARC/WillV2` | `.arc`, `.ar2` | Native (Pure Python) | AdvHD `Rio.arc` & Pulltop v2 archives |
 | **QLIE** | `PACK/QLIE` | `.pack` | Native (Pure Python) | QLIE v1/v2 & `1PC\xff` (v3+ key boundary) |
 | **SiglusEngine** | `SIGLUS/PCK` | `.pck` | Native (Pure Python) | Unencrypted `Scene.pck` (extra key boundary) |
-| **Marmalade / Entis** | `NOA` | `.noa` | Bridge | *Entis GLS* visual novel catalog |
-| **800+ Commercial Engines** | *Various* | *Various* | Bridge | Nitro+, Leaf/Aquaplus, Key/VisualArt's, Innocent Grey |
+| **Eushully** | `ALF` | `.alf` | Native (Pure Python) | *Kamidori Alchemy Meister*, AGE Engine |
+| **Nitro+ / MAGES.** | `PAK/MAGI`, `NPP`, `MPK/MAGES` | `.pak`, `.npp`, `.mpk` | Native (Pure Python) | Nitro+ & MAGES. resource archives |
+| **90+ more native handlers** | *Various* | *Various* | Native (Pure Python) | See [`docs/ENGINE_STATUS.md`](docs/ENGINE_STATUS.md) & [`docs/FORMAT_TRACKER.md`](docs/FORMAT_TRACKER.md) |
+| **700+ commercial formats** | *Various* | *Various* | Bridge | Image/audio decoders & remaining archives on Windows/Wine |
 
 > 📖 **Full Catalog**: See [**`docs/ENGINE_STATUS.md`**](docs/ENGINE_STATUS.md) for game engine details and [**`docs/FORMAT_TRACKER.md`**](docs/FORMAT_TRACKER.md) for the complete list of 831 supported formats.
 > 

@@ -45,6 +45,22 @@ These formats run with **zero external dependencies** across Windows, Linux, mac
 | **QLIE** | `PACK/QLIE` | `.pack` | ✅ | ✅ | Planned | QLIE v1/v2 & `1PC\xff`; encrypted v3+/`key.fkey` raises `EncryptedArchiveError` |
 | **SiglusEngine** | `SIGLUS/PCK` | `.pck` | ✅ | ✅ | Planned | Unencrypted `Scene.pck`; `extra_key_use != 0` raises `EncryptedArchiveError` |
 
+### Additional Pure-Python Native Handlers (66 Added — 108 / 466 Archives Total)
+
+Batches 3–13 added 66 more zero-dependency pure-Python archive handlers (reaching **108 / 466 archives = 23.2%**; **108 / 831 total formats = 13.0%**). See [docs/FORMAT_TRACKER.md](FORMAT_TRACKER.md) for the authoritative per-format list and `docs/formats/*.md` for each specification:
+
+- **Batch 3 (6)**: `PAC/SHA`, `MIF`, `VSD/AI5WIN`, `MRG/mrg0`, `GSD`, `ALK`
+- **Batch 4 (6, read/write)**: `PACK/CDPA`, `ARC/ARC1`, `MJA`, `DAT/ACHV`, `GPK2`, `TEX/LEAF`
+- **Batch 5 (6, read/write)**: `FPK/MFWY`, `BSC`, `CFP/CAPYBARA`, `CCF`, `WVX`, `AFS`
+- **Batch 6 (6, read/write)**: `GLNK/MIRIS`, `DAT/CHERRY`, `DAT/CLS`, `MBF`, `VPK1`, `CRM`
+- **Batch 7 (6)**: `AAR`, `DAT/YOX`, `PAK/IPAC`, `DAT/TASKFORCE`, `ARCX`, `TLZ`
+- **Batch 8 (6, read/write)**: `PAC/PARSLEY`, `PK/BISHOP`, `IFX`, `ARC/ONE-UP`, `060/POG`, `PAC/LUNA`
+- **Batch 9 (6, read/write)**: `KPC`, `PAK/FilePack`, `SZS`, `PACK2/Palette`, `KAR`, `XPK`
+- **Batch 10 (6, read/write)**: `XARC/XUSE`, `IFP`, `GX`, `GAMEDAT`, `DAT/DJSYSTEM`, `PAC/UMPK`
+- **Batch 11 (6, read/write)**: `BIN/ODIO`, `DAT/ARC2`, `ARCC`, `MAI`, `IGA`, `TTD`
+- **Batch 12 (6, read/write)**: `DAF1`, `WBP`, `PAK/Debonosu`, `BSA`, `DAT/CSPACK`, `FLT`
+- **Batch 13 (6)**: `DAT/LNK2`, `ACV`, `SG/cOBJ`, `CAB/PackDat3`, `DAT/MIK01`, `DAT/BLD`
+
 ---
 
 ## 🏛️ Extended Commercial Engine Catalog (Universal Bridge)

@@ -18,6 +18,12 @@ from garex.backends.native.base import (
     probe_native_format,
 )
 from garex.backends.native.binary import BinaryReader
+from garex.backends.native.image_base import (
+    encode_png,
+    ensure_image_decoders_loaded,
+    list_native_image_decoders,
+    probe_native_image,
+)
 from garex.errors import UnsupportedFormatError
 from garex.models import ArchiveInfo, Entry, FormatInfo
 from garex.security import sanitize_entry_path
@@ -28,9 +34,10 @@ class NativeBackend(BaseBackend):
 
     def __init__(self) -> None:
         ensure_formats_loaded()
+        ensure_image_decoders_loaded()
 
     def probe(self, path: Path) -> dict[str, Any] | None:
-        """Probe the file with native decoders."""
+        """Probe the file with native archive and image decoders."""
         abs_path = Path(path).resolve()
         if not abs_path.is_file():
             return None
@@ -45,6 +52,15 @@ class NativeBackend(BaseBackend):
                     "description": fmt.description,
                     "backend": "native",
                 }
+            img = probe_native_image(reader)
+            if img is not None:
+                return {
+                    "recognized": True,
+                    "format": img.tag,
+                    "kind": img.kind,
+                    "description": img.description,
+                    "backend": "native",
+                }
         return None
 
     def list_entries(self, path: Path) -> tuple[ArchiveInfo, list[Entry]]:
@@ -57,9 +73,10 @@ class NativeBackend(BaseBackend):
             return fmt.list_entries(reader, abs_path)
 
     def supported_formats(self) -> list[FormatInfo]:
-        """Return all formats implemented natively."""
+        """Return all archive and image formats implemented natively."""
         ensure_formats_loaded()
-        return [
+        ensure_image_decoders_loaded()
+        items = [
             FormatInfo(
                 tag=f.tag,
                 kind=f.kind,
@@ -70,6 +87,18 @@ class NativeBackend(BaseBackend):
             )
             for f in list_native_formats()
         ]
+        items.extend(
+            FormatInfo(
+                tag=d.tag,
+                kind=d.kind,
+                description=d.description,
+                extensions=d.extensions,
+                can_create=False,
+                status="native",
+            )
+            for d in list_native_image_decoders()
+        )
+        return items
 
     def read_entry(
         self,
@@ -157,7 +186,33 @@ class NativeBackend(BaseBackend):
         destination: Path,
         format: str = "PNG",
     ) -> dict[str, Any]:
-        raise NotImplementedError("Native standalone image conversion not yet ported")
+        """Convert a native image file to PNG (pure Python, zero dependencies)."""
+        out_fmt = format.upper()
+        if out_fmt != "PNG":
+            raise UnsupportedFormatError(
+                f"Native image conversion currently outputs PNG only (got {format!r})"
+            )
+        abs_path = Path(path).resolve()
+        dest_path = Path(destination).resolve()
+        with BinaryReader.open_file(abs_path) as reader:
+            dec = probe_native_image(reader)
+            if dec is None:
+                raise UnsupportedFormatError(
+                    f"No native image decoder recognized '{abs_path.name}'"
+                )
+            decoded = dec.decode(reader)
+        png_bytes = encode_png(decoded)
+        dest_path.parent.mkdir(parents=True, exist_ok=True)
+        dest_path.write_bytes(png_bytes)
+        return {
+            "source_format": dec.tag,
+            "target_format": "PNG",
+            "width": decoded.width,
+            "height": decoded.height,
+            "mode": decoded.mode,
+            "path": str(dest_path),
+            "bytes": len(png_bytes),
+        }
 
     def convert_audio(
         self,

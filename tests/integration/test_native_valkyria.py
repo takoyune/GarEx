@@ -66,12 +66,15 @@ class TestNativeValkyria:
         assert (dest_dir / "script.txt").read_bytes() == (src_dir / "script.txt").read_bytes()
         assert (dest_dir / "sound.wav").read_bytes() == (src_dir / "sound.wav").read_bytes()
 
-        # Bridge verification
-        bridge_arc = garex.open_archive(arc_path, backend="bridge")
-        assert bridge_arc.format == "DAT/VALKYRIA"
-        b_dest = tmp_path / "bridge_out"
-        bridge_arc.extract_all(b_dest)
-        assert (b_dest / "script.txt").read_bytes() == (src_dir / "script.txt").read_bytes()
+        # Bridge verification (when bridge assemblies are available)
+        from garex.backends.router import get_bridge_backend
+
+        if get_bridge_backend() is not None:
+            bridge_arc = garex.open_archive(arc_path, backend="bridge")
+            assert bridge_arc.format == "DAT/VALKYRIA"
+            b_dest = tmp_path / "bridge_out"
+            bridge_arc.extract_all(b_dest)
+            assert (b_dest / "script.txt").read_bytes() == (src_dir / "script.txt").read_bytes()
 
     @pytest.mark.commercial
     def test_commercial_pack_dat(self, valkyria_format: ValkyriaDatFormat):

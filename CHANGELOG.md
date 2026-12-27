@@ -1,6 +1,9 @@
 # Changelog
 
 ## [Unreleased]
+### Fixed
+- Guarded optional `backend="bridge"` round-trip checks in `test_native_{ald,buriko,fvp,majiro,nekopack4,valkyria}.py` with `get_bridge_backend() is not None` so Linux CI (no Windows C# bridge) passes cleanly.
+
 ### Added
 - **Native Yuka Script Engine YKC Format Decoder & Creator** (`src/garex/backends/native/formats/ykc.py`):
   - 100% pure-Python cross-platform implementation of Yuka Script Engine archives (`.ykc`, `.dat`).

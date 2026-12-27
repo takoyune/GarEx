@@ -75,7 +75,7 @@ def test_convert_image_and_audio_respect_native_backend(tmp_path: Path) -> None:
     aud = tmp_path / "in.ogg"
     aud.write_bytes(b"OggS")
 
-    with pytest.raises(NotImplementedError):
+    with pytest.raises(garex.UnsupportedFormatError):
         garex.convert_image(img, tmp_path / "out.png", backend="native")
 
     with pytest.raises(NotImplementedError):

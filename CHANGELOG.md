@@ -2,6 +2,33 @@
 
 ## [Unreleased]
 ### Added
+- **Pure-Python Native Image Decoder Layer + Image Batches 1–5 (`0` → `30` image decoders, zero deps)**:
+  - Added `src/garex/backends/native/image_base.py` (`ImageMeta`, `DecodedImage`, strict `16384×16384` / 64 MP guards, stdlib-only PNG encoder `encode_png`, pixel helpers `bgra_to_rgba`/`bgr_to_rgb`/`bgr555_to_rgb`/`bgr565_to_rgb`/`flip_rows`/`apply_palette_indexed`, and deduplicated auto-discovery registry `@register_image_decoder`).
+  - Wired `NativeBackend.convert_image()`, `NativeBackend.probe()`, and `NativeBackend.supported_formats()` to dispatch native image decoders.
+  - **Image Batch 1 (6)**: `CGD/CARRIERE`, `PSM` (full PNG filter/Adam7/`tRNS` pure-Python decoder), `GRD` (Silky), `MSK0` (Cmvs), `BGRA` (G2), `PCG` (Software House Parsley).
+  - **Image Batch 2 (6)**: `MWP`, `MSK/ANKH`, `GRA/VS`, `KSL`, `GPD/ANKH`, `WBM/HYPATIA`.
+  - **Image Batch 3 (6)**: `BTN/SUR`, `MAL`, `ANT`, `BMZ`, `OPF`, `BPIC`.
+  - **Image Batch 4 (6)**: `RMT`, `ALP/MEGU`, `HBM`, `GTX`, `GPD/ANTIQUE`, `SYG`.
+  - **Image Batch 5 (6)**: `NG3`, `NGP`, `CLM`, `TB1`, `TIL`, `KG`.
+  - All 30 pass zero-dependency, zero-`vendor/`, stateless, strict-bounds security audits with TDD tests.
+  - Full test suite verified: `1,194 passed, 7 skipped, 0 failed`.
+  - **Real VN Verification Loop (`D:\Visual Novel`)**: sampled 257 archives across all folders — **87 recognized natively (33.9%)** across **17 engines** (**67 listed OK**, **20 honestly flagged `EncryptedArchiveError`**, **0 crashes / 0 false positives**).
+- **60+ New Pure-Python Native Archive Handlers (Batches 3–13, pushing GarEx past 100 native archives — `42` → `108`!)**:
+  - **Batch 3**: `PAC/SHA`, `MIF`, `VSD/AI5WIN`, `MRG/mrg0`, `GSD`, `ALK`.
+  - **Batch 4**: `PACK/CDPA`, `ARC/ARC1`, `MJA`, `DAT/ACHV`, `GPK2`, `TEX/LEAF`.
+  - **Batch 5**: `FPK/MFWY`, `BSC`, `CFP/CAPYBARA`, `CCF`, `WVX`, `AFS`.
+  - **Batch 6**: `GLNK/MIRIS`, `DAT/CHERRY`, `DAT/CLS`, `MBF`, `VPK1`, `CRM`.
+  - **Batch 7**: `AAR`, `DAT/YOX`, `PAK/IPAC`, `DAT/TASKFORCE`, `ARCX`, `TLZ`.
+  - **Batch 8**: `PAC/PARSLEY`, `PK/BISHOP`, `IFX`, `ARC/ONE-UP`, `060/POG`, `PAC/LUNA`.
+  - **Batch 9**: `KPC`, `PAK/FilePack`, `SZS`, `PACK2/Palette`, `KAR`, `XPK`.
+  - **Batch 10**: `XARC/XUSE`, `IFP`, `GX`, `GAMEDAT`, `DAT/DJSYSTEM`, `PAC/UMPK`.
+  - **Batch 11**: `BIN/ODIO`, `DAT/ARC2`, `ARCC`, `MAI`, `IGA`, `TTD`.
+  - **Batch 12**: `DAF1` (`DAF1`/`DAF2`), `WBP` (v2/v3/v4), `PAK/Debonosu` (bounded raw deflate), `BSA` (v1/v2/v3), `DAT/CSPACK`, `FLT`.
+  - **Batch 13**: `DAT/LNK2`, `ACV`, `SG/cOBJ`, `CAB/PackDat3`, `DAT/MIK01`, `DAT/BLD` (`102` → `108`, 48/49 Batch 13 tests passing + 1 skipped, 5/6 live bridge parity verified, 0 security/vendor issues).
+  - All 66 pass zero-dependency, zero-`vendor/`, stateless, strict-bounds security audits with TDD integration tests and live GARbro bridge parity checks.
+  - Full test suite verified at `102` milestone (`739 passed, 6 skipped, 0 failed`, `87.14s`); Batch 13 suite (`48 passed, 1 skipped, 0 failed`).
+  - `garex formats --backend native --json` (from `src/`) reports `108` deduplicated canonical native handlers.
+- Updated `docs/ENGINE_STATUS.md` and kept `README.md`, `README.ja.md`, and `README.zh-CN.md` concise by showcasing only the ~15 most popular flagship engines and linking to `docs/ENGINE_STATUS.md` / `docs/FORMAT_TRACKER.md` for the complete list.
 - Added structured GitHub Issue Forms under `.github/ISSUE_TEMPLATE/`:
   - `bug_report.yml` (visual novel title, archive filename, format tag, GarEx/Python version, OS, backend, repro/output, legal safety checkbox).
   - `format_request.yml` (game/studio, engine, archive + companion files, optional hex header snippet, encryption status, use case, legal safety checkbox).

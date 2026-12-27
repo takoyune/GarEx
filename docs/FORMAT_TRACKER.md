@@ -4,23 +4,23 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 
 | Format | Kind | Ext | Upstream class | Extract | Convert | Create | Status | Notes |
 |---|---|---|---|:---:|:---:|:---:|:---:|---|
-| `060/POG` | archive | 060 | `GameRes.Formats.Ads.PogOpener` | yes | - | - | bridge | ads engine audio archive |
+| `060/POG` | archive | 060 | `GameRes.Formats.Ads.PogOpener` | yes | - | - | native | ads engine audio archive |
 | `A/Leaf` | archive | a | `GameRes.Formats.Leaf.AOpener` | yes | - | - | native | Leaf resource archive |
 | `A98` | archive | pak | `GameRes.Formats.AdPack.PakOpener` | yes | - | - | bridge | A98SYS Engine resource archive |
-| `AAR` | archive | red | `GameRes.Formats.AliceSoft.AarOpener` | yes | - | - | bridge | AliceSoft System engine resource archive |
+| `AAR` | archive | red | `GameRes.Formats.AliceSoft.AarOpener` | yes | - | - | native | AliceSoft System engine resource archive |
 | `ABB/RAW` | archive | raw | `GameRes.Formats.Patisserie.RawOpener` | yes | - | - | bridge | Patisserie animation resource |
 | `ABM` | archive | abm | `GameRes.Formats.Lilim.AbmOpener` | yes | - | - | bridge | LiLiM/Le.Chocolat multi-frame bitmap |
 | `ABMP/QLIE` | archive | b | `GameRes.Formats.Qlie.AbmpOpener` | yes | - | - | bridge | QLIE engine multi-frame archive |
 | `ABMP7` | archive | b | `GameRes.Formats.Qlie.Abmp7Opener` | yes | - | - | bridge | QLIE engine multi-frame image archive |
-| `ACV` | archive | dat | `GameRes.Formats.NonColor.AcvOpener` | yes | - | - | bridge | Mirai resource archive |
+| `ACV` | archive | dat | `GameRes.Formats.NonColor.AcvOpener` | yes | - | - | native | Mirai resource archive |
 | `ADPACK32` | archive | pak | `GameRes.Formats.AdPack.Pak32Opener` | yes | - | - | bridge | Active Soft resource archive |
 | `ADS` | archive | ads | `GameRes.Formats.BlackRainbow.AdsOpener` | yes | - | - | bridge | ADVDX engine resource archive |
 | `AFA` | archive | afa | `GameRes.Formats.AliceSoft.AfaOpener` | yes | - | yes | native | AliceSoft System 4 resource archive |
-| `AFS` | archive | afs | `GameRes.Formats.Cri.AfsOpener` | yes | - | - | bridge | PS2 resource archive |
+| `AFS` | archive | afs | `GameRes.Formats.Cri.AfsOpener` | yes | - | - | native | PS2 resource archive |
 | `AIR` | archive | air | `GameRes.Formats.AirNovel.AirOpener` | yes | - | - | bridge | Adobe AIR resource archive |
 | `ALD` | archive | ald | `GameRes.Formats.AliceSoft.AldOpener` | yes | - | yes | native | AliceSoft System engine resource archive |
 | `ALF` | archive | alf | `GameRes.Formats.Eushully.AlfOpener` | yes | - | - | native | Eushully resource archive |
-| `ALK` | archive | alk | `GameRes.Formats.AliceSoft.AlkOpener` | yes | - | - | bridge | AliceSoft System 4 resource archive |
+| `ALK` | archive | alk | `GameRes.Formats.AliceSoft.AlkOpener` | yes | - | - | native | AliceSoft System 4 resource archive |
 | `AM/Leaf` | archive | am | `GameRes.Formats.Leaf.AmOpener` | yes | - | - | bridge | Leaf video resources archive |
 | `AM2` | archive | am2 | `GameRes.Formats.Valkyria.Am2Opener` | yes | - | - | bridge | Valkyria multi-frame image |
 | `AMI` | archive | ami, amr | `GameRes.Formats.Amaterasu.AmiOpener` | yes | - | yes | bridge | Amaterasu Translations Muv-Luv archive |
@@ -43,7 +43,7 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `ARC/AI5WIN` | archive | arc | `GameRes.Formats.Elf.ArcAI5Opener` | yes | - | - | bridge | AI5WIN engine resource archive |
 | `ARC/AI6WIN` | archive | arc | `GameRes.Formats.Silky.Ai6Opener` | yes | - | - | native | AI6WIN engine resource archive |
 | `ARC/AR` | archive | arc | `GameRes.Formats.PalmTree.ArcOpener` | yes | - | - | bridge | PalmTree script engine resource archive |
-| `ARC/ARC1` | archive | arc | `GameRes.Formats.Succubus.ArcOpener` | yes | - | - | bridge | Succubus resource archive |
+| `ARC/ARC1` | archive | arc | `GameRes.Formats.Succubus.ArcOpener` | yes | - | - | native | Succubus resource archive |
 | `ARC/ARI` | archive | arc | `GameRes.Formats.Kaguya.ArcOpener` | yes | - | - | bridge | KaGuYa script engine resource archive |
 | `ARC/AZ` | archive | arc | `GameRes.Formats.AZSys.ArcOpener` | yes | - | - | bridge | AZ system resource archive |
 | `ARC/AZ/ISAAC` | archive | arc | `GameRes.Formats.AZSys.ArcIsaacEncryptedOpener` | yes | - | - | bridge | AZ system encrypted resource archive |
@@ -60,7 +60,7 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `ARC/LINK` | archive | arc | `GameRes.Formats.Kaguya.LinkOpener` | yes | - | - | bridge | KaGuYa script engine resource archive |
 | `ARC/LSD` | archive | arc | `GameRes.Formats.Gss.LsdOpener` | yes | - | - | bridge | GSS engine resource archive |
 | `ARC/MICROVISION` | archive | arc | `GameRes.Formats.MicroVision.ArcOpener` | yes | - | - | bridge | MicroVision resource archive |
-| `ARC/ONE-UP` | archive | arc | `GameRes.Formats.OneUp.ArcOpener` | yes | - | - | bridge | One-up resource archive |
+| `ARC/ONE-UP` | archive | arc | `GameRes.Formats.OneUp.ArcOpener` | yes | - | - | native | One-up resource archive |
 | `ARC/REC` | archive | arc | `GameRes.Formats.Speed.ArcOpener` | yes | - | - | bridge | REC engine resource archive |
 | `ARC/RPM` | archive | arc | `GameRes.Formats.Rpm.ArcOpener` | yes | - | - | bridge | RPM engine resource archive |
 | `ARC/SILKY'S` | archive | arc | `GameRes.Formats.Silky.ArcOpener` | yes | - | - | bridge | Silky's resource archive |
@@ -78,9 +78,9 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `ARC0/WILL` | archive | arc | `GameRes.Formats.Will.Arc0Opener` | yes | - | - | bridge | Tanaka Tatsuhiro's engine resource archive |
 | `ARC3` | archive | bin, ar3, ac3 | `GameRes.Formats.CaramelBox.Arc3Opener` | yes | - | - | native | Caramel BOX resource archive |
 | `ARC4` | archive | bin, dat, データ | `GameRes.Formats.CaramelBox.Arc4Opener` | yes | - | - | bridge | Caramel BOX resource archive |
-| `ARCC` | archive | arc | `GameRes.Formats.Hexenhaus.ArcOpener` | yes | - | - | bridge | Hexenhaus resource archive |
+| `ARCC` | archive | arc | `GameRes.Formats.Hexenhaus.ArcOpener` | yes | - | - | native | Hexenhaus resource archive |
 | `ARCG` | archive | arc, bmx, scb, vpk | `GameRes.Formats.Will.ArcGOpener` | yes | - | - | bridge | Tanaka Tatsuhiro's engine resource archive |
-| `ARCX` | archive | arc | `GameRes.Formats.ArcX.ArcOpener` | yes | - | - | bridge | ARCX resource archive |
+| `ARCX` | archive | arc | `GameRes.Formats.ArcX.ArcOpener` | yes | - | - | native | ARCX resource archive |
 | `ARK` | archive | ark | `GameRes.Formats.Irrlicht.ArkOpener` | yes | - | - | bridge | Irrlicht engine resource archive |
 | `ASSETS/UNITY` | archive | assets | `GameRes.Formats.Unity.UnityAssetOpener` | yes | - | - | bridge | Unity game engine assets archive |
 | `AST` | archive |  | `GameRes.Formats.AST.ArcOpener` | yes | - | - | bridge | AST script engine resource archive |
@@ -102,7 +102,7 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `BIN/HED` | archive | bin | `GameRes.Formats.Elf.PakOpener` | yes | - | - | bridge | elf AV King resource archive |
 | `BIN/IDX` | archive | bin | `GameRes.Formats.Unity.BinOpener` | yes | - | - | bridge | Unity engine resource asset |
 | `BIN/MUGI` | archive | bin | `GameRes.Formats.Mugi.BinOpener` | yes | - | - | bridge | Mugi's resource archive |
-| `BIN/ODIO` | archive | bin | `GameRes.Formats.Hexenhaus.BinOpener` | yes | - | - | bridge | Hexenhaus audio archive |
+| `BIN/ODIO` | archive | bin | `GameRes.Formats.Hexenhaus.BinOpener` | yes | - | - | native | Hexenhaus audio archive |
 | `BIN/OZ` | archive | bin | `GameRes.Formats.Patisserie.BinOpener` | yes | - | - | bridge | Patisserie resource archive |
 | `BIN/PAC` | archive | bin | `GameRes.Formats.DigitalWorks.BinOpener` | yes | - | - | bridge | Digital Works resource archive |
 | `BIN/RFIL` | archive | bin | `GameRes.Formats.TechGian.BinOpener` | yes | - | - | bridge | Tech Gian archive |
@@ -110,17 +110,17 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `BMX` | archive | bmx | `GameRes.Formats.Will.BmxOpener` | yes | - | - | bridge | Tanaka Tatsuhiro's engine resource archive |
 | `BMX/TRIANGLE` | archive | bmx, wax, fx, gx | `GameRes.Formats.Triangle.BmxOpener` | yes | - | - | bridge | Triangle resource archive |
 | `BOX` | archive | box | `GameRes.Formats.Aoi.BoxOpener` | yes | - | - | bridge | Aoi engine script archive |
-| `BSA` | archive | bsa | `GameRes.Formats.Bishop.BsaOpener` | yes | - | - | bridge | Bishop resource archive |
-| `BSC` | archive | bsc, bsg | `GameRes.Formats.Bishop.BscOpener` | yes | - | - | bridge | Bishop composite image archive |
+| `BSA` | archive | bsa | `GameRes.Formats.Bishop.BsaOpener` | yes | - | - | native | Bishop resource archive |
+| `BSC` | archive | bsc, bsg | `GameRes.Formats.Bishop.BscOpener` | yes | - | - | native | Bishop composite image archive |
 | `BURIKO ARC` | archive | arc | `GameRes.Formats.BGI.Arc2Opener` | yes | - | yes | native | BGI/Ethornell engine resource archive v2 |
 | `BYTES/UNITY` | archive | bytes | `GameRes.Formats.Unity.BytesOpener` | yes | - | - | bridge | Unity engine resource archive |
 | `C24` | archive | c24 | `GameRes.Formats.Foster.C24Opener` | yes | - | - | bridge | Foster game engine multi-image |
 | `C25` | archive | c25 | `GameRes.Formats.Foster.C25Opener` | yes | - | - | bridge | Foster game engine multi-image |
-| `CAB/PackDat3` | archive | cab | `GameRes.Formats.EntExec.CabOpener` | yes | - | - | bridge | Entertainment Executive Engine resource archive |
+| `CAB/PackDat3` | archive | cab | `GameRes.Formats.EntExec.CabOpener` | yes | - | - | native | Entertainment Executive Engine resource archive |
 | `CAF` | archive | caf | `GameRes.Formats.Tail.CafOpener` | yes | - | - | bridge | Tail resource archive |
-| `CCF` | archive | pak | `GameRes.Formats.BlackRainbow.CcfOpener` | yes | - | - | bridge | BlackRainbow audio archive |
+| `CCF` | archive | pak | `GameRes.Formats.BlackRainbow.CcfOpener` | yes | - | - | native | BlackRainbow audio archive |
 | `CDT` | archive | cdt, pdt, vdt, ovd | `GameRes.Formats.Nejii.CdtOpener` | yes | - | - | bridge | NEJII engine resource archive |
-| `CFP/CAPYBARA` | archive | cfp | `GameRes.Formats.Winters.CfpOpener` | yes | - | - | bridge | Winters resource archive |
+| `CFP/CAPYBARA` | archive | cfp | `GameRes.Formats.Winters.CfpOpener` | yes | - | - | native | Winters resource archive |
 | `CG/ACTGS` | archive | dat | `GameRes.Formats.Actgs.CgOpener` | yes | - | - | bridge | ACTGS engine resource archive |
 | `CG/ACTGS/2` | archive | dat | `GameRes.Formats.Actgs.ArcCgOpener` | yes | - | - | bridge | ACTGS engine resource archive |
 | `CG/DESERT` | archive |  | `GameRes.Formats.Parsley.DesertCgOpener` | yes | - | - | bridge | Software House Parsley CG archive |
@@ -135,30 +135,30 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `CPZ` | archive | cpz | `GameRes.Formats.Purple.CpzOpener` | yes | - | - | bridge | CMVS engine resource archive |
 | `CPZ1` | archive | cpz | `GameRes.Formats.Purple.Cpz1Opener` | yes | - | - | bridge | CVNS engine resource archive |
 | `CPZ2` | archive | cpz | `GameRes.Formats.Purple.Cpz2Opener` | yes | - | - | bridge | CVNS engine resource archive |
-| `CRM` | archive | crm | `GameRes.Formats.Circus.CrmOpener` | yes | - | - | bridge | Circus image archive |
+| `CRM` | archive | crm | `GameRes.Formats.Circus.CrmOpener` | yes | - | - | native | Circus image archive |
 | `CSAF` | archive |  | `GameRes.Formats.FamilyAdvSystem.CsafOpener` | yes | - | - | bridge | Family Adv System resource archive |
-| `DAF1` | archive | dat | `GameRes.Formats.DenSdk.Daf1Opener` | yes | - | - | bridge | DenSDK resource archive |
+| `DAF1` | archive | dat | `GameRes.Formats.DenSdk.Daf1Opener` | yes | - | - | native | DenSDK resource archive |
 | `DAF2` | archive | dat | `GameRes.Formats.DenSdk.Daf2Opener` | yes | - | - | bridge | DenSDK resource archive |
 | `DAT/0verflow` | archive | dat | `GameRes.Formats.GameSystem.DatOpener` | yes | - | - | bridge | 0verflow resource archive |
-| `DAT/ACHV` | archive | dat | `GameRes.Formats.Antique.PakOpener` | yes | - | - | bridge | An*tique resource archive |
+| `DAT/ACHV` | archive | dat | `GameRes.Formats.Antique.PakOpener` | yes | - | - | native | An*tique resource archive |
 | `DAT/ACTGS` | archive | dat | `GameRes.Formats.Actgs.DatOpener` | yes | - | - | bridge | ACTGS engine resource archive |
 | `DAT/AGS` | archive | dat | `GameRes.Formats.Ags.DatOpener` | yes | - | - | bridge | AnimeGameSystem resource archive |
 | `DAT/AI5WIN` | archive | dat | `GameRes.Formats.Elf.DatAI5Opener` | yes | - | - | bridge | AI5WIN engine resource archive |
 | `DAT/AIR` | archive | dat | `GameRes.Formats.Adobe.DatOpener` | yes | - | - | bridge | Adobe AIR resource archive |
 | `DAT/ANKH` | archive | dat | `GameRes.Formats.Ankh.DatOpener` | yes | - | - | bridge | Ankh resource archive |
-| `DAT/ARC2` | archive | dat | `GameRes.Formats.CsWare.Arc2Opener` | yes | - | - | bridge | C's ware resource archive |
+| `DAT/ARC2` | archive | dat | `GameRes.Formats.CsWare.Arc2Opener` | yes | - | - | native | C's ware resource archive |
 | `DAT/ARCH` | archive | dat | `GameRes.Formats.ArchAngel.DatOpener` | yes | - | - | bridge | ArchAngel engine resource archive |
 | `DAT/Ail` | archive | dat, snl | `GameRes.Formats.Ail.DatOpener` | yes | - | - | bridge | Ail resource archive |
 | `DAT/BK` | archive | dat | `GameRes.Formats.Maika.BkOpener` | yes | - | - | bridge | Maika resource archive |
-| `DAT/BLD` | archive | dat | `GameRes.Formats.BellDa.BldOpener` | yes | - | - | bridge | BELL-DA resource archive |
+| `DAT/BLD` | archive | dat | `GameRes.Formats.BellDa.BldOpener` | yes | - | - | native | BELL-DA resource archive |
 | `DAT/BR` | archive | dat, pak | `GameRes.Formats.BlackRainbow.DatOpener` | yes | - | - | bridge | BlackRainbow resource archive |
 | `DAT/CAPYBARA` | archive | dat | `GameRes.Formats.Winters.DatOpener` | yes | - | - | bridge | Winters resource archive |
-| `DAT/CHERRY` | archive | dat | `GameRes.Formats.Cherry.DatOpener` | yes | - | - | bridge | Cherry Soft resource archive |
+| `DAT/CHERRY` | archive | dat | `GameRes.Formats.Cherry.DatOpener` | yes | - | - | native | Cherry Soft resource archive |
 | `DAT/CIRCUS` | archive | dat | `GameRes.Formats.Circus.DatOpener` | yes | - | - | bridge | Circus resource archive |
-| `DAT/CLS` | archive | dat | `GameRes.Formats.Lambda.ClsOpener` | yes | - | - | bridge | Lambda engine resource archive |
-| `DAT/CSPACK` | archive | dat | `GameRes.Formats.CatSystem.DatOpener` | yes | - | - | bridge | Cat System resource archive |
+| `DAT/CLS` | archive | dat | `GameRes.Formats.Lambda.ClsOpener` | yes | - | - | native | Lambda engine resource archive |
+| `DAT/CSPACK` | archive | dat | `GameRes.Formats.CatSystem.DatOpener` | yes | - | - | native | Cat System resource archive |
 | `DAT/CSWARE` | archive | dat | `GameRes.Formats.CsWare.PakOpener` | yes | - | - | bridge | C's Ware BLITZ resource archive |
-| `DAT/DJSYSTEM` | archive | dat | `GameRes.Formats.DjSystem.DatOpener` | yes | - | - | bridge | DJSYSTEM engine resource archive |
+| `DAT/DJSYSTEM` | archive | dat | `GameRes.Formats.DjSystem.DatOpener` | yes | - | - | native | DJSYSTEM engine resource archive |
 | `DAT/EGO/0` | archive | dat | `GameRes.Formats.Ego.OldDatOpener` | yes | - | - | bridge | Studio e.go! engine resource archive |
 | `DAT/EGO/1` | archive | dat | `GameRes.Formats.Ego.DatOpener` | yes | - | yes | bridge | Studio e.go! engine resource archive |
 | `DAT/FPK` | archive | dat | `GameRes.Formats.Abel.FpkOpener` | yes | - | - | native | Abel resource archive |
@@ -167,8 +167,8 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `DAT/HED` | archive | dat | `GameRes.Formats.Origin.HedDatOpener` | yes | - | - | bridge | origin engine resource archive |
 | `DAT/JAM` | archive | dat | `GameRes.Formats.JamCreation.DatOpener` | yes | - | - | bridge | Jam Creation resource archive |
 | `DAT/LNK` | archive | dat | `GameRes.Formats.Kid.LnkOpener` | yes | - | - | bridge | KID resource archive |
-| `DAT/LNK2` | archive | dat | `GameRes.Formats.Ail.Lnk2Opener` | yes | - | - | bridge | Ail resource archive |
-| `DAT/MIK01` | archive | dat | `GameRes.Formats.Maika.MikOpener` | yes | - | - | bridge | MAIKA resource archive |
+| `DAT/LNK2` | archive | dat | `GameRes.Formats.Ail.Lnk2Opener` | yes | - | - | native | Ail resource archive |
+| `DAT/MIK01` | archive | dat | `GameRes.Formats.Maika.MikOpener` | yes | - | - | native | MAIKA resource archive |
 | `DAT/MINATO` | archive | dat | `GameRes.Formats.Minato.MinatoDatOpener` | yes | - | - | bridge | MinatoSoft resource archive |
 | `DAT/MIRIS` | archive | dat | `GameRes.Formats.Miris.DatOpener` | yes | - | - | bridge | Studio Miris resource archive |
 | `DAT/MK2` | archive | dat | `GameRes.Formats.Maika.Mk2Opener` | yes | - | - | bridge | MAIKA resource archive |
@@ -181,13 +181,13 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `DAT/RepiPack` | archive | dat | `GameRes.Formats.Littlewitch.DatOpener` | yes | - | - | bridge | Littlewitch engine resource archive |
 | `DAT/SAKURA` | archive | dat | `GameRes.Formats.StudioSakura.DatOpener` | yes | - | - | bridge | Studio Sakura resource archive |
 | `DAT/SCN` | archive | dat | `GameRes.Formats.Parsley.ScnDatOpener` | yes | - | - | bridge | Software House Parsley scenario archive |
-| `DAT/TASKFORCE` | archive | dat | `GameRes.Formats.Taskforce.DatOpener` | yes | - | - | bridge | Taskforce engine resource archive |
+| `DAT/TASKFORCE` | archive | dat | `GameRes.Formats.Taskforce.DatOpener` | yes | - | - | native | Taskforce engine resource archive |
 | `DAT/TRIANGLE` | archive | dat | `GameRes.Formats.Triangle.DatOpener` | yes | - | - | bridge | Triangle resource archive |
 | `DAT/VALKYRIA` | archive | dat | `GameRes.Formats.Valkyria.DatOpener` | yes | - | yes | native | Valkyria resource archive |
 | `DAT/YOUKAI/1` | archive | dat | `GameRes.Formats.Youkai.GrpDatOpener` | yes | - | - | bridge | Youkai Tamanokoshi resource archive |
 | `DAT/YOUKAI/2` | archive | dat | `GameRes.Formats.Youkai.SoundDatOpener` | yes | - | - | bridge | Youkai Tamanokoshi audio archive |
 | `DAT/YOUKAI/3` | archive | dat | `GameRes.Formats.Youkai.VoiceDatOpener` | yes | - | - | bridge | Youkai Tamanokoshi audio archive |
-| `DAT/YOX` | archive | dat | `GameRes.Formats.Yox.DatOpener` | yes | - | - | bridge | YOX ADV+++ engine resource archive |
+| `DAT/YOX` | archive | dat | `GameRes.Formats.Yox.DatOpener` | yes | - | - | native | YOX ADV+++ engine resource archive |
 | `DAT/YaneSDK` | archive | dat | `GameRes.Formats.YaneSDK.PakOpener` | yes | - | - | bridge | YaneSDK engine resource archive |
 | `DAT/hibiki` | archive | dat | `GameRes.Formats.YaneSDK.HDatOpener` | yes | - | - | bridge | YaneSDK engine resource archive |
 | `DAT/vf` | archive | dat, exe | `GameRes.Formats.LiveMaker.VffOpener` | yes | - | - | native | LiveMaker resource archive |
@@ -216,31 +216,31 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `FG` | archive | fg | `GameRes.Formats.FrontWing.FgOpener` | yes | - | - | bridge | FrontWing multi-layer image |
 | `FGA` | archive | fga | `GameRes.Formats.Lilim.FgaOpener` | yes | - | - | bridge | SFA engine resource archive |
 | `FJSYS` | archive |  | `GameRes.Formats.NSystem.FjsysOpener` | yes | - | - | bridge | NSystem engine resource archive |
-| `FLT` | archive | flt | `GameRes.Formats.FrontWing.FltOpener` | yes | - | - | bridge | FrontWing resource archive |
+| `FLT` | archive | flt | `GameRes.Formats.FrontWing.FltOpener` | yes | - | - | native | FrontWing resource archive |
 | `FPK` | archive | fpk | `GameRes.Formats.CandySoft.FpkOpener` | yes | - | - | bridge | Interheart/Candy Soft resource archive |
 | `FPK/2.00` | archive | fpk | `GameRes.Formats.CandySoft.Fpk2Opener` | yes | - | - | bridge | Interheart resource archive |
-| `FPK/MFWY` | archive | fpk | `GameRes.Formats.AdvSys.FpkOpener` | yes | - | - | bridge | AdvSys_T engine resource archive |
+| `FPK/MFWY` | archive | fpk | `GameRes.Formats.AdvSys.FpkOpener` | yes | - | - | native | AdvSys_T engine resource archive |
 | `FPK/MOONHIR` | archive | fpk | `GameRes.Formats.MoonhirGames.FpkOpener` | yes | - | - | bridge | MoonhirGames engine resource archive |
 | `G/GML` | archive | g, xp | `GameRes.Formats.GLib.GOpener` | yes | - | - | bridge | GLib engine resource archive |
 | `G00/v2` | archive | g00 | `GameRes.Formats.RealLive.G00Opener` | yes | - | - | bridge | RealLive engine multi-frame image |
 | `G2` | archive | g2, stx | `GameRes.Formats.Glib2.G2Opener` | yes | - | - | bridge | Glib2 engine resource archive |
 | `GAF/ORIGIN` | archive |  | `GameRes.Formats.Origin.GafOpener` | yes | - | - | bridge | origin engine bitmap archive |
 | `GAL/X` | archive | gal | `GameRes.Formats.LiveMaker.GalXOpener` | yes | - | - | bridge | LiveMaker engine multi-frame image |
-| `GAMEDAT` | archive | dat, pak | `GameRes.Formats.Pajamas.DatOpener` | yes | - | - | bridge | Pajamas Adventure System resource archive |
+| `GAMEDAT` | archive | dat, pak | `GameRes.Formats.Pajamas.DatOpener` | yes | - | - | native | Pajamas Adventure System resource archive |
 | `GAN` | archive | gan | `GameRes.Formats.Ikura.GanOpener` | yes | - | - | bridge | IKURA GDL engine animation resource |
 | `GD/Xuse` | archive | gd | `GameRes.Formats.Xuse.GdOpener` | yes | - | - | bridge | Xuse resource archive |
-| `GLNK/MIRIS` | archive | dat, glk, mlk, slk, gl, ml, sl, ets, etg, etm | `GameRes.Formats.Miris.GlnkOpener` | yes | - | - | bridge | Studio Miris resource archive |
+| `GLNK/MIRIS` | archive | dat, glk, mlk, slk, gl, ml, sl, ets, etg, etm | `GameRes.Formats.Miris.GlnkOpener` | yes | - | - | native | Studio Miris resource archive |
 | `GPC` | archive | gpc | `GameRes.Formats.Eushully.GpcOpener` | yes | - | - | bridge | Eushully graphic archive |
 | `GPC7` | archive | gpc | `GameRes.Formats.SuperNekoX.GpcOpener` | yes | - | - | bridge | Super NekoX engine resource archive |
 | `GPK` | archive | gpk | `GameRes.Formats.BlackCyc.GpkOpener` | yes | - | - | bridge | Black Cyc engine images archive |
 | `GPK/STACK` | archive | gpk | `GameRes.Formats.Stack.GpkOpener` | yes | - | - | bridge | Stack script engine resource archive |
-| `GPK2` | archive |  | `GameRes.Formats.Gpk2.GpkOpener` | yes | - | - | bridge | GPK2 resource archive |
+| `GPK2` | archive |  | `GameRes.Formats.Gpk2.GpkOpener` | yes | - | - | native | GPK2 resource archive |
 | `GR2/PACK` | archive | gr2, vic, pac | `GameRes.Formats.UMeSoft.Gr2Opener` | yes | - | - | bridge | Studio Polaris resource archive |
 | `GRP/EXHIBIT` | archive | grp | `GameRes.Formats.ExHibit.GrpOpener` | yes | - | - | bridge | ExHIBIT engine audio resource archive |
 | `GRP/ICE` | archive | grp, bin, dat, vc | `GameRes.Formats.Ankh.GrpOpener` | yes | - | - | bridge | Ice Soft resource archive |
-| `GSD` | archive | gsd | `GameRes.Formats.MicroVision.GsdOpener` | yes | - | - | bridge | MicroVision audio resource archive |
+| `GSD` | archive | gsd | `GameRes.Formats.MicroVision.GsdOpener` | yes | - | - | native | MicroVision audio resource archive |
 | `GSP` | archive | gsp | `GameRes.Formats.BlackRainbow.GspOpener` | yes | - | - | bridge | GSP resource archive |
-| `GX` | archive | gx, fx, vx | `GameRes.Formats.Scoop.GxOpener` | yes | - | - | bridge | Scoop resource archive |
+| `GX` | archive | gx, fx, vx | `GameRes.Formats.Scoop.GxOpener` | yes | - | - | native | Scoop resource archive |
 | `GXP` | archive | gxp | `GameRes.Formats.Astronauts.PakOpener` | yes | - | - | bridge | Astronauts resource archive |
 | `GsData` | archive | dat | `GameRes.Formats.Gs.DatOpener` | yes | - | - | bridge | GsPack resource archive |
 | `GsPack` | archive | pak, dat, pa_ | `GameRes.Formats.Gs.PakOpener` | yes | - | - | bridge | GsPack resource archive |
@@ -253,20 +253,20 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `IAF/MULTI` | archive | iaf | `GameRes.Formats.Triangle.IafOpener` | yes | - | - | bridge | route2 engine multi-frame image |
 | `IAR` | archive | iar | `GameRes.Formats.Sas5.IarOpener` | yes | - | - | bridge | SAS5 engine images archive |
 | `IFL` | archive | ifl | `GameRes.Formats.Silky.IflOpener` | yes | - | - | native | Silky's engine resource archive |
-| `IFP` | archive | ifp | `GameRes.Formats.Winters.IfpOpener` | yes | - | - | bridge | Winters resource archive |
-| `IFX` | archive | ifx | `GameRes.Formats.Winters.IfxOpener` | yes | - | - | bridge | Winters resource archive |
-| `IGA` | archive | iga | `GameRes.Formats.Noesis.IgaOpener` | yes | - | - | bridge | Noesis resource archive |
+| `IFP` | archive | ifp | `GameRes.Formats.Winters.IfpOpener` | yes | - | - | native | Winters resource archive |
+| `IFX` | archive | ifx | `GameRes.Formats.Winters.IfxOpener` | yes | - | - | native | Winters resource archive |
+| `IGA` | archive | iga | `GameRes.Formats.Noesis.IgaOpener` | yes | - | - | native | Noesis resource archive |
 | `IKS` | archive | iks | `GameRes.Formats.X.IksOpener` | yes | - | - | bridge | X[iks] resource archive |
 | `IKURA/GDL` | archive |  | `GameRes.Formats.Ikura.MpxOpener` | yes | - | - | bridge | IKURA GDL resource archive |
 | `IMP` | archive | imp | `GameRes.Formats.BlackRainbow.ImpOpener` | yes | - | - | bridge | BlackRainbow image archive |
 | `INT` | archive | int | `GameRes.Formats.CatSystem.IntOpener` | yes | - | yes | native | CatSystem2 engine resource archive |
 | `IPQ` | archive | ipq | `GameRes.Formats.TechnoBrain.IpqOpener` | yes | - | - | bridge | TechnoBrain's animation resource |
 | `ISA` | archive | isa | `GameRes.Formats.ISM.IsaOpener` | yes | - | - | bridge | ISM engine resource archive |
-| `KAR` | archive | bin | `GameRes.Formats.Cadath.KarOpener` | yes | - | - | bridge | Cadath resource archive |
+| `KAR` | archive | bin | `GameRes.Formats.Cadath.KarOpener` | yes | - | - | native | Cadath resource archive |
 | `KCAP` | archive | pack | `GameRes.Formats.Selene.PackOpener` | yes | - | - | bridge | Selene engine resource archive |
 | `KOE` | archive | koe | `GameRes.Formats.RealLive.KoeOpener` | yes | - | - | bridge | RealLive engine audio archive |
 | `KOTORI/Xuse` | archive | bin | `GameRes.Formats.Xuse.KotoriOpener` | yes | - | - | bridge | Xuse/Eternal resource archive |
-| `KPC` | archive | kpc | `GameRes.Formats.KScript.KpcOpener` | yes | - | - | bridge | KScript engine resource archive |
+| `KPC` | archive | kpc | `GameRes.Formats.KScript.KpcOpener` | yes | - | - | native | KScript engine resource archive |
 | `LAC` | archive | lac | `GameRes.Formats.Leaf.LacOpener` | yes | - | - | native | Leaf resource archive |
 | `LAX` | archive | lax | `GameRes.Formats.Lambda.LaxOpener` | yes | - | - | bridge | Lambda engine resource archive |
 | `LAY/MAGES` | archive | lay | `GameRes.Formats.NitroPlus.LayOpener` | yes | - | - | bridge | MAGES engine composite image archive |
@@ -277,9 +277,9 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `LPK/KOGADO` | archive | lpk | `GameRes.Formats.Kogado.LpkOpener` | yes | - | - | bridge | Kogado resource archive |
 | `LST` | archive |  | `GameRes.Formats.Nexton.LstOpener` | yes | - | - | bridge | Nexton LikeC engine resource archive |
 | `LWG` | archive | lwg | `GameRes.Formats.Liar.LwgOpener` | yes | - | - | bridge | Liar-soft image archive |
-| `MAI` | archive | arc | `GameRes.Formats.MAI.ArcOpener` | yes | - | - | bridge | MAI resource archive |
+| `MAI` | archive | arc | `GameRes.Formats.MAI.ArcOpener` | yes | - | - | native | MAI resource archive |
 | `MAJIRO` | archive | arc | `GameRes.Formats.Majiro.ArcOpener` | yes | - | yes | native | Majiro game engine resource archive |
-| `MBF` | archive | mbf | `GameRes.Formats.Will.MbfOpener` | yes | - | - | bridge | Tanaka Tatsuhiro's engine image archive |
+| `MBF` | archive | mbf | `GameRes.Formats.Will.MbfOpener` | yes | - | - | native | Tanaka Tatsuhiro's engine image archive |
 | `MBL` | archive | mbl, dns | `GameRes.Formats.Marble.MblOpener` | yes | - | - | bridge | Marble engine resource archive |
 | `MBL/GRA` | archive | mbl | `GameRes.Formats.Marble.GraMblOpener` | yes | - | - | bridge | Marble engine graphics archive |
 | `MC/SERAPH` | archive | mc | `GameRes.Formats.Seraphim.McOpener` | yes | - | - | bridge | Seraphim engine animation resource |
@@ -293,8 +293,8 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `MGR` | archive | mgr | `GameRes.Formats.Propeller.MgrOpener` | yes | - | - | bridge | Propeller multi-frame image |
 | `MGS` | archive | mgs | `GameRes.Formats.Megu.MgsOpener` | yes | - | - | bridge | Masys audio resources archive |
 | `MGX` | archive | grx | `GameRes.Formats.UMeSoft.MgxOpener` | yes | - | - | bridge | U-Me Soft multi-frame image |
-| `MIF` | archive | mif | `GameRes.Formats.Basil.PakOpener` | yes | - | - | bridge | BasiL resource archive |
-| `MJA` | archive | mja | `GameRes.Formats.Artemis.MjaOpener` | yes | - | - | bridge | Artemis engine animation |
+| `MIF` | archive | mif | `GameRes.Formats.Basil.PakOpener` | yes | - | - | native | BasiL resource archive |
+| `MJA` | archive | mja | `GameRes.Formats.Artemis.MjaOpener` | yes | - | - | native | Artemis engine animation |
 | `MMA` | archive | mma | `GameRes.Formats.Mnp.MmaOpener` | yes | - | - | bridge | MNP engine resource archive |
 | `MNG` | archive | mng | `GameRes.Formats.MngOpener` | yes | - | - | bridge | Multiple-image Network Graphics |
 | `MNV` | archive | dat | `GameRes.Formats.MnoViolet.DatOpener` | yes | - | - | bridge | M no Violet resource archive |
@@ -302,7 +302,7 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `MPK/MAGES` | archive | mpk | `GameRes.Formats.NitroPlus.MpkOpener` | yes | - | - | native | MAGES engine resource archive |
 | `MRG` | archive | mrg | `GameRes.Formats.FC01.MrgOpener` | yes | - | - | bridge | F&C Co. engine resource archive |
 | `MRG/2` | archive | mrg | `GameRes.Formats.FC01.Mrg2Opener` | yes | - | - | bridge | Overture engine resource archive |
-| `MRG/mrg0` | archive | mrg | `GameRes.Formats.FC01.Mrg0Opener` | yes | - | - | bridge | F&C Co. engine resource archive |
+| `MRG/mrg0` | archive | mrg | `GameRes.Formats.FC01.Mrg0Opener` | yes | - | - | native | F&C Co. engine resource archive |
 | `NEKOPACK/1` | archive | dat | `GameRes.Formats.Neko.Pak1Opener` | yes | - | - | bridge | NekoPack resource archive |
 | `NEKOPACK/2` | archive | dat | `GameRes.Formats.Neko.Pak2Opener` | yes | - | - | bridge | NekoPack resource archive |
 | `NEKOPACK/3` | archive | dat | `GameRes.Formats.Neko.Pak3Opener` | yes | - | - | bridge | NekoPack resource archive |
@@ -325,35 +325,35 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `PAC/DAI` | archive | pac | `GameRes.Formats.DaiSystem.PacOpener` | yes | - | - | bridge | DAI system resource archive |
 | `PAC/EMIC` | archive | pac | `GameRes.Formats.Emic.PacOpener` | yes | - | - | bridge | Emic engine resource archive |
 | `PAC/HED` | archive | pac | `GameRes.Formats.DigitalWorks.PacOpener` | yes | - | - | bridge | Digital Works resource archive |
-| `PAC/LUNA` | archive | pac | `GameRes.Formats.LunaSoft.PacOpener` | yes | - | - | bridge | LunaSoft resource archive |
+| `PAC/LUNA` | archive | pac | `GameRes.Formats.LunaSoft.PacOpener` | yes | - | - | native | LunaSoft resource archive |
 | `PAC/MyAdv` | archive | pac | `GameRes.Formats.MyAdv.PacOpener` | yes | - | - | bridge | MyAdv engine resource archive |
-| `PAC/PARSLEY` | archive | pac | `GameRes.Formats.Parsley.PacOpener` | yes | - | - | bridge | Software House Parsley CG archive |
-| `PAC/SHA` | archive | pac | `GameRes.Formats.Mg.PacOpener` | yes | - | - | bridge | MG resource archive |
+| `PAC/PARSLEY` | archive | pac | `GameRes.Formats.Parsley.PacOpener` | yes | - | - | native | Software House Parsley CG archive |
+| `PAC/SHA` | archive | pac | `GameRes.Formats.Mg.PacOpener` | yes | - | - | native | MG resource archive |
 | `PAC/SOFTPAL` | archive | pac | `GameRes.Formats.Softpal.PacOpener` | yes | - | - | bridge | Archive format used by Softpal subsidiaries |
 | `PAC/TERIOS` | archive | pac | `GameRes.Formats.Entis.PacOpener` | yes | - | - | bridge | Terios resource archive |
 | `PAC/TMR-HIRO` | archive | pac | `GameRes.Formats.TmrHiro.PacOpener` | yes | - | - | bridge | Tmr-Hiro ADV System resource archive |
-| `PAC/UMPK` | archive | pac | `GameRes.Formats.Umut.PakOpener` | yes | - | - | bridge | UM Utility engine audio archive |
+| `PAC/UMPK` | archive | pac | `GameRes.Formats.Umut.PakOpener` | yes | - | - | native | UM Utility engine audio archive |
 | `PAC/VC` | archive | pac | `GameRes.Formats.Circus.VcPacOpener` | yes | - | - | bridge | Valkyrie Complex resource archive |
 | `PAC1` | archive | pac | `GameRes.Formats.Riddle.PacOpener` | yes | - | - | bridge | Riddle Soft resource archive |
 | `PACK/AIMS` | archive | p, mus, pac | `GameRes.Formats.Aims.PackOpener` | yes | - | - | bridge | AIMS engine resource archive |
 | `PACK/BONK` | archive | pack | `GameRes.Formats.Bonk.PackOpener` | yes | - | - | bridge | Bonk! Game Stduio resource archive |
-| `PACK/CDPA` | archive |  | `GameRes.Formats.Cdpa.PackOpener` | yes | - | - | bridge | CDPA resource archive |
+| `PACK/CDPA` | archive |  | `GameRes.Formats.Cdpa.PackOpener` | yes | - | - | native | CDPA resource archive |
 | `PACK/DX` | archive | pak | `GameRes.Formats.BlackRainbow.PackOpener` | yes | - | - | bridge | DX engine resource archive |
 | `PACK/Irrlicht` | archive | pack | `GameRes.Formats.Irrlicht.PackOpener` | yes | - | - | bridge | Irrlicht engine audio archive |
 | `PACK/QLIE` | archive | pack | `GameRes.Formats.Qlie.PackOpener` | yes | - | - | native | QLIE engine resource archive |
-| `PACK2/Palette` | archive | pak | `GameRes.Formats.Palette.Pak2Opener` | yes | - | - | bridge | Palette resource archive |
+| `PACK2/Palette` | archive | pak | `GameRes.Formats.Palette.Pak2Opener` | yes | - | - | native | Palette resource archive |
 | `PACKDAT` | archive | pak, dat | `GameRes.Formats.SystemEpsylon.PakOpener` | yes | - | - | bridge | SYSTEM-ε resource archive |
 | `PAK/ABOGADO` | archive | pak | `GameRes.Formats.Abogado.PakOpener` | yes | - | - | bridge | AbogadoPowers resource archive |
 | `PAK/AGSI` | archive | pak | `GameRes.Formats.FC01.PakOpener` | yes | - | - | bridge | AGSI engine resource archive |
 | `PAK/CHERRY` | archive | pak | `GameRes.Formats.Cherry.PakOpener` | yes | - | - | bridge | Cherry Soft PACK resource archive |
 | `PAK/CHERRY2` | archive | pak | `GameRes.Formats.Cherry.Pak2Opener` | yes | - | - | bridge | Cherry Soft PACK resource archive v2 |
-| `PAK/Debonosu` | archive | pak | `GameRes.Formats.Debonosu.PakOpener` | yes | - | - | bridge | Debonosu Works resource archive |
+| `PAK/Debonosu` | archive | pak | `GameRes.Formats.Debonosu.PakOpener` | yes | - | - | native | Debonosu Works resource archive |
 | `PAK/EAGLS` | archive | pak | `GameRes.Formats.Eagls.PakOpener` | yes | - | - | bridge | EAGLS engine resource archive |
-| `PAK/FilePack` | archive | pak | `GameRes.Formats.Palette.FilePackOpener` | yes | - | - | bridge | Palette resource archive |
+| `PAK/FilePack` | archive | pak | `GameRes.Formats.Palette.FilePackOpener` | yes | - | - | native | Palette resource archive |
 | `PAK/G2` | archive | pak | `GameRes.Formats.G2.PakOpener` | yes | - | - | bridge | G2 engine resource archive |
 | `PAK/HCSYSTEM` | archive | pak | `GameRes.Formats.HCSystem.PakOpener` | yes | - | - | bridge | hcsystem engine resource archive |
 | `PAK/HyPack` | archive | pak, dat | `GameRes.Formats.Hypatia.PakOpener` | yes | - | yes | bridge | Kogado game engine resource archive |
-| `PAK/IPAC` | archive | pak | `GameRes.Formats.BaseUnit.PakOpener` | yes | - | - | bridge | IPAC resource archive |
+| `PAK/IPAC` | archive | pak | `GameRes.Formats.BaseUnit.PakOpener` | yes | - | - | native | IPAC resource archive |
 | `PAK/KCAP` | archive | pak | `GameRes.Formats.Leaf.KcapOpener` | yes | - | - | native | Leaf resource archive |
 | `PAK/KEY` | archive | pak | `GameRes.Formats.Key.PakOpener` | yes | - | - | bridge | Key resource archive |
 | `PAK/LAC` | archive | pak | `GameRes.Formats.Leaf.PakOpener` | yes | - | - | native | Leaf resource archive |
@@ -389,7 +389,7 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `PFS` | archive | pfs, 000, 001, 002, 003, 004, 005, 010 | `GameRes.Formats.Artemis.PfsOpener` | yes | - | - | bridge | Artemis engine resource archive |
 | `PK` | archive | pk, gpk, tpk, wpk, mpk, pk0, pka, pkb, pkc, pkd, pke, pkf | `GameRes.Formats.UMeSoft.PkOpener` | yes | - | - | bridge | U-Me Soft resources archive |
 | `PK/BANANA` | archive | pk, dat | `GameRes.Formats.Banana.PkOpener` | yes | - | - | bridge | BANANA Shu-Shu resource archive |
-| `PK/BISHOP` | archive | pk | `GameRes.Formats.Bishop.PkOpener` | yes | - | - | bridge | Bishop resource archive |
+| `PK/BISHOP` | archive | pk | `GameRes.Formats.Bishop.PkOpener` | yes | - | - | native | Bishop resource archive |
 | `PK/IVORY` | archive | pk | `GameRes.Formats.Ivory.PakOpener` | yes | - | - | bridge | Ivory resource archive |
 | `PKD` | archive | pkd | `GameRes.Formats.AdvDx.PkdOpener` | yes | - | - | bridge | AdvDX engine resource archive |
 | `PKG` | archive | pkg | `GameRes.Formats.Yatagarasu.PkgOpener` | yes | - | - | bridge | Yatagarasu resource archive |
@@ -418,7 +418,7 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `SERAPH/ARCH` | archive | dat | `GameRes.Formats.Seraphim.ArchPacOpener` | yes | - | - | bridge | Seraphim engine resource archive |
 | `SERAPH/SCN` | archive | dat | `GameRes.Formats.Seraphim.ScnOpener` | yes | - | - | bridge | Seraphim engine scripts archive |
 | `SERAPH/VOICE` | archive | dat | `GameRes.Formats.Seraphim.VoiceDatOpener` | yes | - | - | bridge | Seraphim engine resource archive |
-| `SG/cOBJ` | archive | sg | `GameRes.Formats.Ivory.SgOpener` | yes | - | - | bridge | Ivory multi-frame image |
+| `SG/cOBJ` | archive | sg | `GameRes.Formats.Ivory.SgOpener` | yes | - | - | native | Ivory multi-frame image |
 | `SKA/SOHFU` | archive | ska | `GameRes.Formats.Sohfu.SkaOpener` | yes | - | - | bridge | Sohfu resource archive |
 | `SMV` | archive | smv | `GameRes.Formats.Will.SmvOpener` | yes | - | - | bridge | Tanaka Tatsuhiro's engine animation resource |
 | `SND` | archive | snd | `GameRes.Formats.Eushully.SndOpener` | yes | - | - | bridge | Eushully audio archive |
@@ -430,15 +430,15 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `SQZ` | archive | sqz | `GameRes.Formats.Musica.SqzOpener` | yes | - | - | bridge | Musica engine animated frames |
 | `SUD` | archive | sud | `GameRes.Formats.Triangle.SudOpener` | yes | - | - | bridge | Triangle audio archive |
 | `SWF` | archive | swf | `GameRes.Formats.Macromedia.SwfOpener` | yes | - | - | bridge | Shockwave Flash presentation |
-| `SZS` | archive | szs | `GameRes.Formats.Slg.SzsOpener` | yes | - | - | bridge | SLG system resource archive |
+| `SZS` | archive | szs | `GameRes.Formats.Slg.SzsOpener` | yes | - | - | native | SLG system resource archive |
 | `TAC` | archive | tac, stx | `GameRes.Formats.Tanuki.TacOpener` | yes | - | - | bridge | TanukiSoft resource archive |
 | `TAN/DO` | archive | tan | `GameRes.Formats.Ikura.TanOpener` | yes | - | - | bridge | D.O. animation resource |
 | `TCD` | archive | tcd | `GameRes.Formats.TopCat.TcdOpener` | yes | - | - | bridge | TopCat data archive |
 | `TCD1` | archive | tcd | `GameRes.Formats.TopCat.Tcd1Opener` | yes | - | - | bridge | TopCat data archive |
-| `TEX/LEAF` | archive | tex | `GameRes.Formats.Leaf.TexOpener` | yes | - | - | bridge | Leaf textures archive |
-| `TLZ` | archive | tlz | `GameRes.Formats.Otemoto.TlzOpener` | yes | - | - | bridge | Otemoto resource archive |
+| `TEX/LEAF` | archive | tex | `GameRes.Formats.Leaf.TexOpener` | yes | - | - | native | Leaf textures archive |
+| `TLZ` | archive | tlz | `GameRes.Formats.Otemoto.TlzOpener` | yes | - | - | native | Otemoto resource archive |
 | `TPF` | archive | tpf | `GameRes.Formats.Giga.TpfOpener` | yes | - | - | bridge | Giga resource archive |
-| `TTD` | archive | ttd | `GameRes.Formats.Morning.TtdOpener` | yes | - | - | bridge | Morning resource archive |
+| `TTD` | archive | ttd | `GameRes.Formats.Morning.TtdOpener` | yes | - | - | native | Morning resource archive |
 | `UCG` | archive |  | `GameRes.Formats.Parsley.UcgOpener` | yes | - | - | bridge | Software House Parsley CG archive |
 | `UK` | archive |  | `GameRes.Formats.Ucom.UkOpener` | yes | - | - | bridge | For/Ucom resource archive |
 | `UNITY/FS` | archive | , unity3d, asset | `GameRes.Formats.Unity.UnityFSOpener` | yes | - | - | bridge | Unity game engine asset archive |
@@ -447,26 +447,26 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `VFS/VNSYSTEM` | archive | vfs | `GameRes.Formats.VnSystem.VfsOpener` | yes | - | - | bridge | VNSystem engine resource archive |
 | `VOL/ELF` | archive | vol | `GameRes.Formats.Elf.VolOpener` | yes | - | - | bridge | Ancient elf resource archive |
 | `VPK` | archive | vpk | `GameRes.Formats.BlackCyc.VpkOpener` | yes | - | - | bridge | Black Cyc engine audio archive |
-| `VPK1` | archive | vpk | `GameRes.Formats.Will.VpkOpener` | yes | - | - | bridge | Tanaka Tatsuhiro's engine audio archive |
-| `VSD/AI5WIN` | archive | vsd | `GameRes.Formats.Silky.VsdOpener` | yes | - | - | bridge | AI5WIN engine video file |
+| `VPK1` | archive | vpk | `GameRes.Formats.Will.VpkOpener` | yes | - | - | native | Tanaka Tatsuhiro's engine audio archive |
+| `VSD/AI5WIN` | archive | vsd | `GameRes.Formats.Silky.VsdOpener` | yes | - | - | native | AI5WIN engine video file |
 | `WAG` | archive | wag, 4ag, 004 | `GameRes.Formats.Xuse.WagOpener` | yes | - | - | bridge | Xuse/Eternal resource archive |
 | `WAG/IAF` | archive | wag | `GameRes.Formats.Hexenhaus.WagOpener` | yes | - | - | bridge | Hexenhaus resource archive |
 | `WAR` | archive | war | `GameRes.Formats.ShiinaRio.WarOpener` | yes | - | - | bridge | ShiinaRio engine resource archive |
 | `WAR/1.0` | archive | war | `GameRes.Formats.Forest.War0Opener` | yes | - | - | bridge | Forest resource archive |
 | `WAR/SAS5` | archive | war | `GameRes.Formats.Sas5.WarOpener` | yes | - | - | bridge | SAS5 engine audio archive |
 | `WAR2/SAS5` | archive | war | `GameRes.Formats.Sas5.War2Opener` | yes | - | - | bridge | SAS5 engine audio archive |
-| `WBP` | archive | wbp | `GameRes.Formats.WildBug.WbpOpener` | yes | - | - | bridge | Wild Bug's engine resource archive |
+| `WBP` | archive | wbp | `GameRes.Formats.WildBug.WbpOpener` | yes | - | - | native | Wild Bug's engine resource archive |
 | `WIP/MULTI` | archive | wip | `GameRes.Formats.Will.WipOpener` | yes | - | - | bridge | Will Co. multi-frame image format |
 | `WSM0` | archive | wsm | `GameRes.Formats.Will.Wsm0Opener` | yes | - | - | bridge | Tanaka Tatsuhiro's engine music archive v0 |
 | `WSM1` | archive | wsm | `GameRes.Formats.Will.Wsm1Opener` | yes | - | - | bridge | Tanaka Tatsuhiro's engine music archive v1 |
 | `WSM2` | archive | wsm | `GameRes.Formats.Will.Wsm2Opener` | yes | - | - | bridge | Tanaka Tatsuhiro's engine music archive v2 |
 | `WSM4` | archive | wsm | `GameRes.Formats.Will.Wsm4Opener` | yes | - | - | bridge | Tanaka Tatsuhiro's engine music archive v4 |
 | `WVB` | archive | wvb | `GameRes.Formats.Xuse.WvbOpener` | yes | - | - | bridge | Xuse audio resource archive |
-| `WVX` | archive | wvx, wrc | `GameRes.Formats.Will.WrcOpener` | yes | - | - | bridge | Tanaka Tatsuhiro's engine audio archive |
-| `XARC/XUSE` | archive | arc | `GameRes.Formats.Xuse.XarcOpener` | yes | - | - | bridge | Xuse resource archive |
+| `WVX` | archive | wvx, wrc | `GameRes.Formats.Will.WrcOpener` | yes | - | - | native | Tanaka Tatsuhiro's engine audio archive |
+| `XARC/XUSE` | archive | arc | `GameRes.Formats.Xuse.XarcOpener` | yes | - | - | native | Xuse resource archive |
 | `XFL` | archive | xfl | `GameRes.Formats.Liar.XflOpener` | yes | - | yes | bridge | Liar-soft game resource archive |
 | `XP3` | archive | xp3, exe | `GameRes.Formats.KiriKiri.Xp3Opener` | yes | - | yes | native | KiriKiri game engine resource archive |
-| `XPK` | archive | xpk | `GameRes.Formats.KiriKiri.XpkOpener` | yes | - | - | bridge | KAG System resource archive |
+| `XPK` | archive | xpk | `GameRes.Formats.KiriKiri.XpkOpener` | yes | - | - | native | KAG System resource archive |
 | `YKC` | archive | ykc, dat | `GameRes.Formats.Yuka.YkcOpener` | yes | - | yes | native | Yuka engine resource archive |
 | `YPF` | archive | ypf | `GameRes.Formats.YuRis.YpfOpener` | yes | - | yes | native | Yu-Ris game engine resource archive |
 | `ZIP` | archive | zip, vndat | `GameRes.Formats.PkWare.ZipOpener` | yes | - | yes | bridge | PKWARE archive format |
@@ -543,10 +543,10 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `ALB` | image | alb | `GameRes.Formats.Slg.AlbFormat` | - | yes | yes | bridge | SLG system image format |
 | `ALO` | image | alo | `GameRes.Formats.BeF.AloFormat` | - | yes | yes | bridge | Obfuscated bitmap |
 | `ALP/GAMESYSTEM` | image | alp | `GameRes.Formats.GameSystem.AlpFormat` | - | yes | yes | bridge | 'Game System' grayscale image format |
-| `ALP/MEGU` | image | alp | `GameRes.Formats.Megu.AlpFormat` | - | yes | yes | bridge | Masys alpha channel bitmap |
+| `ALP/MEGU` | image | alp | `GameRes.Formats.Megu.AlpFormat` | - | yes | yes | native | Masys alpha channel bitmap |
 | `AM/MAI` | image | amp, ami | `GameRes.Formats.MAI.AmFormat` | - | yes | yes | bridge | MAI image with alpha-channel |
 | `AMAP` | image | af | `GameRes.Formats.Tanuki.AmapFormat` | - | yes | yes | bridge | TanukiSoft bitmap format |
-| `ANT` | image | ant | `GameRes.Formats.Ego.AntFormat` | - | yes | yes | bridge | Studio e.go! bitmap format |
+| `ANT` | image | ant | `GameRes.Formats.Ego.AntFormat` | - | yes | yes | native | Studio e.go! bitmap format |
 | `AO/KAGUYA` | image | sp_ | `GameRes.Formats.Kaguya.AoFormat` | - | yes | yes | bridge | KaGuYa script engine image format |
 | `AP` | image | bg_, cg_, cgw, sp_, aps, alp, prs | `GameRes.Formats.Kaguya.ApFormat` | - | yes | yes | bridge | KaGuYa script engine image format |
 | `AP-0` | image | alp | `GameRes.Formats.Kaguya.Ap0Format` | - | yes | yes | bridge | KaGuYa script engine grayscale image format |
@@ -562,7 +562,7 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `BCF` | image | bcf | `GameRes.Formats.Basil.BcfFormat` | - | yes | yes | bridge | BasiL image format |
 | `BGD` | image | bgd | `GameRes.Formats.GameSystem.BgdFormat` | - | yes | yes | bridge | 'GameSystem' background image format |
 | `BGI` | image | , bgi, _bg, bg | `GameRes.Formats.BGI.BgiFormat` | - | yes | yes | bridge | BGI/Ethornell image format |
-| `BGRA` | image | argb, arg | `GameRes.Formats.G2.BgraFormat` | - | yes | yes | bridge | G2 engine image format |
+| `BGRA` | image | argb, arg | `GameRes.Formats.G2.BgraFormat` | - | yes | yes | native | G2 engine image format |
 | `BIP` | image | bip | `GameRes.Formats.Cri.BipFormat` | - | yes | yes | bridge | PS2 tiled bitmap format |
 | `BJR` | image | bjr | `GameRes.Formats.Leaf.BjrFormat` | - | yes | yes | bridge | Leaf obfuscated bitmap |
 | `BMD` | image | bmd | `GameRes.Formats.BlackRainbow.BmdFormat` | - | yes | yes | bridge | Black Rainbow bitmap format |
@@ -572,12 +572,12 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `BMP/NNNN` | image |  | `GameRes.Formats.Mokopro.NNNNBmpFormat` | - | yes | yes | bridge | Mokopro compressed bitmap |
 | `BMP/RLE` | image | bmp | `GameRes.Formats.Interheart.BmpRleFormat` | - | yes | yes | bridge | Candy Soft RLE-compressed bitmap |
 | `BMP/uGOS` | image | bmp | `GameRes.Formats.uGOS.DetBmpFormat` | - | yes | yes | bridge | μ-GameOperationSystem compressed bitmap |
-| `BMZ` | image | bmz | `GameRes.Formats.BlackRainbow.BmzFormat` | - | yes | yes | bridge | Compressed bitmap format |
+| `BMZ` | image | bmz | `GameRes.Formats.BlackRainbow.BmzFormat` | - | yes | yes | native | Compressed bitmap format |
 | `BM_` | image | bm_, gpp, meh, gr_ | `GameRes.Formats.Bm_Format` | - | yes | yes | bridge | LZ-compressed bitmap |
 | `BPC` | image | bpc | `GameRes.Formats.CsWare.BpcFormat` | - | yes | yes | bridge | C's ware bitmap format |
-| `BPIC` | image | bpic | `GameRes.Formats.Softpal.BpicFormat` | - | yes | yes | bridge | Softpal engine image format |
+| `BPIC` | image | bpic | `GameRes.Formats.Softpal.BpicFormat` | - | yes | yes | native | Softpal engine image format |
 | `BSG` | image | bsg | `GameRes.Formats.Bishop.BsgFormat` | - | yes | yes | bridge | Bishop image format |
-| `BTN/SUR` | image | btn | `GameRes.Formats.Tama.BtnFormat` | - | yes | yes | bridge | TamaSoft ADV system button image |
+| `BTN/SUR` | image | btn | `GameRes.Formats.Tama.BtnFormat` | - | yes | yes | native | TamaSoft ADV system button image |
 | `C24` | image | c24 | `GameRes.Formats.Foster.C24Format` | - | yes | yes | bridge | Foster game engine image format |
 | `C25` | image | c25 | `GameRes.Formats.Foster.C25Format` | - | yes | yes | bridge | BeF game engine image format |
 | `CB` | image | CB, CLB | `GameRes.Formats.Seraphim.SeraphCbImage` | - | yes | yes | bridge | Seraphim engine image format |
@@ -587,11 +587,11 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `CFP/REB2` | image | cfp | `GameRes.Formats.Tail.Cfp2Format` | - | yes | yes | bridge | Tail transparent bitmap |
 | `CG` | image | cg | `GameRes.Formats.Ags.CgFormat` | - | yes | yes | bridge | Anime Game System image format |
 | `CGD` | image | cgd, crgb | `GameRes.Formats.GameSystem.CgdFormat` | - | yes | yes | bridge | 'GameSystem' CG image format |
-| `CGD/CARRIERE` | image | cgd | `GameRes.Formats.Carriere.CgdFormat` | - | yes | yes | bridge | Carriere image format |
+| `CGD/CARRIERE` | image | cgd | `GameRes.Formats.Carriere.CgdFormat` | - | yes | yes | native | Carriere image format |
 | `CGF/CADATH` | image | cgf | `GameRes.Formats.Cadath.CgfFormat` | - | yes | yes | bridge | Cadath image format |
 | `CHD` | image | chd | `GameRes.Formats.Forest.ChdFormat` | - | yes | yes | bridge | Forest image format |
 | `CHR` | image | chr | `GameRes.Formats.GameSystem.ChrFormat` | - | yes | yes | bridge | 'Game System' character image format |
-| `CLM` | image | clm | `GameRes.Formats.FC01.ClmFormat` | - | yes | yes | bridge | F&C Co. image format |
+| `CLM` | image | clm | `GameRes.Formats.FC01.ClmFormat` | - | yes | yes | native | F&C Co. image format |
 | `CLS` | image |  | `GameRes.Formats.Lambda.ClsFormat` | - | yes | yes | bridge | Lambda engine image format |
 | `CM/MAI` | image | cmp | `GameRes.Formats.MAI.CmFormat` | - | yes | yes | bridge | MAI image format |
 | `CP3` | image | cp3 | `GameRes.Formats.Seraphim.Cp3Format` | - | yes | yes | bridge | Seraphim engine multi-frame image |
@@ -656,8 +656,8 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `GP/EUSHULLY` | image | gpcf | `GameRes.Formats.Eushully.GpFormat` | - | yes | yes | bridge | Old Eushully graphic format |
 | `GP8` | image | gp8 | `GameRes.Formats.Elf.Gp8Format` | - | yes | yes | bridge | Ai5 engine indexed image format |
 | `GPC` | image | gpc | `GameRes.Formats.Ucom.GpcFormat` | - | yes | yes | bridge | For/Ucom image format |
-| `GPD` | image | gpd | `GameRes.Formats.Antique.GpdFormat` | - | yes | yes | bridge | An*tique image format |
-| `GPD/ANKH` | image | gpd | `GameRes.Formats.Ankh.GpdFormat` | - | yes | yes | bridge | Ankh image format |
+| `GPD` | image | gpd | `GameRes.Formats.Antique.GpdFormat` | - | yes | yes | native | An*tique image format |
+| `GPD/ANKH` | image | gpd | `GameRes.Formats.Ankh.GpdFormat` | - | yes | yes | native | Ankh image format |
 | `GPH` | image | gph | `GameRes.Formats.Elf.GphFormat` | - | yes | yes | bridge | Elf GPH image format |
 | `GPS` | image | gps, gp2, cmp | `GameRes.Formats.Abel.GpsFormat` | - | yes | yes | bridge | ADVEngine compressed bitmap |
 | `GR` | image | gr | `GameRes.Formats.Eagls.GrFormat` | - | yes | yes | bridge | EAGLS engine compressed bitmap |
@@ -665,9 +665,9 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `GR2/Pola` | image | gr2 | `GameRes.Formats.AdvSys.PolaFormat` | - | yes | yes | bridge | AdvSys engine compressed image format |
 | `GR3` | image | grp | `GameRes.Formats.NeXAS.GrpFormat` | - | yes | yes | bridge | NeXAS engine image format |
 | `GRA` | image | gra | `GameRes.Formats.MnoViolet.GraFormat` | - | yes | yes | bridge | M no Violet image format |
-| `GRA/VS` | image | gra | `GameRes.Formats.Kurumi.GraFormat` | - | yes | yes | bridge | Virgin Snow image format |
+| `GRA/VS` | image | gra | `GameRes.Formats.Kurumi.GraFormat` | - | yes | yes | native | Virgin Snow image format |
 | `GRC` | image | grc | `GameRes.Formats.Jikkenshitsu.GrcFormat` | - | yes | yes | bridge | Studio Jikkenshitsu image format |
-| `GRD` | image | grd | `GameRes.Formats.Silky.GrdFormat` | - | yes | yes | bridge | Silky's compressed bitmap format |
+| `GRD` | image | grd | `GameRes.Formats.Silky.GrdFormat` | - | yes | yes | native | Silky's compressed bitmap format |
 | `GRD/SJ` | image | grd | `GameRes.Formats.Jikkenshitsu.GrdFormat` | - | yes | yes | bridge | Studio Jikkenshitsu image format |
 | `GRD/TMR-HIRO` | image | grd,  | `GameRes.Formats.TmrHiro.GrdFormat` | - | yes | yes | bridge | Tmr-Hiro ADV System image format |
 | `GRP` | image | grp | `GameRes.Formats.Amaterasu.GrpFormat` | - | yes | yes | bridge | âge proprietary image format |
@@ -676,12 +676,12 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `GRP/ENC` | image | grp | `GameRes.Formats.Cherry.GrpEncFormat` | - | yes | - | bridge | Cherry Soft encrypted image format |
 | `GRX` | image | grx | `GameRes.Formats.UMeSoft.GrxFormat` | - | yes | yes | bridge | U-Me Soft image format |
 | `GSA` | image | gsa, g01, g02, g03, g04, g05, g06, g07, g08, g09, g10, g11, g12, gs1, gs2, gs3, gs4, gs5, gs6, gs7, gs8, gs9 | `GameRes.Formats.Bishop.GsaFormat` | - | yes | yes | bridge | Bishop image format |
-| `GTX` | image | gtx | `GameRes.Formats.MicroVision.GpcFormat` | - | yes | yes | bridge | MicroVision image format |
+| `GTX` | image | gtx | `GameRes.Formats.MicroVision.GpcFormat` | - | yes | yes | native | MicroVision image format |
 | `GWD` | image | gwd | `GameRes.Formats.AdvSys.GwdFormat` | - | yes | yes | bridge | AdvSys3 engine image format |
 | `GXT` | image | gxt | `GameRes.Formats.Cri.GxtFormat` | - | yes | yes | bridge | CRI Middleware image format |
 | `GYU` | image | gyu, lvg | `GameRes.Formats.ExHibit.GyuFormat` | - | yes | yes | bridge | ExHIBIT engine image format |
 | `GsPIC` | image | pic | `GameRes.Formats.Gs.PicFormat` | - | yes | yes | bridge | GsPack image format |
-| `HBM` | image | hbm | `GameRes.Formats.Rits.HbmFormat` | - | yes | yes | bridge | Rit's image format |
+| `HBM` | image | hbm | `GameRes.Formats.Rits.HbmFormat` | - | yes | yes | native | Rit's image format |
 | `HG2` | image | hg2 | `GameRes.Formats.CatSystem.Hg2Format` | - | yes | yes | bridge | CatSystem engine image format |
 | `HG3` | image | hg3 | `GameRes.Formats.CatSystem.Hg3Format` | - | yes | yes | bridge | CatSystem engine image format |
 | `HIP` | image | hip | `GameRes.Formats.Elf.HipFormat` | - | yes | yes | bridge | elf composite image format |
@@ -704,11 +704,11 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `ISG` | image | isg | `GameRes.Formats.ISM.IsgFormat` | - | yes | yes | bridge | ISM engine image format |
 | `JBP` | image | jbp | `GameRes.Formats.Sviu.JbpFormat` | - | yes | yes | bridge | SVIU System image format |
 | `JPEG` | image | jpg, jpeg | `GameRes.JpegFormat` | - | yes | yes | bridge | JPEG image file format |
-| `KG` | image | kg | `GameRes.Formats.Interheart.KgFormat` | - | yes | yes | bridge | Interheart image format |
+| `KG` | image | kg | `GameRes.Formats.Interheart.KgFormat` | - | yes | yes | native | Interheart image format |
 | `KG/ABOGADO` | image | kg | `GameRes.Formats.Abogado.KgFormat` | - | yes | yes | bridge | AbogadoPowers image format |
 | `KGF` | image | kgf | `GameRes.Formats.Cadath.KgfFormat` | - | yes | yes | bridge | Cadath image format |
 | `KGP` | image | kgp | `GameRes.Formats.KScript.KgpFormat` | - | yes | yes | bridge | KScript image format |
-| `KSL` | image | ksl | `GameRes.Formats.KScript.KslFormat` | - | yes | yes | bridge | KScript grayscale image format |
+| `KSL` | image | ksl | `GameRes.Formats.KScript.KslFormat` | - | yes | yes | native | KScript grayscale image format |
 | `LAG` | image | lag | `GameRes.Formats.Strikes.LagFormat` | - | yes | yes | bridge | Strikes image format |
 | `LFG` | image | lfg | `GameRes.Formats.Leaf.LfgFormat` | - | yes | yes | bridge | Leaf image format |
 | `LGF` | image | lgf | `GameRes.Formats.Leaf.LgfFormat` | - | yes | yes | bridge | Leaf image format |
@@ -718,7 +718,7 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `LZS` | image | lzs | `GameRes.Formats.Misc.LzsFormat` | - | yes | yes | bridge | LZSS-compressed bitmap |
 | `MAG` | image | mag | `GameRes.Formats.Banana.MagFormat` | - | yes | yes | bridge | BANANA Shu-Shu image format |
 | `MAG/MAKI02` | image | mag | `GameRes.Formats.Otemoto.MagFormat` | - | yes | yes | bridge | Otemoto image format |
-| `MAL` | image | mal | `GameRes.Formats.Valkyria.MalFormat` | - | yes | yes | bridge | Valkyria mask image format |
+| `MAL` | image | mal | `GameRes.Formats.Valkyria.MalFormat` | - | yes | yes | native | Valkyria mask image format |
 | `MCG` | image | mcg | `GameRes.Formats.FC01.McgFormat` | - | yes | yes | bridge | F&C Co. image format |
 | `MCG/MEBIUS` | image | mcg, msk | `GameRes.Formats.Mebius.McgFormat` | - | yes | yes | bridge | Mebius image format |
 | `MFC` | image | mfc | `GameRes.Formats.Vitamin.MfcFormat` | - | yes | yes | bridge | Vitamin image with alpha channel |
@@ -733,21 +733,21 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `MOE` | image | moe, shw | `GameRes.Formats.Ivory.MoeFormat` | - | yes | yes | bridge | Ivory image format |
 | `MOE/MMD` | image | moe | `GameRes.Formats.Ivory.MmdFormat` | - | yes | yes | bridge | Ivory image format |
 | `MSK/AI5` | image | msk | `GameRes.Formats.Elf.MskFormat` | - | yes | yes | bridge | Ai5 engine image mask |
-| `MSK/ANKH` | image | msk | `GameRes.Formats.Ankh.MskFormat` | - | yes | yes | bridge | Ankh bitmap format |
+| `MSK/ANKH` | image | msk | `GameRes.Formats.Ankh.MskFormat` | - | yes | yes | native | Ankh bitmap format |
 | `MSK/G16` | image | msk | `GameRes.Formats.Elf.Msk16Format` | - | yes | yes | bridge | Ai5 engine image mask |
 | `MSK/MAI` | image | msk | `GameRes.Formats.MAI.MaskFormat` | - | yes | yes | bridge | MAI indexed image format |
-| `MSK0` | image | msk | `GameRes.Formats.Purple.MskFormat` | - | yes | yes | bridge | Cvns engine grayscale image format |
+| `MSK0` | image | msk | `GameRes.Formats.Purple.MskFormat` | - | yes | yes | native | Cvns engine grayscale image format |
 | `MTL` | image | mtl | `GameRes.Formats.Zyx.MtlFormat` | - | yes | yes | bridge | Zyx image format |
-| `MWP` | image | mwp, bmp | `GameRes.Formats.Emic.MwpFormat` | - | yes | yes | bridge | Emic engine bitmap |
-| `NG3` | image | ng3 | `GameRes.Formats.Basil.Ng3Format` | - | yes | yes | bridge | BasiL image format |
-| `NGP` | image | ngp | `GameRes.Formats.Nags.NgpFormat` | - | yes | yes | bridge | NAGS engine image format |
-| `OPF` | image | opf | `GameRes.Formats.HCSystem.OpfFormat` | - | yes | yes | bridge | hcsystem engine image format |
+| `MWP` | image | mwp, bmp | `GameRes.Formats.Emic.MwpFormat` | - | yes | yes | native | Emic engine bitmap |
+| `NG3` | image | ng3 | `GameRes.Formats.Basil.Ng3Format` | - | yes | yes | native | BasiL image format |
+| `NGP` | image | ngp | `GameRes.Formats.Nags.NgpFormat` | - | yes | yes | native | NAGS engine image format |
+| `OPF` | image | opf | `GameRes.Formats.HCSystem.OpfFormat` | - | yes | yes | native | hcsystem engine image format |
 | `P/4AG` | image | p | `GameRes.Formats.Xuse.P4AGFormat` | - | yes | yes | bridge | Xuse/Eternal obfuscated PNG image |
 | `PB00` | image | pb | `GameRes.Formats.Mixwill.Pb00Format` | - | yes | yes | bridge | Mixwill soft image format |
 | `PB2` | image | pb2 | `GameRes.Formats.Purple.Pb2Format` | - | yes | yes | bridge | CVNS engine image format |
 | `PB3` | image | pb3 | `GameRes.Formats.Purple.Pb3Format` | - | yes | yes | bridge | Purple Software image format |
 | `PBM` | image | pbm | `GameRes.Formats.Nekopunch.PbmFormat` | - | yes | yes | bridge | Studio Nekopunch compressed bitmap |
-| `PCG` | image | pcg | `GameRes.Formats.Parsley.PcgFormat` | - | yes | yes | bridge | Software House Parsley image format |
+| `PCG` | image | pcg | `GameRes.Formats.Parsley.PcgFormat` | - | yes | yes | native | Software House Parsley image format |
 | `PDT` | image | pdt | `GameRes.Formats.RealLive.PdtFormat` | - | yes | yes | bridge | AVG32 engine image format |
 | `PGA` | image | pga | `GameRes.Formats.Palette.PgaFormat` | - | yes | yes | bridge | Palette obfuscated PNG image |
 | `PGD/00_C` | image | pgd | `GameRes.Formats.Softpal.Pgd00Format` | - | yes | yes | bridge | Image format used by Softpal subsidiaries |
@@ -771,7 +771,7 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `PRT` | image | prt, cps | `GameRes.Formats.Kid.PrtFormat` | - | yes | yes | bridge | KID image format |
 | `PSB` | image | psb | `GameRes.Formats.Pvns.PsbFormat` | - | yes | yes | bridge | PVNS engine image format |
 | `PSD` | image | psd | `GameRes.Formats.Adobe.PsdFormat` | - | yes | yes | bridge | Adobe Photoshop image format |
-| `PSM` | image | psm | `GameRes.Formats.Misc.PsmFormat` | - | yes | yes | bridge | Obfuscated PNG image |
+| `PSM` | image | psm | `GameRes.Formats.Misc.PsmFormat` | - | yes | yes | native | Obfuscated PNG image |
 | `PT1` | image | pt1 | `GameRes.Formats.Ffa.Pt1Format` | - | yes | yes | bridge | FFA System RGB image format |
 | `PTI` | image | pti | `GameRes.Formats.Misc.PtiFormat` | - | yes | yes | bridge | Custom BMP image |
 | `PX` | image | px | `GameRes.Formats.Leaf.PxFormat` | - | yes | yes | bridge | Leaf image format |
@@ -780,7 +780,7 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `RCT` | image | rct | `GameRes.Formats.Majiro.RctFormat` | - | yes | yes | bridge | Majiro game engine RGB image format |
 | `RIP` | image | rip, sia | `GameRes.Formats.Rugp.RipFormat` | - | yes | yes | bridge | rUGP compressed image format |
 | `RMSK/SILKY'S` | image | msk | `GameRes.Formats.Silky.RmskFormat` | - | yes | yes | bridge | Silky's bitmap mask format |
-| `RMT` | image | rmt | `GameRes.Formats.Elf.RmtFormat` | - | yes | yes | bridge | Ai5 engine compressed image format |
+| `RMT` | image | rmt | `GameRes.Formats.Elf.RmtFormat` | - | yes | yes | native | Ai5 engine compressed image format |
 | `S25` | image | s25 | `GameRes.Formats.ShiinaRio.S25Format` | - | yes | yes | bridge | ShiinaRio image format |
 | `S5I` | image | s5i | `GameRes.Formats.Rugp.S5iFormat` | - | yes | yes | bridge | rUGP engine image format |
 | `SBI` | image | cmp | `GameRes.Formats.Vitamin.SbiFormat` | - | yes | yes | bridge | Vitamin image format |
@@ -792,16 +792,16 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `SPD` | image | spd | `GameRes.Formats.TopCat.SpdFormat` | - | yes | yes | bridge | TopCat compressed image format |
 | `SPL` | image | spl | `GameRes.Formats.Zyx.SplFormat` | - | yes | yes | bridge | Zyx tiled image format |
 | `SUR` | image | sur | `GameRes.Formats.Tama.SurFormat` | - | yes | yes | bridge | TamaSoft ADV system image |
-| `SYG` | image | syg | `GameRes.Formats.WestVision.SygFormat` | - | yes | yes | bridge | Risa game platform system image |
+| `SYG` | image | syg | `GameRes.Formats.WestVision.SygFormat` | - | yes | yes | native | Risa game platform system image |
 | `TAN` | image | tan | `GameRes.Formats.Ikura.TanFormat` | - | yes | yes | bridge | D.O. animation resource |
-| `TB1` | image | tb1 | `GameRes.Formats.TinkerBell.Tb1Format` | - | yes | yes | bridge | TinkerBell image format |
+| `TB1` | image | tb1 | `GameRes.Formats.TinkerBell.Tb1Format` | - | yes | yes | native | TinkerBell image format |
 | `TEXB` | image | texb | `GameRes.Formats.GameSystem.TexbFormat` | - | yes | yes | bridge | 'Game System' texture image format |
 | `TGA` | image | tga | `GameRes.TgaFormat` | - | yes | yes | bridge | Truevision TGA image |
 | `TGF` | image | tgf | `GameRes.Formats.Tactics.TgfFormat` | - | yes | yes | bridge | Tactics graphics file |
 | `TIC` | image | tic | `GameRes.Formats.Slg.TicFormat` | - | yes | yes | bridge | SLG system encrypted JPEG image |
 | `TIFF` | image | tif, tiff | `GameRes.TifFormat` | - | yes | yes | bridge | Tagged Image File Format |
 | `TIG` | image | tig | `GameRes.Formats.Slg.TigFormat` | - | yes | yes | bridge | SLG system encrypted PNG image |
-| `TIL` | image | til | `GameRes.Formats.FC01.TilFormat` | - | yes | yes | bridge | AGSI tiled image format |
+| `TIL` | image | til | `GameRes.Formats.FC01.TilFormat` | - | yes | yes | native | AGSI tiled image format |
 | `TIM/SLG` | image | tim | `GameRes.Formats.Slg.TimFormat` | - | yes | yes | bridge | SLG system encrypted image |
 | `TIM2` | image | tm2, ext | `GameRes.Formats.DigitalWorks.Tim2Format` | - | yes | yes | bridge | PlayStation/2 image format |
 | `TLG` | image | tlg, tlg5, tlg6 | `GameRes.Formats.KiriKiri.TlgFormat` | - | yes | yes | bridge | KiriKiri game engine image format |
@@ -811,7 +811,7 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `UTAGE` | image | utage | `GameRes.Formats.Unity.Utage.UtageFormat` | - | yes | yes | bridge | Utage engine encrypted image |
 | `VRS/DO` | image | vrs | `GameRes.Formats.Ikura.DoFormat` | - | yes | yes | bridge | D.O. image format |
 | `WBM` | image | wbm | `GameRes.Formats.WildBug.WbmFormat` | - | yes | yes | bridge | Wild Bug's image format |
-| `WBM/HYPATIA` | image | wbm | `GameRes.Formats.Hypatia.WbmFormat` | - | yes | yes | bridge | Hypatia bitmap format |
+| `WBM/HYPATIA` | image | wbm | `GameRes.Formats.Hypatia.WbmFormat` | - | yes | yes | native | Hypatia bitmap format |
 | `WCG` | image | wcg | `GameRes.Formats.Liar.WcgFormat` | - | yes | yes | bridge | Liar-soft proprietary image format |
 | `WIP` | image | wip, wi0, msk, mos | `GameRes.Formats.Will.WipFormat` | - | yes | yes | bridge | Will Co. image format |
 | `WM2` | image | wm2 | `GameRes.Formats.FC01.Wm2Format` | - | yes | yes | bridge | F&C Co. bitmap mask |

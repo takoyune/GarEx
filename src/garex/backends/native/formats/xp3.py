@@ -14,8 +14,8 @@ from pathlib import Path
 from typing import BinaryIO, ClassVar
 
 from garex.backends.native.base import NativeFormat, register_format
-from garex.backends.native.binary import BinaryReader
-from garex.errors import CorruptArchiveError
+from garex.backends.native.binary import BinaryReader, DEFAULT_MAX_DECOMPRESS_SIZE, safe_zlib_decompress
+from garex.errors import CorruptArchiveError, EncryptedArchiveError
 from garex.models import ArchiveInfo, Entry
 
 XP3_MAGIC = b"XP3\r\n \n\x1a\x8bg\x01"  # 11 bytes
@@ -23,6 +23,7 @@ SEC_FILE = 0x656C6946  # "File"
 SEC_INFO = 0x6F666E69  # "info"
 SEC_SEGM = 0x6D676573  # "segm"
 SEC_ADLR = 0x726C6461  # "adlr"
+MAX_XP3_INDEX_SIZE = DEFAULT_MAX_DECOMPRESS_SIZE
 
 
 def _read_index_buffer(reader: BinaryReader) -> bytes:
@@ -50,15 +51,20 @@ def _read_index_buffer(reader: BinaryReader) -> bytes:
     header_type = reader.read_u8()
     if header_type == 0:
         header_size = reader.read_i64()
+        if header_size < 0 or header_size > MAX_XP3_INDEX_SIZE or (
+            reader.length >= 0 and header_size > reader.remaining()
+        ):
+            raise CorruptArchiveError(f"XP3 index size out of bounds: {header_size}")
         return reader.read_bytes(header_size)
     if header_type == 1:
         packed_size = reader.read_i64()
         _unpacked_size = reader.read_i64()
+        if packed_size < 0 or packed_size > MAX_XP3_INDEX_SIZE or (
+            reader.length >= 0 and packed_size > reader.remaining()
+        ):
+            raise CorruptArchiveError(f"XP3 packed index size out of bounds: {packed_size}")
         compressed = reader.read_bytes(packed_size)
-        try:
-            return zlib.decompress(compressed)
-        except Exception as exc:
-            raise CorruptArchiveError(f"Corrupted XP3 compressed index: {exc}") from exc
+        return safe_zlib_decompress(compressed, max_size=MAX_XP3_INDEX_SIZE)
 
     raise CorruptArchiveError(f"Unsupported XP3 index compression type: {header_type}")
 
@@ -77,12 +83,18 @@ def _parse_file_entry(
         sec_sig = reader.read_u32()
         sec_size = reader.read_i64()
         sec_next = reader.tell() + sec_size
+        if sec_size < 0 or sec_next > chunk_limit:
+            raise CorruptArchiveError(f"XP3 section size {sec_size} out of bounds")
 
         if sec_sig == SEC_INFO:
-            _flags = reader.read_u32()
+            flags = reader.read_u32()
+            if flags & 0x80000000:
+                raise EncryptedArchiveError("XP3 archive contains encrypted entries")
             unpacked_size = reader.read_i64()
             packed_size = reader.read_i64()
             name_len = reader.read_u16()
+            if reader.tell() + name_len * 2 > sec_next:
+                raise CorruptArchiveError("XP3 INFO entry filename exceeds section bounds")
             name_bytes = reader.read_bytes(name_len * 2)
             entry_name = name_bytes.decode("utf-16le", errors="replace").replace("\\", "/")
         elif sec_sig == SEC_SEGM:
@@ -158,9 +170,6 @@ class Xp3Format(NativeFormat):
     extensions: ClassVar[tuple[str, ...]] = ("xp3",)
     can_write: ClassVar[bool] = True
 
-    def __init__(self) -> None:
-        self._segments_cache: dict[tuple[int, str], list[tuple[int, int, int, bool]]] = {}
-
     def probe(self, reader: BinaryReader) -> bool:
         """Probe for KiriKiri XP3 archive signature."""
         if reader.length < 19:
@@ -181,21 +190,25 @@ class Xp3Format(NativeFormat):
         idx_reader = BinaryReader(io.BytesIO(index_bytes))
 
         entries: list[Entry] = []
-        cache_key_prefix = id(reader)
+        seg_cache: dict[str, list[tuple[int, int, int, bool]]] = {}
 
         while idx_reader.tell() + 12 <= idx_reader.length:
             chunk_sig = idx_reader.read_u32()
             chunk_size = idx_reader.read_i64()
             chunk_next = idx_reader.tell() + chunk_size
+            if chunk_size < 0 or chunk_next > idx_reader.length:
+                raise CorruptArchiveError(f"XP3 index chunk size {chunk_size} out of bounds")
 
             if chunk_sig == SEC_FILE:
                 parsed = _parse_file_entry(idx_reader, chunk_next)
                 if parsed is not None:
                     entry, segments = parsed
                     entries.append(entry)
-                    self._segments_cache[(cache_key_prefix, entry.name)] = segments
+                    seg_cache[entry.name] = segments
 
             idx_reader.seek(chunk_next)
+
+        reader.cache["xp3_segments"] = seg_cache
 
         info = ArchiveInfo(
             format=self.tag,
@@ -207,8 +220,8 @@ class Xp3Format(NativeFormat):
 
     def read_entry(self, reader: BinaryReader, entry: Entry) -> bytes:
         """Extract and decompress entry bytes from XP3 archive."""
-        cache_key = (id(reader), entry.name)
-        segments = self._segments_cache.get(cache_key)
+        seg_cache = reader.cache.get("xp3_segments")
+        segments = seg_cache.get(entry.name) if isinstance(seg_cache, dict) else None
 
         if not segments:
             # Fallback single segment assumption if cache misses
@@ -216,14 +229,14 @@ class Xp3Format(NativeFormat):
             read_len = entry.packed_size if is_comp else entry.size
             reader.seek(entry.offset)
             raw = reader.read_bytes(read_len)
-            return zlib.decompress(raw) if is_comp else raw
+            return safe_zlib_decompress(raw) if is_comp else raw
 
         chunks: list[bytes] = []
         for offset, size, packed_size, is_compressed in segments:
             reader.seek(offset)
             if is_compressed:
                 raw_chunk = reader.read_bytes(packed_size)
-                chunks.append(zlib.decompress(raw_chunk))
+                chunks.append(safe_zlib_decompress(raw_chunk))
             else:
                 chunks.append(reader.read_bytes(size))
 

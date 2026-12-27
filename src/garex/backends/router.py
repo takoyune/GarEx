@@ -9,7 +9,12 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 
 from garex.backends.base import BaseBackend
-from garex.errors import BridgeNotFoundError, EncryptedArchiveError, UnsupportedFormatError
+from garex.errors import (
+    BridgeNotFoundError,
+    CorruptArchiveError,
+    EncryptedArchiveError,
+    UnsupportedFormatError,
+)
 
 if TYPE_CHECKING:
     from garex.backends.bridge import BridgeBackend
@@ -30,7 +35,7 @@ def get_bridge_backend() -> BridgeBackend | None:
         try:
             from garex.backends.bridge import BridgeBackend
             _DEFAULT_BRIDGE = BridgeBackend()
-        except (BridgeNotFoundError, Exception):
+        except BridgeNotFoundError:
             _DEFAULT_BRIDGE = None
     return _DEFAULT_BRIDGE
 
@@ -76,6 +81,7 @@ def route_archive(
 
     # mode == "auto": Native first, then bridge fallback
     native = native_backend or get_native_backend()
+    native_error: CorruptArchiveError | None = None
     try:
         res = native.probe(path)
         if res:
@@ -83,18 +89,30 @@ def route_archive(
             return native, info, entries
     except EncryptedArchiveError:
         raise
+    except CorruptArchiveError as exc:
+        native_error = exc
     except Exception:
         pass  # Fall back to bridge if native listing fails
 
     bridge = bridge_backend or get_bridge_backend()
+    bridge_error: CorruptArchiveError | None = None
     if bridge is not None:
         try:
             res = bridge.probe(path)
             if res:
                 info, entries = bridge.list_entries(path)
                 return bridge, info, entries
+        except EncryptedArchiveError:
+            raise
+        except CorruptArchiveError as exc:
+            bridge_error = exc
         except Exception:
             pass
+
+    if native_error is not None:
+        raise native_error
+    if bridge_error is not None:
+        raise bridge_error
 
     raise UnsupportedFormatError(f"Unsupported visual novel archive format: '{path.name}'")
 

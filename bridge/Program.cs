@@ -743,6 +743,13 @@ namespace GarexBridge
                 {
                     xp3Options.RetainDirs = true;
                 }
+                if (options is GameRes.Formats.YuRis.YpfOptions ypfOptions)
+                {
+                    if (ypfOptions.Key > 0xff)
+                        ypfOptions.Key = 0;
+                    if (ypfOptions.Version == 0)
+                        ypfOptions.Version = 0x1F4;
+                }
 
                 tmpFile = Path.Combine(destDir, Path.GetRandomFileName() + ".tmp");
                 using (var outputStream = File.Create(tmpFile))

@@ -1,6 +1,8 @@
 """Main executable entrypoint for python -m garex."""
 
+import sys
+
 from garex.cli import main
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

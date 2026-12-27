@@ -3,10 +3,42 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import garex
+
+
+def _error_hint(exc: Exception) -> str:
+    if isinstance(exc, FileNotFoundError):
+        return "Verify the file path exists and is readable."
+    if isinstance(exc, KeyError):
+        return "Run 'garex list <archive> --json' to inspect available entry names."
+    if isinstance(exc, garex.EncryptedArchiveError):
+        return "This archive is encrypted and requires a decryption key or scheme."
+    if isinstance(exc, garex.BridgeNotFoundError):
+        return "Use '--backend native' for cross-platform formats or build/fetch the Windows bridge."
+    if isinstance(exc, garex.UnsupportedFormatError):
+        return "Run 'garex formats --json' to see supported archive formats."
+    if isinstance(exc, garex.CorruptArchiveError):
+        return "The archive may be truncated, corrupted, or use an unsupported variant."
+    return "Check command arguments and try again with --help."
+
+
+def _emit_error(exc: Exception, *, as_json: bool, code: str | None = None) -> None:
+    if as_json:
+        payload = {
+            "error": True,
+            "error_code": code or type(exc).__name__,
+            "message": str(exc),
+            "hint": _error_hint(exc),
+        }
+        sys.stderr.write(json.dumps(payload, ensure_ascii=False) + "\n")
+    else:
+        prefix = "Error" if isinstance(exc, (garex.GarexError, FileNotFoundError, KeyError)) else "Unexpected error"
+        sys.stderr.write(f"{prefix}: {exc}\n")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -22,6 +54,21 @@ def main(argv: list[str] | None = None) -> int:
 
     subparsers = parser.add_subparsers(dest="command", required=True)
 
+    # probe subcommand
+    probe_parser = subparsers.add_parser("probe", help="Probe an archive and identify its format.")
+    probe_parser.add_argument("archive", type=str, help="Path to archive file.")
+    probe_parser.add_argument(
+        "--backend",
+        choices=["auto", "bridge", "native"],
+        default="auto",
+        help="Backend to use (default: auto).",
+    )
+    probe_parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Emit structured JSON output.",
+    )
+
     # list subcommand
     list_parser = subparsers.add_parser("list", help="List files inside an archive.")
     list_parser.add_argument("archive", type=str, help="Path to archive file.")
@@ -31,6 +78,11 @@ def main(argv: list[str] | None = None) -> int:
         default="auto",
         help="Backend to use (default: auto).",
     )
+    list_parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Emit structured JSON output.",
+    )
 
     # formats subcommand
     formats_parser = subparsers.add_parser("formats", help="List all supported resource formats.")
@@ -39,6 +91,17 @@ def main(argv: list[str] | None = None) -> int:
         choices=["all", "archive", "image", "audio", "script"],
         default="all",
         help="Filter formats by kind (default: all).",
+    )
+    formats_parser.add_argument(
+        "--backend",
+        choices=["auto", "bridge", "native"],
+        default="auto",
+        help="Backend to query (default: auto).",
+    )
+    formats_parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Emit structured JSON output.",
     )
 
     # extract subcommand
@@ -101,6 +164,12 @@ def main(argv: list[str] | None = None) -> int:
         default="auto",
         help="Resource type (default: auto).",
     )
+    convert_parser.add_argument(
+        "--backend",
+        choices=["auto", "bridge", "native"],
+        default="auto",
+        help="Backend to use (default: auto).",
+    )
 
     # create subcommand
     create_parser = subparsers.add_parser("create", help="Create or repack an archive.")
@@ -126,12 +195,15 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     args = parser.parse_args(argv)
+    as_json = bool(getattr(args, "json", False))
 
     try:
+        if args.command == "probe":
+            return cmd_probe(args.archive, backend=args.backend, as_json=as_json)
         if args.command == "list":
-            return cmd_list(args.archive, backend=args.backend)
+            return cmd_list(args.archive, backend=args.backend, as_json=as_json)
         if args.command == "formats":
-            return cmd_formats(kind=args.kind)
+            return cmd_formats(kind=args.kind, backend=args.backend, as_json=as_json)
         if args.command == "extract":
             return cmd_extract(
                 args.archive,
@@ -143,7 +215,13 @@ def main(argv: list[str] | None = None) -> int:
                 backend=args.backend,
             )
         if args.command == "convert":
-            return cmd_convert(args.source, args.output, fmt=args.format, res_type=args.type)
+            return cmd_convert(
+                args.source,
+                args.output,
+                fmt=args.format,
+                res_type=args.type,
+                backend=args.backend,
+            )
         if args.command == "create":
             return cmd_create(
                 args.archive,
@@ -152,13 +230,34 @@ def main(argv: list[str] | None = None) -> int:
                 base_dir=args.base_dir,
                 backend=args.backend,
             )
-    except garex.GarexError as ex:
-        sys.stderr.write(f"Error: {ex}\n")
+    except (garex.GarexError, FileNotFoundError, KeyError) as ex:
+        _emit_error(ex, as_json=as_json)
         return 1
     except Exception as ex:
-        sys.stderr.write(f"Unexpected error: {ex}\n")
+        _emit_error(ex, as_json=as_json)
         return 2
 
+    return 0
+
+
+def cmd_probe(archive_path: str, backend: str = "auto", as_json: bool = False) -> int:
+    path = Path(archive_path)
+    with garex.open_archive(path, backend=backend) as arc:  # type: ignore[arg-type]
+        payload: dict[str, Any] = {
+            "recognized": True,
+            "path": str(arc.path),
+            "format": arc.format,
+            "description": arc.description,
+            "backend": arc.info.backend,
+            "entries_count": len(arc),
+        }
+        if as_json:
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
+        else:
+            print(f"Archive:     {arc.path.name}")
+            print(f"Format:      {arc.format} ({arc.description})")
+            print(f"Backend:     {arc.info.backend}")
+            print(f"Entries:     {len(arc)}")
     return 0
 
 
@@ -207,6 +306,7 @@ def cmd_convert(
     output_path: str,
     fmt: str | None = None,
     res_type: str = "auto",
+    backend: str = "auto",
 ) -> int:
     src = Path(source_path)
     dest = Path(output_path)
@@ -223,18 +323,39 @@ def cmd_convert(
 
     if is_audio:
         print(f"Converting audio '{src.name}' -> '{dest}' (format={target_fmt.upper()})...")
-        converted = garex.convert_audio(src, dest, format=target_fmt)
+        converted = garex.convert_audio(src, dest, format=target_fmt, backend=backend)  # type: ignore[arg-type]
     else:
         print(f"Converting image '{src.name}' -> '{dest}' (format={target_fmt.upper()})...")
-        converted = garex.convert_image(src, dest, format=target_fmt)
+        converted = garex.convert_image(src, dest, format=target_fmt, backend=backend)  # type: ignore[arg-type]
 
     print(f"Converted: {converted}")
     return 0
 
 
-def cmd_list(archive_path: str, backend: str = "auto") -> int:
+def cmd_list(archive_path: str, backend: str = "auto", as_json: bool = False) -> int:
     path = Path(archive_path)
     with garex.open_archive(path, backend=backend) as arc:  # type: ignore[arg-type]
+        if as_json:
+            payload = {
+                "path": str(arc.path),
+                "format": arc.format,
+                "description": arc.description,
+                "backend": arc.info.backend,
+                "count": len(arc),
+                "entries": [
+                    {
+                        "name": e.name,
+                        "size": e.size,
+                        "packed_size": e.packed_size,
+                        "offset": e.offset,
+                        "type": e.type,
+                    }
+                    for e in arc.entries()
+                ],
+            }
+            print(json.dumps(payload, ensure_ascii=False, indent=2))
+            return 0
+
         print(f"Archive: {arc.path.name}")
         print(f"Format:  {arc.format} ({arc.description})")
         print(f"Entries: {len(arc)}\n")
@@ -249,10 +370,25 @@ def cmd_list(archive_path: str, backend: str = "auto") -> int:
     return 0
 
 
-def cmd_formats(kind: str = "all") -> int:
-    formats = garex.supported_formats()
+def cmd_formats(kind: str = "all", backend: str = "auto", as_json: bool = False) -> int:
+    formats = garex.supported_formats(backend=backend)  # type: ignore[arg-type]
     if kind != "all":
         formats = [f for f in formats if f.kind == kind]
+
+    if as_json:
+        payload = [
+            {
+                "tag": f.tag,
+                "kind": f.kind,
+                "status": f.status,
+                "extensions": list(f.extensions),
+                "can_create": f.can_create,
+                "description": f.description,
+            }
+            for f in formats
+        ]
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        return 0
 
     print(f"{'Tag':<12} {'Kind':<8} {'Status':<8} {'Exts':<18} Description")
     print("-" * 75)

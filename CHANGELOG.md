@@ -1,5 +1,186 @@
 # Changelog
 
+## [Unreleased]
+### Added
+- **Native Yuka Script Engine YKC Format Decoder & Creator** (`src/garex/backends/native/formats/ykc.py`):
+  - 100% pure-Python cross-platform implementation of Yuka Script Engine archives (`.ykc`, `.dat`).
+  - Supports both `YKC001` (CP932 / Shift-JIS filenames) and `YKC002` (UTF-8 filenames), strict bounds checking, and `YKS001` script decryption (XOR `0xAA` from `text_offset`).
+  - Native archive creation (`can_write = True`, declarative aliases `YKC001`, `YKC002`, `YUKA`) producing valid `YKC001` archives verified against upstream GARbro bridge.
+- Technical format specification in `docs/formats/YKC.md` (canonical GitHub URL only).
+- Integration tests in `tests/integration/test_native_ykc.py` (5/5 passing).
+- **Batch 1 Pure-Python Native Ports (5 Formats, Wave 3 Security-Reviewed: 0 CRITICAL / 0 HIGH / 0 MEDIUM)**:
+  - `MPK/MAGES` (`src/garex/backends/native/formats/mpk_mages.py`, `docs/formats/MPK_MAGES.md`, 7 tests passing).
+  - `OVK` (`src/garex/backends/native/formats/ovk.py`, `docs/formats/OVK.md`, 5 tests passing; `.ovk` / `.nwk`).
+  - `MFG` (`src/garex/backends/native/formats/mfg.py`, `docs/formats/MFG.md`, 16 tests passing; `.mfg` / `.mfm` / `.mfs`).
+  - `DAT/FPK` (`src/garex/backends/native/formats/abel_fpk.py`, `docs/formats/DAT_FPK.md`, 5 tests passing; live bridge parity verified).
+  - `PAK/MAGI` (`src/garex/backends/native/formats/magi_pak.py`, `docs/formats/PAK_MAGI.md`, 10 tests passing; v3/v4 + `safe_zlib_decompress()`, live bridge parity verified).
+- **Shared Bounded Okumura 1989 LZSS Helper** (`src/garex/backends/native/lzss.py`, `tests/unit/test_lzss.py`, 3/3 passing):
+  - Parameterized `frame_size`, `frame_init_pos`, `frame_fill`, `uncompressed_size` (including EOF mode), and `max_size` bomb guards raising `CorruptArchiveError`.
+- **Batch 2A Pure-Python Native Ports (5 LZSS Formats, Wave 3 Security-Reviewed)**:
+  - `ALF` (`src/garex/backends/native/formats/alf.py`, `docs/formats/ALF.md`, 10 tests passing; Eushully `S4AC`/`S4IC`/`S3IC`/`S3IN` + companion index size guard, live bridge parity verified).
+  - `NPP` (`src/garex/backends/native/formats/npp.py`, `docs/formats/NPP.md`, 5 tests passing; Nitro+ LZSS, live bridge parity verified).
+  - `PAK/KCAP` (`src/garex/backends/native/formats/leaf_kcap.py`, `docs/formats/PAK_KCAP.md`, 8 tests passing; Leaf KCAP v0/v1/v2).
+  - `LAC` (`src/garex/backends/native/formats/leaf_lac.py`, `docs/formats/LAC.md`, 6 tests passing; Leaf `frame_fill=0x20` LZSS + `offset >= index_end` guard, live bridge parity verified).
+  - `ARC/AI6WIN` (`src/garex/backends/native/formats/ai6win.py`, `docs/formats/ARC_AI6WIN.md`, 4 tests passing; Silky's AI6WIN mixed-endian + decrypted CP932 names).
+- **Batch 2B Pure-Python Native Ports (6 LZSS Formats, Wave 3 Security-Reviewed: 0 CRITICAL / 0 HIGH / 0 MEDIUM)**:
+  - `A/Leaf` (`src/garex/backends/native/formats/leaf_a.py`, `docs/formats/A_LEAF.md`, 4 tests passing; Leaf `.a` + optional key `0x7F..0x89` image decrypt).
+  - `PAK/LAC` (`src/garex/backends/native/formats/leaf_pak_lac.py`, `docs/formats/PAK_LAC.md`, 6 tests passing; Leaf `.pak` XOR-0xFF names + 4B/8B LZSS, live bridge parity verified).
+  - `IFL` (`src/garex/backends/native/formats/silky_ifl.py`, `docs/formats/IFL.md`, 6 tests passing; Silky's `.ifl` + `CMP_` `frame_fill=0x20` LZSS).
+  - `ARC/AZURITE` (`src/garex/backends/native/formats/azurite.py`, `docs/formats/ARC_AZURITE.md`, 5 tests passing; Silky's Azurite `.arc` + live bridge parity verified).
+  - `ARC/ADVENGINE` (`src/garex/backends/native/formats/advengine.py`, `docs/formats/ARC_ADVENGINE.md`, 6 tests passing; Abel ADVEngine + `.acd`/`.cmp` + live bridge parity verified).
+  - `ARC/KOGADO` (`src/garex/backends/native/formats/kogado.py`, `docs/formats/ARC_KOGADO.md`, 4 tests passing; Kogado `.arc` + `0xFF` XOR + `OVA`/`DDS`).
+
+## [0.2.0] - 2026-12-27
+### Added
+- **In-memory Archive API**: Added `Archive.read()` and `Archive.open()` (backed by `BaseBackend.read_entry()` / `open_entry()` with direct in-memory implementation on `NativeBackend`).
+- **Per-entry Extraction Progress**: Added `progress_callback` parameter to `BaseBackend.extract()` and `NativeBackend.extract()`, firing immediately after each entry is written, and returning `"entries"` from `NativeBackend.extract()`.
+- **Safe Atomic `replace_entries(verify=True)`**: Added `verify: bool = True` to `replace_entries()`, writing to a sibling `.tmp` file, verifying entry count and SHA-256 hashes of all untouched and replaced entries, atomically committing with `os.replace()`, and cleaning up temp files on failure.
+- **Agent-Friendly CLI (`--json`)**: Added `garex probe` subcommand, `--json` flag to `probe`, `list`, and `formats` (with structured JSON errors and exit codes `0`/`1`/`2`), and `--backend` flag to `formats` and `convert`.
+- **Safe Decompression Helpers**: Added `safe_zlib_decompress()` and `safe_bz2_decompress()` with configurable size caps (default 256 MB) in `src/garex/backends/native/binary.py`.
+- **Per-Stream Reader Cache**: Added `BinaryReader.cache` dict and public `stream_name` / `path` properties, plus negative-size guard in `BinaryReader.peek()`.
+- **Declarative Format Aliases**: Added `NativeFormat.aliases` and split `_PRIMARY_FORMATS` vs `_FORMAT_REGISTRY` so `list_native_formats()` and `probe_native_format()` iterate deduplicated canonical singletons.
+- **Pytest Marker**: Registered `commercial` marker in `pyproject.toml`.
+
+### Security
+- **Restricted RPA Unpickler**: Replaced raw `pickle.loads()` in `src/garex/backends/native/formats/rpa.py` with `_SafeRpaUnpickler`, forbidding `find_class()` to prevent arbitrary code execution on untrusted archives.
+- **Decompression Bomb & Bounds Guards**: Switched `rpa.py`, `xp3.py`, `nscripter.py`, `afa.py`, `ypf.py`, and `nekopack4.py` to bounded `safe_zlib_decompress()` / `safe_bz2_decompress()`. Added pixel cap (64 MP) in `decompress_spb()`, size/offset bounds checks in `xp3.py` and `afa.py`, and XP3 encrypted entry detection (`flags & 0x80000000` raising `EncryptedArchiveError`).
+
+### Changed
+- **Stateless Native Decoders**: Eliminated shared mutable caches on `Xp3Format`, `NsaFormat`, and `RpaFormat` in favor of per-stream `reader.cache` storage, preventing cache collisions across interleaved archive handles.
+- **Migrated All 10 Format Modules** (`buriko.py`, `caramel_arc3.py`, `circus_pck.py`, `ffa.py`, `fvp.py`, `lilim_aos.py`, `majiro.py`, `nekopack4.py`, `valkyria.py`, `will.py`) from direct `_FORMAT_REGISTRY` mutation to declarative `aliases`, and switched `ffa.py` to public `reader.stream_name`.
+- **Router & Error Fidelity**: Narrowed `get_bridge_backend()` catch to `BridgeNotFoundError`, re-raised `EncryptedArchiveError` in `probe_native_format()` and `route_archive()`, and surfaced `CorruptArchiveError` instead of masking corrupt recognized archives as `UnsupportedFormatError`.
+- **Clean Cleanup**: Replaced placeholder docstring in `src/garex/backends/native/formats/__init__.py`, removed unused/duplicate imports in `api.py` and `native/__init__.py`, and bumped version to `0.2.0` in `pyproject.toml` and `src/garex/__init__.py`.
+
+### Fixed
+- Fixed `buriko.py` and `lilim_aos.py` silently swallowing decompression/decryption failures and returning raw bytes; they now raise `CorruptArchiveError`.
+- Fixed `ypf.py` `list_entries()` failing on tiny archives created by `create()` (payload `< 0x20` bytes) and added `count > 500000` guard.
+- Fixed `create_archive(..., format="auto")` to infer writable native formats from destination file extension before falling back to bridge.
+- Fixed `convert_image()` and `convert_audio()` to respect the `backend` parameter.
+- Fixed `src/garex/__main__.py` to propagate CLI exit codes via `sys.exit(main())` instead of always exiting `0`.
+
+### Previously Unreleased (included in 0.2.0)
+### Added
+- **Native LiLiM / Le.Chocolat Engine (AOS, AOSv2) Format Decoder & Creator** (`src/garex/backends/native/formats/lilim_aos.py`):
+  - 100% pure-Python cross-platform implementation of LiLiM and Le.Chocolat visual novel archives (`.aos`).
+  - Supports `AOSv2` centralized directory table parsing at fixed offset `0x111` with 40-byte directory records (32-byte CP932 names, relative offsets, and sizes).
+  - Supports `AOS` (v1) chained directory blocks with link sentinels (`0xFF * 16`) and end sentinels (`0x00 * 16`).
+  - Implements dynamic prefix-tree Huffman stream decompressor (`decompress_lilim_huffman`) for `.scr` scenario script bytecode and compressed bitmaps (`.cmp` remapped to `.abm`).
+  - Native archive creation (`can_write = True`, alias tags `AOSv2`, `AOSV2`, `AOS2`) generating standard `AOSv2` archives compatible with upstream GARbro.
+  - Verified 100% byte-for-byte SHA-256 equivalence against upstream GARbro on commercial game archive `scr.aos` (294 entries) across both raw tables and Huffman-compressed scripts.
+- Technical format specification for LiLiM / Le.Chocolat AOS archives in `docs/formats/LILIM_AOS.md`.
+- Comprehensive differential and integration test suite in `tests/integration/test_native_lilim_aos.py` (4 tests passing).
+- Updated `docs/ENGINE_STATUS.md` and `docs/FORMAT_TRACKER.md` registering `AOS` and `AOSv2` as complete native formats.
+- **Native FFA System (Black Package DAT/LST, JDAT, ARC) Format Decoder & Creator** (`src/garex/backends/native/formats/ffa.py`):
+  - 100% pure-Python cross-platform implementation of FFA System (Black Package) visual novel archives (`.dat`, `.arc`).
+  - Supports `FFA/DAT` (Black Package v1) companion `.lst` index discovery (22-byte records with 14-byte null-padded CP932 names, 4-byte offsets, and 4-byte sizes).
+  - Supports `FFA/JDAT` (Black Package v2) self-contained archives with header index offset pointer and 52-byte directory records (32-byte names + relative payload offsets + sizes).
+  - Supports `FFA/ARC` resource archives identified by `M2TYPE_WAV`, `M2T_BMP`, `M2T_WORD` signatures and trailer index tables.
+  - Implements Okumura 1989 LZSS stream decompressor (`decompress_ffa_lzss`) for `.so4` and `.so5` scenario script files, supporting ring buffer sliding window back-referencing.
+  - Native archive creation (`can_write = True`, alias tags `FFA/DAT`, `FFA`, `BLACKPACKAGE`, `FFA/JDAT`, `JDAT`) creating standard `.dat` + `.lst` and self-contained `.dat` packages.
+  - Verified 100% byte-for-byte SHA-256 equivalence against upstream GARbro on commercial game archive `X2WIS.DAT` (81 entries) from *X2: Wandering Galaxy* (*X2WIN*).
+- Technical format specification for FFA System archives in `docs/formats/FFA_DAT.md`.
+- Comprehensive differential and integration test suite in `tests/integration/test_native_ffa.py` (5 tests passing).
+- Updated `docs/ENGINE_STATUS.md` and `docs/FORMAT_TRACKER.md` registering `FFA/DAT`, `FFA/JDAT`, and `FFA/ARC` as complete native formats.
+- **Native Valkyria DAT Format Decoder & Creator** (`src/garex/backends/native/formats/valkyria.py`):
+  - 100% pure-Python cross-platform implementation of Valkyria visual novel archives (`.dat`).
+  - Supports 4-byte header index size parsing, multiple-of-268 entry bounds checking, and contiguous 268-byte (`0x10C`) directory records (260-byte CP932 name + 4-byte relative offset + 4-byte size).
+  - Implements direct raw payload streaming relative to base offset (`4 + index_size`).
+  - Native archive creation (`can_write = True`, alias tags `DAT/VALKYRIA`, `VALKYRIA`) producing valid Valkyria DAT archives compatible with upstream GARbro.
+  - Verified 100% byte-for-byte SHA-256 equivalence against upstream GARbro on commercial game archive `pack.dat` (1,171 entries) from *Valkyria*.
+- Technical format specification for Valkyria DAT archives in `docs/formats/VALKYRIA_DAT.md`.
+- Comprehensive differential and integration test suite in `tests/integration/test_native_valkyria.py`.
+- Updated `docs/ENGINE_STATUS.md` and `docs/FORMAT_TRACKER.md` registering `DAT/VALKYRIA` as a complete native format.
+- **Native Favorite View Point (FVP) BIN/ACPXPK Format Decoder & Creator** (`src/garex/backends/native/formats/fvp.py`):
+  - 100% pure-Python cross-platform implementation of Favorite View Point / Unison Shift visual novel archives (`.bin`).
+  - Supports 8-byte signature validation (`ACPXPK01` and `ACP_PK.1`), 4-byte entry counts, and 40-byte (`0x28`) directory records (32-byte CP932 name + 4-byte offset + 4-byte size).
+  - Implements proprietary `acp\0` LZW stream decompression using an MSB-first bit reader (`_MsbBitReader`) with variable token widths (9 to 24 bits), dictionary resets, and overlapping memory copy back-references, alongside direct raw stream extraction.
+  - Native archive creation (`can_write = True`, alias tags `BIN/ACPXPK`, `FVP`, `ACPXPK`) producing valid `ACPXPK01` archives compatible with upstream GARbro.
+  - Verified 100% byte-for-byte SHA-256 equivalence against upstream GARbro on commercial game archive `jforget.bin` (270 entries) from Unison Shift's *Wasurenagusa ~Forget-me-Not~*.
+- Technical format specification for Favorite View Point archives in `docs/formats/FVP_BIN.md`.
+- Comprehensive differential and integration test suite in `tests/integration/test_native_fvp.py`.
+- Updated `docs/ENGINE_STATUS.md` and `docs/FORMAT_TRACKER.md` registering `BIN/ACPXPK` as a complete native format.
+- **Native Caramel BOX ARC3 Format Decoder** (`src/garex/backends/native/formats/caramel_arc3.py`):
+  - 100% pure-Python cross-platform implementation of Caramel BOX visual novel archives (`.bin`, `.ar3`, `.ac3`).
+  - Supports 32-byte header parsing (`arc3`), cluster alignment calculations, and delta-encoded index directory parsing.
+  - Implements per-file descriptor header parsing (0x20 bytes), bitwise XOR payload inversion (`Flags == 2`), and Caramel BOX LZE chunk decompression via two-byte MSB bitstream (`_LzBitStream`).
+  - Implements dynamic mapping of numeric placeholder names (`*0000xxx.$$$`) to real filenames using the `longinfo.$$$` name table, and sanitizes invalid asterisk characters to fullwidth `＊`.
+  - Verified 100% byte-for-byte SHA-256 equivalence against upstream GARbro on commercial game archive `alice.bin` (4,839 entries) from Caramel BOX's *Shuumatsu Shoujo Gensou Alicematic*.
+- Technical format specification for Caramel BOX ARC3 archives in `docs/formats/CARAMEL_ARC3.md`.
+- Comprehensive differential and integration test suite in `tests/integration/test_native_caramel_arc3.py`.
+- Updated `docs/ENGINE_STATUS.md` and `docs/FORMAT_TRACKER.md` registering `ARC3` as a complete native format.
+- **Native Will Co. ARC Format Decoder & Creator** (`src/garex/backends/native/formats/will.py`):
+  - 100% pure-Python cross-platform implementation of Will Co. visual novel archives (`.arc`).
+  - Supports extension index table parsing and dual-layout directory entries (both standard 9-byte and extended 13-byte name fields with CP932 encoding).
+  - Implements script bytecode obfuscation decoding using 2-bit right rotation ($\text{ROR}(b, 2)$) for `.wsc` and `.scr` scenario files, and direct raw stream extraction for audio (`.ogg`, `.wav`) and image (`.wip`, `.pna`) payloads.
+  - Native archive creation (`can_write = True`, alias tags `ARC/Will`, `WILL`, `WILL_ARC`) producing valid extension tables, directories, and 2-bit left-rotated ($\text{ROL}(b, 2)$) script bytecode compatible with upstream GARbro.
+  - Verified 100% byte-for-byte SHA-256 equivalence against upstream GARbro on commercial game archives `Rio.arc` (269 script entries) and `Se.arc` (222 audio entries) from *Sincere*.
+- Technical format specification for Will Co. ARC archives in `docs/formats/WILL_ARC.md`.
+- Comprehensive differential and integration test suite in `tests/integration/test_native_will.py`.
+- Updated `docs/ENGINE_STATUS.md` and `docs/FORMAT_TRACKER.md` registering `ARC/Will` as a complete native format.
+- **Native BGI / Ethornell Buriko ARC Format Decoder & Creator** (`src/garex/backends/native/formats/buriko.py`):
+  - 100% pure-Python cross-platform implementation of BGI / Ethornell visual novel archives (`.arc`).
+  - Supports both Version 2 (`BURIKO ARC20` with 128-byte directory entries) and Version 1 (`PackFile    ` with 32-byte entries).
+  - Implements full payload decompression for `DSC FORMAT 1.00\0` streams (MSB-first bit reader, dynamic Huffman tree reconstruction with iterative LCG key updates, and LZ sliding window back-referencing), `BSE 1.` header descrambling, and direct raw payload extraction.
+  - Native archive creation (`can_write = True`, alias tags `BURIKO ARC`, `BURIKO`, `BURIKO_ARC`, `BGI`) generating standard Version 2 `BURIKO ARC20` packages compatible with upstream GARbro.
+  - Verified 100% byte-for-byte SHA-256 equivalence against upstream GARbro on commercial game archives `autoload.arc` (1 entry) and `data01000.arc` (156 entries) from Lump of Sugar's *Nursery Rhyme / Tayutama*.
+- Technical format specification for BGI / Ethornell Buriko ARC archives in `docs/formats/BURIKO_ARC.md`.
+- Comprehensive differential and integration test suite in `tests/integration/test_native_buriko.py`.
+- Updated `docs/ENGINE_STATUS.md` and `docs/FORMAT_TRACKER.md` registering `BURIKO ARC` and `BGI` as complete native formats.
+- **Native Majiro Game Engine Format Decoder & Creator** (`src/garex/backends/native/formats/majiro.py`):
+  - 100% pure-Python cross-platform implementation of Majiro engine visual novel archives (`.arc`).
+  - Supports all three major format revisions: Version 1 (`MajiroArcV1.000\0` with 8-byte CRC-32 records and sentinel record), Version 2 (`MajiroArcV2.000\0` with 12-byte records), and Version 3 (`MajiroArcV3.000\0` with 16-byte 64-bit hash records).
+  - Implements lookup table parsing, continuous CP932 null-terminated names block decoding, and direct payload extraction.
+  - Native archive creation (`can_write = True`, alias tags `MAJIRO`, `MAJIROARC`) generating sorted Version 1 archives with 32-bit CRC-32 hashes, names table, and payload data compatible with upstream GARbro.
+  - Verified 100% byte-for-byte SHA-256 equivalence against upstream GARbro on commercial game archive `scenario.arc` (206 entries) from Nekoneko Soft's *White ~Sayonara no Kakera~*.
+- Technical format specification for Majiro archives in `docs/formats/MAJIRO.md`.
+- Comprehensive differential and integration test suite in `tests/integration/test_native_majiro.py`.
+- Updated `docs/ENGINE_STATUS.md` and `docs/FORMAT_TRACKER.md` registering `MAJIRO` as a complete native format.
+- **Native AliceSoft System 3 ALD Format Decoder & Creator** (`src/garex/backends/native/formats/ald.py`):
+  - 100% pure-Python cross-platform implementation of classic AliceSoft System 3 visual novel archives (`.ald`).
+  - Implements dual-index architecture with primary 24-bit (3-byte) sector-aligned offset pointers (`sector * 256`), per-file descriptor headers, raw payload reading, and 16-byte EOF trailer parsing (`version = 0x014C4E` / `0x012020`).
+  - Native archive creation (`can_write = True`, tag `ALD`) producing valid sector-aligned archives with index pointers and trailers compatible with upstream GARbro.
+  - Verified 100% byte-for-byte SHA-256 equivalence against upstream GARbro on commercial game archives `Rance01WA.ald` (102 entries) and `Rance01BA.ald` (30 entries) from AliceSoft's *Rance 01*, and `GALZOOBA.ald` (101 entries) from *Galzoo Island*.
+- Technical format specification for AliceSoft System 3 ALD archives in `docs/formats/ALD.md`.
+- Comprehensive differential and integration test suite in `tests/integration/test_native_ald.py`.
+- Updated `docs/ENGINE_STATUS.md` and `docs/FORMAT_TRACKER.md` registering `ALD` as a complete native format.
+- **Native NekoSDK NEKOPACK4 Format Decoder & Creator** (`src/garex/backends/native/formats/nekopack4.py`):
+  - 100% pure-Python cross-platform implementation of NekoSDK visual novel archives (`.pak`).
+  - Supports both Version `'A'` (multi-entry archive containers) and Version `'S'` (single/script package containers).
+  - Implements signed-byte CP932 summation key encryption for directory entry offsets and sizes, payload header key derivation, and zlib deflate decompression with 4-byte uncompressed size trailer validation.
+  - Native archive creation (`can_write = True`, alias tags `NEKOPACK/4`, `NEKOPACK4`, `NEKOPACK`, `WAFFLE`) producing valid Version `'A'` containers compatible with upstream GARbro.
+  - Verified 100% byte-for-byte SHA-256 equivalence against upstream GARbro on commercial game archives `BGM.pak` (20 entries) and `cfg.pak` (12 entries) from Waffle's *Maid to Majutsushi*.
+- Technical format specification for NekoSDK NEKOPACK4 archives in `docs/formats/NEKOPACK4.md`.
+- Comprehensive differential and integration test suite in `tests/integration/test_native_nekopack4.py`.
+- Updated `docs/ENGINE_STATUS.md` and `docs/FORMAT_TRACKER.md` registering `NEKOPACK/4` as a complete native format.
+- **Native CIRCUS PCK Format Decoder & Creator** (`src/garex/backends/native/formats/circus_pck.py`):
+  - 100% pure-Python cross-platform implementation of CIRCUS visual novel archives (`.pck`, `.dat`).
+  - Implements dual-table directory architecture: primary 8-byte offset/size lookup table and secondary 64-byte entry metadata table with 56-byte CP932 / Shift-JIS filenames.
+  - Native archive creation (`can_write = True`) producing valid dual-table CIRCUS PCK packages compatible with upstream GARbro.
+  - Verified 100% byte-for-byte SHA-256 equivalence against upstream GARbro on commercial game archives `TITLE_SD_1.PCK` (8.45 MB, 19 entries) and `eff_atk01.PCK` (9 entries) from *Circus Da Capo / EF*.
+- Technical format specification for CIRCUS PCK archives in `docs/formats/CIRCUS_PCK.md`.
+- Comprehensive differential and integration test suite in `tests/integration/test_native_pck.py`.
+- Updated `docs/ENGINE_STATUS.md` and `docs/FORMAT_TRACKER.md` registering `PCK/CIRCUS` as a native format.
+- **Native AliceSoft System 4 AFA Format Decoder & Creator** (`src/garex/backends/native/formats/afa.py`):
+  - 100% pure-Python cross-platform implementation of AliceSoft System 4 archives (`.afa`).
+  - Supports both `v1`/`v2` (`AlicArch` + `INFO` zlib-compressed directory index) and `v3` (`AFAH` bitstream string dictionaries with pseudo-random permutation).
+  - Handles `AFF\0` payload descrambling using the 16-byte fixed `AffKey` on 64-byte payload prefixes.
+  - Native archive creation (`can_write = True`) producing valid AFA v2 archives with aligned data offsets and zlib-compressed directory indexes.
+  - Verified 100% byte-for-byte SHA-256 equivalence against upstream GARbro on commercial 392 MB game archive `Rance01CG.afa` across all 1,328 entries.
+- Technical format specification for AliceSoft System 4 archives in `docs/formats/AFA.md`.
+- Comprehensive differential and integration test suite in `tests/integration/test_native_afa.py`.
+- Updated `docs/ENGINE_STATUS.md` and `docs/FORMAT_TRACKER.md` registering `AFA` as a native format.
+- **Native YU-RIS YPF Format Decoder & Creator** (`src/garex/backends/native/formats/ypf.py`):
+  - 100% pure-Python cross-platform implementation of the YU-RIS game engine resource archive (`.ypf`).
+  - Implements dynamic swap-table length decryption (`SwapTable00`, `SwapTable04`, `SwapTable10`), XOR key guessing, CP932 name decoding, Deflate/zlib decompression, Adler-32 payload checksum verification, and CRC-32 name hashing.
+  - Full archive creation support (`can_write = True`) with ascending CRC-32 index sorting, zlib compression, and directory table generation.
+  - Verified 100% byte-for-byte SHA-256 equivalence against upstream GARbro across synthetic archives and real commercial visual novel archives (`bgm.ypf` and `cgsys.ypf` from `D:\Visual Novel\idk\pac`).
+- Technical format specification for YU-RIS archives in `docs/formats/YPF.md`.
+- Comprehensive differential and integration test suite in `tests/integration/test_native_ypf.py`.
+- Updated `docs/ENGINE_STATUS.md` and `docs/FORMAT_TRACKER.md` registering `YPF` as a native format.
+
+### Fixed
+- Fixed bridge archive creation for YPF archives in `bridge/Program.cs` by supplying default non-blocking creation options (`Key = 0`, `Version = 0x1F4`), enabling automated bi-directional creation and extraction verification without GUI prompts.
+
 ## [0.1.1] - 2026-10-27
 ### Added
 - Added `__main__.py` entrypoint allowing `python -m garex <command>` invocation directly from any terminal.

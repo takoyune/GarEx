@@ -9,6 +9,8 @@ from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, BinaryIO, ClassVar, Type
 
+from garex.errors import EncryptedArchiveError
+
 if TYPE_CHECKING:
     from garex.backends.native.binary import BinaryReader
     from garex.models import ArchiveInfo, Entry, FormatInfo
@@ -20,6 +22,7 @@ class NativeFormat(ABC):
     tag: ClassVar[str] = ""
     description: ClassVar[str] = ""
     extensions: ClassVar[tuple[str, ...]] = ()
+    aliases: ClassVar[tuple[str, ...]] = ()
     kind: ClassVar[str] = "archive"
     can_write: ClassVar[bool] = False
 
@@ -45,6 +48,7 @@ class NativeFormat(ABC):
         raise NotImplementedError(f"Native creation is not implemented for format {self.tag}")
 
 
+_PRIMARY_FORMATS: dict[str, NativeFormat] = {}
 _FORMAT_REGISTRY: dict[str, NativeFormat] = {}
 
 
@@ -71,32 +75,38 @@ def ensure_formats_loaded() -> None:
 
 
 def register_format(cls: Type[NativeFormat]) -> Type[NativeFormat]:
-    """Decorator to register a native format class."""
+    """Decorator to register a native format class and its aliases."""
     instance = cls()
-    _FORMAT_REGISTRY[cls.tag.upper()] = instance
+    primary_key = cls.tag.upper()
+    _PRIMARY_FORMATS[primary_key] = instance
+    _FORMAT_REGISTRY[primary_key] = instance
+    for alias in getattr(cls, "aliases", ()):
+        _FORMAT_REGISTRY[alias.upper()] = instance
     return cls
 
 
 def get_native_format(tag: str) -> NativeFormat | None:
-    """Retrieve a registered native format by tag."""
+    """Retrieve a registered native format by canonical tag or alias."""
     ensure_formats_loaded()
     return _FORMAT_REGISTRY.get(tag.upper())
 
 
 def list_native_formats() -> list[NativeFormat]:
-    """Return all registered native format instances."""
+    """Return all registered canonical native format instances (deduplicated)."""
     ensure_formats_loaded()
-    return list(_FORMAT_REGISTRY.values())
+    return list(_PRIMARY_FORMATS.values())
 
 
 def probe_native_format(reader: BinaryReader) -> NativeFormat | None:
-    """Probe all registered native formats against a binary reader."""
+    """Probe all registered canonical native formats against a binary reader."""
     ensure_formats_loaded()
-    for fmt in _FORMAT_REGISTRY.values():
+    for fmt in _PRIMARY_FORMATS.values():
         pos = reader.tell()
         try:
             if fmt.probe(reader):
                 return fmt
+        except EncryptedArchiveError:
+            raise
         except Exception:
             pass
         finally:

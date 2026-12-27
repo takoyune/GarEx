@@ -8,16 +8,17 @@ References:
 
 from __future__ import annotations
 
-import bz2
 import io
 import struct
 from pathlib import Path
 from typing import BinaryIO, ClassVar
 
 from garex.backends.native.base import NativeFormat, register_format
-from garex.backends.native.binary import BinaryReader
+from garex.backends.native.binary import BinaryReader, safe_bz2_decompress
 from garex.errors import CorruptArchiveError
 from garex.models import ArchiveInfo, Entry
+
+MAX_SPB_PIXELS = 64 * 1024 * 1024  # 64 megapixels
 
 
 def _decode_name(raw: bytes) -> str:
@@ -105,6 +106,8 @@ def decompress_spb(data: bytes, unpacked_size: int) -> bytes:
 
     width = (data[0] << 8) | data[1]
     height = (data[2] << 8) | data[3]
+    if width <= 0 or height <= 0 or width * height > MAX_SPB_PIXELS:
+        raise CorruptArchiveError(f"Invalid SPB image dimensions: {width}x{height}")
 
     width_pad = (4 - (width * 3) % 4) % 4
     stride = width * 3 + width_pad
@@ -185,8 +188,8 @@ def decompress_spb(data: bytes, unpacked_size: int) -> bytes:
 def decompress_nbz(data: bytes) -> bytes:
     """Decompress NBZ stream (4-byte header followed by bzip2 stream)."""
     if len(data) > 4:
-        return bz2.decompress(data[4:])
-    return bz2.decompress(data)
+        return safe_bz2_decompress(data[4:])
+    return safe_bz2_decompress(data)
 
 
 @register_format
@@ -408,10 +411,6 @@ class NsaFormat(NativeFormat):
         except Exception:
             return False
 
-    def __init__(self) -> None:
-        super().__init__()
-        self._compression_map: dict[tuple[int, int], int] = {}
-
     def list_entries(self, reader: BinaryReader, path: Path | None = None) -> tuple[ArchiveInfo, list[Entry]]:
         """List all entries in NScripter NSA archive."""
         reader.seek(0)
@@ -432,6 +431,7 @@ class NsaFormat(NativeFormat):
             raise CorruptArchiveError("Invalid NSA base offset")
 
         entries: list[Entry] = []
+        comp_map: dict[tuple[int, int], int] = {}
 
         for _ in range(count):
             if base_offset - cur_offset < 15:
@@ -469,8 +469,10 @@ class NsaFormat(NativeFormat):
                 offset=actual_offset,
                 type="audio" if name.lower().endswith(".nbz") else "unknown",
             )
-            self._compression_map[(entry.offset, entry.size)] = comp_type
+            comp_map[(entry.offset, entry.size)] = comp_type
             entries.append(entry)
+
+        reader.cache["nsa_comp"] = comp_map
 
         info = ArchiveInfo(
             format=self.tag,
@@ -486,7 +488,8 @@ class NsaFormat(NativeFormat):
         raw_size = entry.packed_size if entry.packed_size is not None else entry.size
         data = reader.read_bytes(raw_size)
 
-        comp_type = self._compression_map.get((entry.offset, entry.size), 0)
+        comp_map = reader.cache.get("nsa_comp")
+        comp_type = comp_map.get((entry.offset, entry.size), 0) if isinstance(comp_map, dict) else 0
 
         if comp_type == 0:
             return data
@@ -495,9 +498,7 @@ class NsaFormat(NativeFormat):
         if comp_type == 2:
             return decompress_lzss(data, entry.size)
         if comp_type == 4 or entry.name.lower().endswith(".nbz"):
-            if len(data) > 4:
-                return bz2.decompress(data[4:])
-            return bz2.decompress(data)
+            return decompress_nbz(data)
 
         return data
 

@@ -1,8 +1,6 @@
-"""WHAT THIS MUST BECOME
-One module per ported format, named after the tracker row (see docs/06_FORMAT_PORTING_GUIDE.md). Empty until Phase 5 task 5.2.
+"""Pure-Python native visual novel format decoders and creators.
 
-MUST NOT: contain anything except format implementations derived from upstream source.
-
-Status: PLACEHOLDER. Replace this block with a normal module docstring once implemented.
-Docs: see docs/02_ARCHITECTURE.md and docs/04_TASKS.md (task IDs noted above where relevant).
+Each module in this package implements a ``NativeFormat`` subclass and registers
+itself with ``@register_format`` upon import. Formats declare any alternative
+names via their ``aliases`` class attribute.
 """

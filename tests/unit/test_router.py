@@ -8,7 +8,7 @@ import pytest
 
 from garex.backends.base import BaseBackend
 from garex.backends.router import get_all_supported_formats, route_archive
-from garex.errors import UnsupportedFormatError
+from garex.errors import CorruptArchiveError, EncryptedArchiveError, UnsupportedFormatError
 from garex.models import ArchiveInfo, Entry, FormatInfo
 
 
@@ -132,3 +132,37 @@ def test_router_formats_merging() -> None:
     tags = {f.tag for f in formats}
     assert "FAKE-NATIVE" in tags
     assert "FAKE-BRIDGE" in tags
+
+
+def test_router_corrupt_native_surfaces_corrupt_error() -> None:
+    class CorruptNativeBackend(FakeBackend):
+        def list_entries(self, path: Path) -> tuple[ArchiveInfo, list[Entry]]:
+            raise CorruptArchiveError(f"Broken index in {path.name}")
+
+    native = CorruptNativeBackend("native", ["broken.xp3"])
+    bridge = FakeBackend("bridge", [])
+
+    with pytest.raises(CorruptArchiveError, match="Broken index"):
+        route_archive(
+            Path("broken.xp3"),
+            mode="auto",
+            native_backend=native,
+            bridge_backend=bridge,
+        )
+
+
+def test_router_encrypted_native_reraises_immediately() -> None:
+    class EncryptedNativeBackend(FakeBackend):
+        def probe(self, path: Path) -> dict[str, Any] | None:
+            raise EncryptedArchiveError(f"{path.name} is encrypted")
+
+    native = EncryptedNativeBackend("native", ["secret.xp3"])
+    bridge = FakeBackend("bridge", ["secret.xp3"])
+
+    with pytest.raises(EncryptedArchiveError, match="encrypted"):
+        route_archive(
+            Path("secret.xp3"),
+            mode="auto",
+            native_backend=native,
+            bridge_backend=bridge,
+        )

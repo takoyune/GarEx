@@ -1,0 +1,133 @@
+<a id="readme-top"></a>
+
+<div align="center">
+
+[![Python Version](https://img.shields.io/badge/python-3.10+-3776AB.svg?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-2ea44f.svg?style=for-the-badge)](https://github.com/TakoYune/GarEx)
+[![CI](https://github.com/TakoYune/GarEx/actions/workflows/ci.yml/badge.svg?style=for-the-badge)](https://github.com/TakoYune/GarEx/actions)
+
+</div>
+
+<div align="center">
+
+[English](README.md) &nbsp;|&nbsp; **日本語** &nbsp;|&nbsp; [简体中文](README.zh-CN.md)
+
+</div>
+
+<br />
+<div align="center">
+  <h1 align="center">GarEx</h1>
+
+  <p align="center">
+    <strong>モダンで高速なビジュアルノベル向けアーカイブ展開・閲覧・リパックライブラリ & CLI</strong>
+    <br />
+    <strong>38 個の純 Python ネイティブハンドラ</strong>（外部依存ゼロ） &middot; ユニバーサルブリッジ経由で <strong>全 831 フォーマット</strong> に対応
+    <br />
+    <br />
+    <a href="docs/ENGINE_STATUS.md"><strong>対応エンジン一覧を見る »</strong></a>
+    <br />
+    <br />
+    <a href="docs/CONTRIBUTING.md">コントリビュートガイド</a>
+    &middot;
+    <a href="https://github.com/TakoYune/GarEx/issues/new?labels=bug">バグ報告</a>
+    &middot;
+    <a href="https://github.com/TakoYune/GarEx/issues/new?labels=enhancement">フォーマット要望</a>
+  </p>
+</div>
+
+---
+
+## プロジェクトについて
+
+**GarEx** は **[GARbro](https://github.com/morkt/GARbro)** の思想を受け継ぐオープンソースの Python ライブラリ・CLI ツールです。
+
+- **100% 純 Python（外部依存ゼロ）**: 主要なビジュアルノベルエンジンを Windows / Linux / macOS でクロスプラットフォーム実行可能。
+- **ユニバーサルブリッジ**: Windows（または Wine）上で従来の 800 以上の商用フォーマットにアクセス可能。
+- **メモリ直接読み込み**: `arc.read()` / `arc.open()` により一時ファイルなしでエントリを読み取り可能。
+- **エージェント / 自動化対応 CLI**: `garex probe / list / formats --json` で構造化 JSON を出力。
+- **強化されたセキュリティ**: Zip-Slip パストラバーサル防止、制限付き RPA Unpickler（RCE 対策）、サイズ上限付き `zlib` / `bz2` / `LZSS` 展開、暗号化 XP3 の早期検知（`EncryptedArchiveError`）。
+
+---
+
+## インストール
+
+```bash
+pip install garex
+```
+
+開発用インストール:
+
+```bash
+git clone https://github.com/TakoYune/GarEx.git
+cd GarEx
+pip install -e ".[dev]"
+```
+
+---
+
+## クイックスタート
+
+### CLI
+
+```bash
+# アーカイブ内のファイル一覧
+garex list game.xp3
+
+# 自動化・翻訳ツール向け JSON 出力
+garex probe game.xp3 --json
+garex list game.xp3 --json
+garex formats --backend native --json
+
+# 全ファイルを展開
+garex extract game.xp3 -o ./unpacked/
+
+# 展開と同時に画像/音声を PNG/WAV へ変換（Windows ブリッジ）
+garex extract game.pck --convert -o ./unpacked/
+
+# 新規アーカイブ作成 / リパック
+garex create patch.xp3 ./modded_files/ --format XP3
+```
+
+### Python API
+
+```python
+import garex
+
+with garex.open_archive("game.xp3") as arc:
+    print(f"Format: {arc.format} | Files: {len(arc)}")
+    data = arc.read("scripts/scene01.ks")  # 一時ファイル不要でメモリ直接読み込み
+    arc.extract_all("./output_folder/")
+
+# 安全なリパック（コピー・変更・SHA-256 検証・アトミック置換）
+garex.replace_entries(
+    "game.xp3",
+    "game_patched.xp3",
+    {"scripts/scene01.ks": "modded/scene01.ks"},
+    verify=True,
+)
+```
+
+---
+
+## 純 Python 移植の進捗状況
+
+[`docs/FORMAT_TRACKER.md`](docs/FORMAT_TRACKER.md) に基づく現在の対応状況（**v0.2.0**）:
+
+| カテゴリ | 合計 | ネイティブ（純 Python） | ブリッジ残り | 進捗率 |
+| :--- | :---: | :---: | :---: | :---: |
+| **アーカイブ** | **466** | **39** *（重複なし 38 ハンドラ）* | **427** | **8.4%** |
+| **画像デコーダ** | **293** | 0 | 293 | 0.0% |
+| **音声デコーダ** | **63** | 0 | 63 | 0.0% |
+| **スクリプト** | **9** | 0 | 9 | 0.0% |
+| **合計** | **831** | **39** | **792** | **4.7%** |
+
+> 主要な商用エンジン（Ren'Py、KiriKiri XP3、CatSystem2、NScripter、YU-RIS、AliceSoft S3/S4、CIRCUS、NekoSDK、Majiro、BGI/Ethornell、Will Co.、Caramel BOX、FVP、Valkyria、FFA、LiLiM、Yuka、Eushully、Nitro+ MAGI/NPP、MAGES.、RealLive OVK、Leaf KCAP/LAC/A、Silky's AI6WIN/Azurite/IFL/MFG、Abel FPK/ADVEngine、Kogado）はすべて純 Python に対応済みです。
+
+---
+
+## クレジット・ライセンス
+
+- **開発**: **[TakoYune](https://github.com/TakoYune)**
+- **継承元**: **[morkt](https://github.com/morkt)** — **[GARbro](https://github.com/morkt/GARbro)** 作者（MIT License）
+- **ライセンス**: **[MIT License](LICENSE)**

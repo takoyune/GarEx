@@ -6,12 +6,53 @@ Raises CorruptArchiveError on truncated input or corrupt bounds.
 
 from __future__ import annotations
 
+import bz2
 import io
 import struct
+import zlib
 from pathlib import Path
-from typing import BinaryIO
+from typing import Any, BinaryIO
 
 from garex.errors import CorruptArchiveError
+
+DEFAULT_MAX_DECOMPRESS_SIZE = 256 * 1024 * 1024  # 256 MB
+
+
+def safe_zlib_decompress(data: bytes, max_size: int = DEFAULT_MAX_DECOMPRESS_SIZE) -> bytes:
+    """Decompress a zlib stream with an upper output bound to prevent zip bombs."""
+    if max_size <= 0:
+        raise CorruptArchiveError(f"Invalid max_size {max_size} for zlib decompression")
+    try:
+        decompressor = zlib.decompressobj()
+        out = decompressor.decompress(data, max_length=max_size)
+        if decompressor.unconsumed_tail:
+            raise CorruptArchiveError(
+                f"Decompressed zlib payload exceeds maximum allowed size ({max_size} bytes)"
+            )
+        tail = decompressor.flush()
+        if len(out) + len(tail) > max_size:
+            raise CorruptArchiveError(
+                f"Decompressed zlib payload exceeds maximum allowed size ({max_size} bytes)"
+            )
+        return out + tail
+    except zlib.error as exc:
+        raise CorruptArchiveError(f"Failed to decompress zlib stream: {exc}") from exc
+
+
+def safe_bz2_decompress(data: bytes, max_size: int = DEFAULT_MAX_DECOMPRESS_SIZE) -> bytes:
+    """Decompress a bzip2 stream with an upper output bound to prevent decompression bombs."""
+    if max_size <= 0:
+        raise CorruptArchiveError(f"Invalid max_size {max_size} for bzip2 decompression")
+    try:
+        decompressor = bz2.BZ2Decompressor()
+        out = decompressor.decompress(data, max_length=max_size)
+        if not decompressor.eof:
+            raise CorruptArchiveError(
+                f"Decompressed bzip2 payload exceeds maximum allowed size ({max_size} bytes) or is truncated"
+            )
+        return out
+    except OSError as exc:
+        raise CorruptArchiveError(f"Failed to decompress bzip2 stream: {exc}") from exc
 
 
 class BinaryReader:
@@ -19,6 +60,7 @@ class BinaryReader:
 
     def __init__(self, stream_or_bytes: BinaryIO | bytes, name: str = "") -> None:
         self.name = name
+        self.cache: dict[str, Any] = {}
         if isinstance(stream_or_bytes, bytes):
             self._stream: BinaryIO = io.BytesIO(stream_or_bytes)
         else:
@@ -32,6 +74,18 @@ class BinaryReader:
             self._stream.seek(current, io.SEEK_SET)
         except (io.UnsupportedOperation, AttributeError, OSError):
             self._length = -1
+
+    @property
+    def stream_name(self) -> str | None:
+        """Return underlying stream name/path if available."""
+        raw = getattr(self._stream, "name", None)
+        return str(raw) if raw else None
+
+    @property
+    def path(self) -> Path | None:
+        """Return underlying file Path if available."""
+        name = self.stream_name
+        return Path(name) if name else None
 
     @classmethod
     def open_file(cls, path: Path | str) -> BinaryReader:
@@ -112,6 +166,10 @@ class BinaryReader:
 
     def peek(self, size: int) -> bytes:
         """Peek ahead by size bytes without advancing position."""
+        if size < 0:
+            raise CorruptArchiveError(f"Negative peek size {size} requested in '{self.name}'")
+        if size == 0:
+            return b""
         pos = self.tell()
         try:
             data = self._stream.read(size)

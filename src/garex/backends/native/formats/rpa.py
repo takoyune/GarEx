@@ -6,15 +6,26 @@ Ported from upstream GARbro: https://github.com/morkt/GARbro/blob/master/ArcForm
 
 from __future__ import annotations
 
+import io
+import pickle
 import struct
 import zlib
 from pathlib import Path
 from typing import Any, BinaryIO, ClassVar
 
 from garex.backends.native.base import NativeFormat, register_format
-from garex.backends.native.binary import BinaryReader
+from garex.backends.native.binary import BinaryReader, safe_zlib_decompress
 from garex.errors import CorruptArchiveError
 from garex.models import ArchiveInfo, Entry
+
+
+class _SafeRpaUnpickler(pickle.Unpickler):
+    """Restricted pickle unpickler for RPA indices that forbids all global/class lookups."""
+
+    def find_class(self, module: str, name: str) -> Any:
+        raise CorruptArchiveError(
+            f"Disallowed pickle global '{module}.{name}' in RPA archive index"
+        )
 
 
 def _extract_prefix(val: Any) -> bytes:
@@ -86,7 +97,7 @@ class RpaFormat(NativeFormat):
 
     def _load_index(self, reader: BinaryReader, path: Path | None = None) -> tuple[int, dict[str, Any]]:
         """Parse RPA header, decompress index, and return (key, index_dict)."""
-        cached = getattr(reader, "_rpa_index_cache", None)
+        cached = reader.cache.get("rpa_index")
         if cached is not None:
             return cached
 
@@ -111,17 +122,17 @@ class RpaFormat(NativeFormat):
                 )
 
             reader.seek(index_offset)
-            compressed = reader.read(reader.remaining() if reader.remaining() >= 0 else -1)
+            rem = reader.remaining()
+            if rem < 0:
+                raise CorruptArchiveError(f"Cannot determine remaining RPA index size in '{name}'")
+            compressed = reader.read(rem)
+
+            raw_index = safe_zlib_decompress(compressed)
 
             try:
-                raw_index = zlib.decompress(compressed)
-            except zlib.error as ex:
-                raise CorruptArchiveError(f"Failed to decompress RPA index in '{name}': {ex}") from ex
-
-            import pickle
-
-            try:
-                index_dict = pickle.loads(raw_index, encoding="bytes")
+                index_dict = _SafeRpaUnpickler(io.BytesIO(raw_index), encoding="bytes").load()
+            except CorruptArchiveError:
+                raise
             except Exception as ex:
                 raise CorruptArchiveError(f"Failed to parse RPA pickle index in '{name}': {ex}") from ex
 
@@ -138,7 +149,7 @@ class RpaFormat(NativeFormat):
                 norm_dict[k_str.replace("\\", "/")] = val
 
             result = (key, norm_dict)
-            setattr(reader, "_rpa_index_cache", result)
+            reader.cache["rpa_index"] = result
             return result
         finally:
             reader.seek(pos)

@@ -15,6 +15,31 @@ These formats run with **zero external dependencies** across Windows, Linux, mac
 | **CatSystem2** | `INT` | `.int` | ✅ | ✅ | ✅ | *Grisaia no Kajitsu*, *Chrono Clock*, Frontwing & Windmill visual novels |
 | **NScripter** | `SAR` | `.sar` | ✅ | ✅ | ✅ | *Tsukihime (Classic)*, *Kagetsu Tohya*, Naoki Takahashi engine titles |
 | **NScripter / ONScripter** | `NSA` | `.nsa` | ✅ | ✅ | ✅ | *Higurashi When They Cry*, *Umineko When They Cry*, *Narcissu* |
+| **YU-RIS** | `YPF` | `.ypf` | ✅ | ✅ | ✅ | *G Senjou no Maou*, *Sharin no Kuni*, Akabeisoft2, CLOCKUP |
+| **AliceSoft (System 3)** | `ALD` | `.ald` | ✅ | ✅ | ✅ | *Rance 01* - *VI*, *Toushin Toshi II*, *Galzoo Island*, *Daiakuji* |
+| **AliceSoft (System 4)** | `AFA` | `.afa` | ✅ | ✅ | ✅ | *Rance* series, *Evenicle*, *Galzoo Island* |
+| **CIRCUS** | `PCK` | `.pck`, `.dat` | ✅ | ✅ | ✅ | *D.C. ~Da Capo~* series, *Suika* |
+| **Waffle / NekoSDK** | `NEKOPACK/4` | `.pak` | ✅ | ✅ | ✅ | *Maid to Majutsushi*, Waffle / NekoSDK visual novels |
+| **Majiro** | `MAJIRO` | `.arc` | ✅ | ✅ | ✅ | *Kara no Shoujo*, *Cartagra*, *Flowers* series, Innocent Grey, 5621 engine |
+| **BGI / Ethornell** | `BURIKO ARC` | `.arc` | ✅ | ✅ | ✅ | *Fortune Arterial*, *Daitoshokan no Hitsujikai*, *Tayutama*, August, Lump of Sugar |
+| **Will Co.** | `ARC/Will` | `.arc` | ✅ | ✅ | ✅ | *Sincere*, Tactics / Nexton, *One ~Kagayaku Kisetsu e~*, Pulltop early titles |
+| **Caramel BOX** | `ARC3` | `.bin`, `.ar3`, `.ac3` | ✅ | ✅ | Planned | *Otome wa Boku ni Koishiteru (Otoboku)*, *Shuumatsu Shoujo Gensou Alicematic*, *Blue Blaster* |
+| **Favorite View Point (FVP)** | `BIN/ACPXPK` | `.bin` | ✅ | ✅ | ✅ | *Wasurenagusa ~Forget-me-Not~*, *Hoshizora no Memoria*, Unison Shift, Favorite |
+| **Valkyria** | `DAT/VALKYRIA` | `.dat` | ✅ | ✅ | ✅ | *Valkyria* visual novels, classic studio titles |
+| **FFA System** | `FFA/DAT`, `FFA/JDAT`, `FFA/ARC` | `.dat`, `.lst`, `.arc` | ✅ | ✅ | ✅ | *X2: Wandering Galaxy* (*X2WIN*), Black Package visual novels |
+| **LiLiM / Le.Chocolat** | `AOS`, `AOSv2` | `.aos` | ✅ | ✅ | ✅ | LiLiM and Le.Chocolat visual novel catalog |
+| **Yuka Script** | `YKC` | `.ykc`, `.dat` | ✅ | ✅ | ✅ | Yuka script engine resource archives (`YKC001` / `YKC002`, `YKS001` scripts) |
+| **MAGES. / 5pb.** | `MPK/MAGES` | `.mpk` | ✅ | ✅ | Planned | *Steins;Gate*, *Chaos;Child*, MAGES. archives |
+| **RealLive (Voice)** | `OVK` | `.ovk`, `.nwk` | ✅ | ✅ | Planned | VisualArt's/Key *Clannad*, *Air*, *Kanon* voice packs |
+| **Silky's** | `MFG` | `.mfg`, `.mfm`, `.mfs` | ✅ | ✅ | Planned | Silky's `ALPF` resource archives |
+| **Abel** | `DAT/FPK` | `.dat` | ✅ | ✅ | Planned | Abel `FPK\0` resource archives |
+| **Nitro+ / MAGI** | `PAK/MAGI` | `.pak` | ✅ | ✅ | Planned | Nitro+ MAGI v3/v4 zlib-compressed archives |
+| **Eushully** | `ALF` | `.alf` | ✅ | ✅ | Planned | *Kamidori Alchemy Meister*, AGE Engine (`sys4ini.bin` / `sys3ini.bin` / `.AAI`) |
+| **Nitro+ (NPP)** | `NPP` | `.npp` | ✅ | ✅ | Planned | Nitro+ LZSS resource archives |
+| **Leaf / Aquaplus** | `PAK/KCAP`, `LAC`, `PAK/LAC`, `A/Leaf` | `.pak`, `.lac`, `.a` | ✅ | ✅ | Planned | Leaf KCAP v0/v1/v2, LAC (`frame_fill=0x20`), PAK/LAC & `.a` archives |
+| **Silky's (AI6WIN / Azurite / IFL)** | `ARC/AI6WIN`, `ARC/AZURITE`, `IFL` | `.arc`, `.ifl` | ✅ | ✅ | Planned | AI6WIN, Azurite & Silky's IFL visual novel archives |
+| **Abel (ADVEngine)** | `ARC/ADVENGINE` | *(no ext)* | ✅ | ✅ | Planned | Abel ADVEngine archives (`.acd` / `.cmp`) |
+| **Kogado** | `ARC/KOGADO` | `.arc` | ✅ | ✅ | Planned | Kogado engine `.arc` archives |
 
 ---
 
@@ -26,20 +51,13 @@ Over 800 visual novel formats from classic commercial studios are supported thro
 
 | Engine / Developer | Format Tag | Extension | Read / Extract | Repack | Famous Visual Novels & Studios |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **AliceSoft (System 4)** | `AFA` | `.afa` | ✅ | Planned | *Rance* series, *Evenicle* |
-| **AliceSoft (System 3/4)** | `ALD` | `.ald` | ✅ | Planned | *Galzoo Island*, classic AliceSoft catalog |
-| **CIRCUS** | `PCK`, `CRX` | `.pck`, `.crx` | ✅ | Planned | *D.C. ~Da Capo~* series |
 | **Eushully** | `ALF`, `AGF` | `.alf`, `.agf` | ✅ | Planned | *Kamidori Alchemy Meister*, AGE Engine titles |
-| **YU-RIS** | `YPF` | `.ypf` | ✅ | ✅ | *G Senjou no Maou*, *Sharin no Kuni*, Akabeisoft2, CLOCKUP |
-| **Waffle** | `PAK` | `.pak` | ✅ | ✅ | NekoSDK visual novel packages |
 | **Marmalade / Entis** | `NOA` | `.noa` | ✅ | Planned | Entis GLS visual novels |
-| **Majiro** | `MAJIRO` | `.arc` | ✅ | ✅ | *Flowers* series, Innocent Grey, 5621 engine |
 | **Yuka Script** | `YKC` | `.ykc` | ✅ | ✅ | Yuka script engine resource archives |
 | **Nitro+ (NPA)** | `NPA` | `.npa` | ✅ | ✅ | *Saya no Uta*, *Demonbane*, classic Nitro+ titles |
 | **Nitro+ / 5pb. (Mware)** | `NPA-SG`, `NPK` | `.npa`, `.npk` | ✅ | ✅ | *Steins;Gate*, *Chaos;Head*, 5pb./MAGES engine |
 | **RealLive** | `SEEN` | `.seen`, `.ovr` | ✅ | Planned | *Clannad*, *Air*, *Kanon*, VisualArt's/Key engine |
 | **SiglusEngine** | `NWA`, `G00` | `.nwa`, `.g00` | ✅ | Planned | *Rewrite*, *Summer Pockets*, VisualArt's modern engine |
-| **BGI / Ethornell** | `ARC/BGI` | `.arc` | ✅ | Planned | *Daitoshokan no Hitsujikai*, August visual novels |
 
 ### Classic & Doujin Studios
 

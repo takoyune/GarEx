@@ -6,34 +6,21 @@ the BaseBackend implementation for native operations.
 
 from __future__ import annotations
 
-import importlib
-import pkgutil
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 from garex.backends.base import BaseBackend
-from garex.backends.native.base import (
-    NativeFormat,
-    get_native_format,
-    list_native_formats,
-    probe_native_format,
-)
-from garex.backends.native.binary import BinaryReader
-from garex.errors import (
-    CorruptArchiveError,
-    GarexError,
-    UnsupportedFormatError,
-)
-from garex.models import ArchiveInfo, Entry, FormatInfo
-from garex.security import sanitize_entry_path
-
-
 from garex.backends.native.base import (
     ensure_formats_loaded,
     get_native_format,
     list_native_formats,
     probe_native_format,
 )
+from garex.backends.native.binary import BinaryReader
+from garex.errors import UnsupportedFormatError
+from garex.models import ArchiveInfo, Entry, FormatInfo
+from garex.security import sanitize_entry_path
 
 
 class NativeBackend(BaseBackend):
@@ -84,6 +71,30 @@ class NativeBackend(BaseBackend):
             for f in list_native_formats()
         ]
 
+    def read_entry(
+        self,
+        path: Path,
+        entry: Entry | str,
+        scheme: str | None = None,
+    ) -> bytes:
+        """Read a single entry directly into memory without touching the filesystem."""
+        abs_path = Path(path).resolve()
+        with BinaryReader.open_file(abs_path) as reader:
+            fmt = probe_native_format(reader)
+            if fmt is None:
+                raise UnsupportedFormatError(f"No native format recognized '{abs_path.name}'")
+
+            _, entries = fmt.list_entries(reader, abs_path)
+            target_name = entry if isinstance(entry, str) else entry.name
+            norm_entry = target_name.replace("\\", "/").lower()
+            matched = next(
+                (e for e in entries if e.name.replace("\\", "/").lower() == norm_entry),
+                None,
+            )
+            if matched is None:
+                raise KeyError(f"Entry '{target_name}' not found in archive '{abs_path.name}'")
+            return fmt.read_entry(reader, matched)
+
     def extract(
         self,
         path: Path,
@@ -93,6 +104,7 @@ class NativeBackend(BaseBackend):
         convert: bool = False,
         image_format: str = "PNG",
         audio_format: str = "WAV",
+        progress_callback: Callable[[int, int, Entry], None] | None = None,
     ) -> dict[str, Any]:
         """Extract one or all entries using native format decoder."""
         abs_path = Path(path).resolve()
@@ -104,7 +116,7 @@ class NativeBackend(BaseBackend):
             if fmt is None:
                 raise UnsupportedFormatError(f"No native format recognized '{abs_path.name}'")
 
-            info, entries = fmt.list_entries(reader, abs_path)
+            _info, entries = fmt.list_entries(reader, abs_path)
 
             targets = entries
             if entry is not None:
@@ -115,8 +127,10 @@ class NativeBackend(BaseBackend):
 
             extracted_count = 0
             total_bytes = 0
+            extracted_names: list[str] = []
+            total = len(targets)
 
-            for e in targets:
+            for idx, e in enumerate(targets, start=1):
                 target_path = sanitize_entry_path(dest_dir, e.name)
                 target_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -125,11 +139,16 @@ class NativeBackend(BaseBackend):
 
                 extracted_count += 1
                 total_bytes += len(data)
+                extracted_names.append(e.name)
+
+                if progress_callback is not None:
+                    progress_callback(idx, total, e)
 
             return {
                 "extracted_count": extracted_count,
                 "total_bytes": total_bytes,
                 "destination": str(dest_dir),
+                "entries": extracted_names,
             }
 
     def convert_image(

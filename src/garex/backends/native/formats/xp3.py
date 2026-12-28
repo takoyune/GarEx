@@ -72,11 +72,12 @@ def _read_index_buffer(reader: BinaryReader) -> bytes:
 def _parse_file_entry(
     reader: BinaryReader,
     chunk_limit: int,
-) -> tuple[Entry, list[tuple[int, int, int, bool]]] | None:
+) -> tuple[Entry, list[tuple[int, int, int, bool]], int | None] | None:
     """Parse a single 'File' container chunk from the XP3 index."""
     entry_name = ""
     unpacked_size = 0
     packed_size = 0
+    adler_hash: int | None = None
     segments: list[tuple[int, int, int, bool]] = []
 
     while reader.tell() + 12 <= chunk_limit:
@@ -105,8 +106,8 @@ def _parse_file_entry(
                 size = reader.read_i64()
                 psz = reader.read_i64()
                 segments.append((offset, size, psz, is_comp))
-        elif sec_sig == SEC_ADLR:
-            _hash = reader.read_u32()
+        elif sec_sig == SEC_ADLR and sec_size >= 4:
+            adler_hash = reader.read_u32()
 
         reader.seek(sec_next)
 
@@ -121,7 +122,7 @@ def _parse_file_entry(
         offset=first_offset,
         type="unknown",
     )
-    return entry_info, segments
+    return entry_info, segments, adler_hash
 
 
 def _build_file_chunk(
@@ -191,6 +192,7 @@ class Xp3Format(NativeFormat):
 
         entries: list[Entry] = []
         seg_cache: dict[str, list[tuple[int, int, int, bool]]] = {}
+        adlr_cache: dict[str, int] = {}
 
         while idx_reader.tell() + 12 <= idx_reader.length:
             chunk_sig = idx_reader.read_u32()
@@ -202,13 +204,16 @@ class Xp3Format(NativeFormat):
             if chunk_sig == SEC_FILE:
                 parsed = _parse_file_entry(idx_reader, chunk_next)
                 if parsed is not None:
-                    entry, segments = parsed
+                    entry, segments, adler_hash = parsed
                     entries.append(entry)
                     seg_cache[entry.name] = segments
+                    if adler_hash is not None:
+                        adlr_cache[entry.name] = adler_hash
 
             idx_reader.seek(chunk_next)
 
         reader.cache["xp3_segments"] = seg_cache
+        reader.cache["xp3_adlr"] = adlr_cache
 
         info = ArchiveInfo(
             format=self.tag,
@@ -240,7 +245,17 @@ class Xp3Format(NativeFormat):
             else:
                 chunks.append(reader.read_bytes(size))
 
-        return b"".join(chunks)
+        data = b"".join(chunks)
+        adlr_cache = reader.cache.get("xp3_adlr")
+        expected_adlr = adlr_cache.get(entry.name) if isinstance(adlr_cache, dict) else None
+        if expected_adlr:
+            actual_adlr = zlib.adler32(data) & 0xFFFFFFFF
+            if actual_adlr != expected_adlr:
+                raise CorruptArchiveError(
+                    f"XP3 Adler-32 mismatch for '{entry.name}': "
+                    f"expected 0x{expected_adlr:08x}, got 0x{actual_adlr:08x}"
+                )
+        return data
 
     def create(
         self,

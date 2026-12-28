@@ -23,9 +23,9 @@
     <strong>モダンで高速なビジュアルノベル向けアーカイブ展開・閲覧・リパックライブラリ & CLI</strong>
     <br />
     <br />
-    <strong>100 以上のエンジン・フォーマットを純 Python 化済み — 今後も継続アップデート！</strong>
+    <strong>全 4 カテゴリで 200 以上のハンドラが純 Python 化済み（全 831 フォーマットの 25%！）</strong>
     <br />
-    <strong>アーカイブ 108</strong> &middot; <strong>画像デコーダ 50</strong> &middot; <strong>外部依存ゼロ</strong> &middot; オプションブリッジで <strong>全 831 フォーマット</strong>
+    <strong>アーカイブ 122</strong> &middot; <strong>画像 65</strong> &middot; <strong>音声 12</strong> &middot; <strong>スクリプト 9/9 (100%)</strong> &middot; <strong>外部依存ゼロ</strong>
     <br />
     <br />
     <a href="docs/ENGINE_STATUS.md"><strong>対応エンジン一覧を見る »</strong></a>
@@ -40,8 +40,8 @@
 </div>
 
 > [!IMPORTANT]
-> **100 種類以上のビジュアルノベルエンジン・フォーマットが 100% 純 Python 対応！**  
-> 現在 **158 個の純 Python ネイティブハンドラ**（**アーカイブ 108 + 画像デコーダ 50**）を搭載し、Windows / Linux / macOS で**外部依存ゼロ**で動作します。今後も対応フォーマットを継続的に追加予定です。
+> **全 4 カテゴリで 200 種類以上のビジュアルノベルフォーマットが 100% 純 Python 対応！**  
+> 現在 **208 個の純 Python ネイティブハンドラ**（**アーカイブ 122 + 画像 65 + 音声 12 + スクリプト 9/9**）を搭載し、Windows / Linux / macOS で**外部依存ゼロ**で動作します。今後も対応フォーマットを継続的に追加予定です。
 
 ---
 
@@ -72,7 +72,7 @@ pip install -e ".[dev]"
 ```
 
 > [!NOTE]
-> `pip install garex` には **158 個の純 Python ネイティブハンドラ**（アーカイブ 108・画像 50）が含まれており、追加依存ゼロで動作します。オプションの Windows C# ブリッジ（`garex-bridge.exe`、`GameRes.dll`、`ArcFormats.dll`、`Formats.dat`）は **PyPI パッケージには同梱されていません**。ブリッジ専用フォーマットが必要な場合は [docs/BUILDING.md](docs/BUILDING.md) に従ってローカルビルドしてください。
+> `pip install garex` には **208 個の純 Python ネイティブハンドラ**（アーカイブ 122・画像 65・音声 12・スクリプト 9）が含まれており、追加依存ゼロで動作します。オプションの Windows C# ブリッジ（`garex-bridge.exe`、`GameRes.dll`、`ArcFormats.dll`、`Formats.dat`）は **PyPI パッケージには同梱されていません**。ブリッジ専用フォーマットが必要な場合は [docs/BUILDING.md](docs/BUILDING.md) に従ってローカルビルドしてください。
 
 ---
 
@@ -126,11 +126,11 @@ garex.replace_entries(
 
 | カテゴリ | 合計 | ネイティブ（純 Python） | ブリッジ残り | 進捗率 |
 | :--- | :---: | :---: | :---: | :---: |
-| **アーカイブ** | **466** | **108** *（108 ハンドラ）* | **358** | **23.2%** |
-| **画像デコーダ** | **293** | **50** *（標準ライブラリ PNG 出力）* | **243** | **17.1%** |
-| **音声デコーダ** | **63** | 0 | 63 | 0.0% |
-| **スクリプト** | **9** | 0 | 9 | 0.0% |
-| **合計** | **831** | **158** | **673** | **19.0%** |
+| **アーカイブ** | **466** | **122** *（122 ハンドラ）* | **344** | **26.2%** |
+| **画像デコーダ** | **293** | **65** *（標準ライブラリ PNG 出力）* | **228** | **22.2%** |
+| **音声デコーダ** | **63** | **12** *（Ogg/WAV 展開）* | **51** | **19.0%** |
+| **スクリプト** | **9** | **9** *（100% 完了！）* | **0** | **100.0%** |
+| **合計** | **831** | **208** | **623** | **25.0%** |
 
 > 主な対応エンジン: Ren'Py (`RPA`)、KiriKiri (`XP3`)、CatSystem2 (`INT`)、NScripter (`SAR`/`NSA`)、YU-RIS (`YPF`)、AliceSoft (`ALD`/`AFA`)、CIRCUS (`PCK`)、Majiro、BGI/Ethornell、Will Co./AdvHD (`ARC/Will`・`ARC/WillV2`)、LiveMaker (`DAT/vf`)、QLIE (`PACK/QLIE`)、SiglusEngine (`SIGLUS/PCK`)、Eushully (`ALF`)、Nitro+/MAGES. ほか **90 種類以上**。全一覧は [`docs/ENGINE_STATUS.md`](docs/ENGINE_STATUS.md) および [`docs/FORMAT_TRACKER.md`](docs/FORMAT_TRACKER.md) を参照してください。
 

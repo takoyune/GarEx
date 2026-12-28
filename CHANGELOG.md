@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-28
+### Added
+- **50 New Pure-Python Native Handlers Across ALL 4 Categories (`158` → `208 / 831` = `25.0%`!, zero deps)**:
+  - **Audio Layer (`audio_base.py`) + 12 Audio Decoders (`0` → `12 / 63`)**: `OWP` (RealLive), `AOG/SYS3` (Eushully), `IKM` (MicroVision), `OGGPAK` (Key), `EOG` (Crowd), `AOG` (Aoi), `BGM/SOFTPAL` (Softpal), `ESD` (TamaSoft), `OGV` (ShiinaRio), `DWV` (SysD), `UM3` (Bruns), `WST` (Ipac).
+  - **Script Layer (`script_base.py`) + ALL 9 Script Decoders (`0` → `9 / 9` = `100%`!)**: `AMP/LEAF`, `DAT/GENERIC`, `DSM/UTAGE`, `ISD`, `NScripter` (XOR `0x84`), `SCR`, `SCR/AMI`, `SCW`, `TXT`.
+  - **15 Image Decoders (`50` → `65 / 293`)**: `JBP` (8×8 IDCT/Huffman), `CP3`, `ZBM`, `KGP`, `LSG`, `DPNG` (QLIE), `BMP/RLE`, `TRI`, `CHD`, `XL24`, `B5`, `ARGB` (QLIE baseline JPEG+mask), `VRS/DO`, `IAR/IMAGE`, `CWD`.
+  - **14 Archive Handlers (`108` → `122 / 466`)**: `BIN/DXLIB`, `PX/IVORY`, `FPK/2.00`, `ARC0/WILL`, `PKG/ARCHIVE`, `DAT/CAPYBARA`, `LWG`, `SPD/SLG`, `TCD1`, `FG` (FrontWing), `IKS`, `TPF` (Huffman+LZSS), `WIP/MULTI`, `HG3` (CatSystem2).
+  - All 50 pass zero-dependency, zero-`vendor/`, stateless, strict-bounds security audits (`Security issues: []`, `Vendor ref issues: []`).
+  - Full test suite verified: `1,951 passed, 8 skipped, 0 failed` (`82.21s`).
+  - Bumped version to `0.5.0`.
+
 ## [0.4.0] - 2026-12-28
 ### Added
 - **20 New Pure-Python Native Image Decoders (Image Batches 6–8, `30` → `50` images / `158` total native handlers, zero deps)**:

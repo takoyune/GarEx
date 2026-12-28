@@ -26,9 +26,9 @@
     <strong>A modern, high-performance visual novel archive extractor, browser, and repacker.</strong>
     <br />
     <br />
-    <strong>100+ engines &amp; formats already pure Python — and actively growing!</strong>
+    <strong>200+ handlers across ALL 4 categories now pure Python — 25% of the entire 831 catalog!</strong>
     <br />
-    <strong>108 archive handlers</strong> &middot; <strong>50 image decoders</strong> &middot; <strong>zero external dependencies</strong> &middot; <strong>831 total</strong> via optional bridge
+    <strong>122 archives</strong> &middot; <strong>65 images</strong> &middot; <strong>12 audio</strong> &middot; <strong>9/9 scripts (100%)</strong> &middot; <strong>zero external dependencies</strong>
     <br />
     <br />
     <a href="docs/ENGINE_STATUS.md"><strong>Explore Supported Engines »</strong></a>
@@ -43,8 +43,8 @@
 </div>
 
 > [!IMPORTANT]
-> **100+ Visual Novel Engines & Formats Now 100% Pure Python!**  
-> GarEx currently ships **158 native pure-Python handlers** (**108 archives + 50 image decoders**) that run cross-platform on Windows, Linux, and macOS with **zero runtime dependencies** — and we are **actively porting more formats regularly**.
+> **200+ Visual Novel Formats Now 100% Pure Python (25% of All 831 Formats)!**  
+> GarEx currently ships **208 native pure-Python handlers** (**122 archives + 65 images + 12 audio + 9/9 scripts**) that run cross-platform on Windows, Linux, and macOS with **zero runtime dependencies** — and we are **actively porting more formats regularly**.
 
 <!-- TABLE OF CONTENTS -->
 <details>
@@ -119,7 +119,7 @@ pip install -e ".[dev]"
 ```
 
 > [!NOTE]
-> `pip install garex` includes all **158 pure-Python native handlers** (108 archives + 50 image decoders) with zero extra dependencies. The optional Windows C# bridge (`garex-bridge.exe`, `GameRes.dll`, `ArcFormats.dll`, `Formats.dat`) is **not bundled on PyPI** — see [docs/BUILDING.md](docs/BUILDING.md) to build it locally if you need the remaining bridge-only formats.
+> `pip install garex` includes all **208 pure-Python native handlers** (122 archives + 65 images + 12 audio + 9 scripts) with zero extra dependencies. The optional Windows C# bridge (`garex-bridge.exe`, `GameRes.dll`, `ArcFormats.dll`, `Formats.dat`) is **not bundled on PyPI** — see [docs/BUILDING.md](docs/BUILDING.md) to build it locally if you need the remaining bridge-only formats.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -217,13 +217,13 @@ Current pure-Python cross-platform porting status from [`docs/FORMAT_TRACKER.md`
 
 | Category | Total | Native (Pure Python) | Left on Bridge | Progress |
 | :--- | :---: | :---: | :---: | :---: |
-| **Archive Containers** | **466** | **108** *(108 canonical handlers)* | **358** | **23.2%** |
-| **Image Decoders** | **293** | **50** *(stdlib PNG output)* | **243** | **17.1%** |
-| **Audio Decoders** | **63** | 0 | 63 | 0.0% |
-| **Script Decoders** | **9** | 0 | 9 | 0.0% |
-| **Total Catalog** | **831** | **158** | **673** | **19.0%** |
+| **Archive Containers** | **466** | **122** *(122 canonical handlers)* | **344** | **26.2%** |
+| **Image Decoders** | **293** | **65** *(stdlib PNG output)* | **228** | **22.2%** |
+| **Audio Decoders** | **63** | **12** *(Ogg/WAV unwrap)* | **51** | **19.0%** |
+| **Script Decoders** | **9** | **9** *(100% complete!)* | **0** | **100.0%** |
+| **Total Catalog** | **831** | **208** | **623** | **25.0%** |
 
-> ✅ **108 archive handlers + 50 image decoders run 100% natively in pure Python** with zero runtime dependencies (`dependencies = []`).
+> ✅ **208 handlers across all 4 categories run 100% natively in pure Python** with zero runtime dependencies (`dependencies = []`).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

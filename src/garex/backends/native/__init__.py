@@ -17,6 +17,16 @@ from garex.backends.native.base import (
     list_native_formats,
     probe_native_format,
 )
+from garex.backends.native.audio_base import (
+    ensure_audio_decoders_loaded,
+    list_native_audio_decoders,
+    probe_native_audio,
+)
+from garex.backends.native.script_base import (
+    ensure_script_decoders_loaded,
+    list_native_script_decoders,
+    probe_native_script,
+)
 from garex.backends.native.binary import BinaryReader
 from garex.backends.native.image_base import (
     encode_png,
@@ -35,9 +45,11 @@ class NativeBackend(BaseBackend):
     def __init__(self) -> None:
         ensure_formats_loaded()
         ensure_image_decoders_loaded()
+        ensure_audio_decoders_loaded()
+        ensure_script_decoders_loaded()
 
     def probe(self, path: Path) -> dict[str, Any] | None:
-        """Probe the file with native archive and image decoders."""
+        """Probe the file with native archive, image, and audio decoders."""
         abs_path = Path(path).resolve()
         if not abs_path.is_file():
             return None
@@ -61,6 +73,24 @@ class NativeBackend(BaseBackend):
                     "description": img.description,
                     "backend": "native",
                 }
+            aud = probe_native_audio(reader)
+            if aud is not None:
+                return {
+                    "recognized": True,
+                    "format": aud.tag,
+                    "kind": aud.kind,
+                    "description": aud.description,
+                    "backend": "native",
+                }
+            scr = probe_native_script(reader)
+            if scr is not None:
+                return {
+                    "recognized": True,
+                    "format": scr.tag,
+                    "kind": scr.kind,
+                    "description": scr.description,
+                    "backend": "native",
+                }
         return None
 
     def list_entries(self, path: Path) -> tuple[ArchiveInfo, list[Entry]]:
@@ -73,9 +103,11 @@ class NativeBackend(BaseBackend):
             return fmt.list_entries(reader, abs_path)
 
     def supported_formats(self) -> list[FormatInfo]:
-        """Return all archive and image formats implemented natively."""
+        """Return all archive, image, audio, and script formats implemented natively."""
         ensure_formats_loaded()
         ensure_image_decoders_loaded()
+        ensure_audio_decoders_loaded()
+        ensure_script_decoders_loaded()
         items = [
             FormatInfo(
                 tag=f.tag,
@@ -97,6 +129,28 @@ class NativeBackend(BaseBackend):
                 status="native",
             )
             for d in list_native_image_decoders()
+        )
+        items.extend(
+            FormatInfo(
+                tag=a.tag,
+                kind=a.kind,
+                description=a.description,
+                extensions=a.extensions,
+                can_create=False,
+                status="native",
+            )
+            for a in list_native_audio_decoders()
+        )
+        items.extend(
+            FormatInfo(
+                tag=s.tag,
+                kind=s.kind,
+                description=s.description,
+                extensions=s.extensions,
+                can_create=False,
+                status="native",
+            )
+            for s in list_native_script_decoders()
         )
         return items
 
@@ -220,7 +274,27 @@ class NativeBackend(BaseBackend):
         destination: Path,
         format: str = "WAV",
     ) -> dict[str, Any]:
-        raise NotImplementedError("Native standalone audio conversion not yet ported")
+        """Convert/unwrap a native audio file (pure Python, zero dependencies)."""
+        abs_path = Path(path).resolve()
+        dest_path = Path(destination).resolve()
+        with BinaryReader.open_file(abs_path) as reader:
+            dec = probe_native_audio(reader)
+            if dec is None:
+                raise UnsupportedFormatError(
+                    f"No native audio decoder recognized '{abs_path.name}'"
+                )
+            decoded = dec.decode(reader)
+        dest_path.parent.mkdir(parents=True, exist_ok=True)
+        dest_path.write_bytes(decoded.data)
+        return {
+            "source_format": dec.tag,
+            "target_format": decoded.container.upper(),
+            "sample_rate": decoded.sample_rate,
+            "channels": decoded.channels,
+            "bits_per_sample": decoded.bits_per_sample,
+            "path": str(dest_path),
+            "bytes": len(decoded.data),
+        }
 
     def create_archive(
         self,

@@ -25,7 +25,7 @@
     <br />
     <strong>100+ 引擎与格式已实现纯 Python 原生支持 — 持续更新中！</strong>
     <br />
-    <strong>封包 108</strong> &middot; <strong>图像解码 30</strong> &middot; <strong>零外部依赖</strong> &middot; 可选桥接支持 <strong>全部 831 种格式</strong>
+    <strong>封包 108</strong> &middot; <strong>图像解码 50</strong> &middot; <strong>零外部依赖</strong> &middot; 可选桥接支持 <strong>全部 831 种格式</strong>
     <br />
     <br />
     <a href="docs/ENGINE_STATUS.md"><strong>查看支持引擎列表 »</strong></a>
@@ -41,7 +41,7 @@
 
 > [!IMPORTANT]
 > **100+ 视觉小说引擎与格式现已 100% 纯 Python 原生支持！**  
-> 目前已内置 **138 个纯 Python 原生处理器**（**108 个封包 + 30 个图像解码器**），可在 Windows / Linux / macOS 上**零外部依赖**直接运行，并仍在持续更新新增更多格式。
+> 目前已内置 **158 个纯 Python 原生处理器**（**108 个封包 + 50 个图像解码器**），可在 Windows / Linux / macOS 上**零外部依赖**直接运行，并仍在持续更新新增更多格式。
 
 ---
 
@@ -72,7 +72,7 @@ pip install -e ".[dev]"
 ```
 
 > [!NOTE]
-> `pip install garex` 内置全部 **138 个纯 Python 原生处理器**（封包 108 · 图像 30），零额外依赖即可跨平台运行。可选的 Windows C# 桥接程序（`garex-bridge.exe`、`GameRes.dll`、`ArcFormats.dll`、`Formats.dat`）**未随 PyPI 包分发**；如需其余桥接格式，请参阅 [docs/BUILDING.md](docs/BUILDING.md) 在本地构建。
+> `pip install garex` 内置全部 **158 个纯 Python 原生处理器**（封包 108 · 图像 50），零额外依赖即可跨平台运行。可选的 Windows C# 桥接程序（`garex-bridge.exe`、`GameRes.dll`、`ArcFormats.dll`、`Formats.dat`）**未随 PyPI 包分发**；如需其余桥接格式，请参阅 [docs/BUILDING.md](docs/BUILDING.md) 在本地构建。
 
 ---
 
@@ -127,10 +127,10 @@ garex.replace_entries(
 | 类别 | 总计 | 原生（纯 Python） | 剩余桥接 | 进度 |
 | :--- | :---: | :---: | :---: | :---: |
 | **封包容器** | **466** | **108** *（108 个处理器）* | **358** | **23.2%** |
-| **图像解码** | **293** | **30** *（标准库 PNG 输出）* | **263** | **10.2%** |
+| **图像解码** | **293** | **50** *（标准库 PNG 输出）* | **243** | **17.1%** |
 | **音频解码** | **63** | 0 | 63 | 0.0% |
 | **脚本解析** | **9** | 0 | 9 | 0.0% |
-| **总计** | **831** | **138** | **693** | **16.6%** |
+| **总计** | **831** | **158** | **673** | **19.0%** |
 
 > 代表性原生引擎：Ren'Py (`RPA`)、KiriKiri (`XP3`)、CatSystem2 (`INT`)、NScripter (`SAR`/`NSA`)、YU-RIS (`YPF`)、AliceSoft (`ALD`/`AFA`)、CIRCUS (`PCK`)、Majiro、BGI/Ethornell、Will Co./AdvHD (`ARC/Will`、`ARC/WillV2`)、LiveMaker (`DAT/vf`)、QLIE (`PACK/QLIE`)、SiglusEngine (`SIGLUS/PCK`)、Eushully (`ALF`)、Nitro+/MAGES. 及 **90+ 个更多封包处理器**。完整列表见 [`docs/ENGINE_STATUS.md`](docs/ENGINE_STATUS.md) 与 [`docs/FORMAT_TRACKER.md`](docs/FORMAT_TRACKER.md)。
 

@@ -23,7 +23,7 @@ from garex.errors import (
 )
 from garex.models import ArchiveInfo, Entry, FormatInfo
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "__version__",

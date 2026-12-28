@@ -545,7 +545,7 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `ALP/GAMESYSTEM` | image | alp | `GameRes.Formats.GameSystem.AlpFormat` | - | yes | yes | bridge | 'Game System' grayscale image format |
 | `ALP/MEGU` | image | alp | `GameRes.Formats.Megu.AlpFormat` | - | yes | yes | native | Masys alpha channel bitmap |
 | `AM/MAI` | image | amp, ami | `GameRes.Formats.MAI.AmFormat` | - | yes | yes | bridge | MAI image with alpha-channel |
-| `AMAP` | image | af | `GameRes.Formats.Tanuki.AmapFormat` | - | yes | yes | bridge | TanukiSoft bitmap format |
+| `AMAP` | image | af | `GameRes.Formats.Tanuki.AmapFormat` | - | yes | yes | native | TanukiSoft bitmap format |
 | `ANT` | image | ant | `GameRes.Formats.Ego.AntFormat` | - | yes | yes | native | Studio e.go! bitmap format |
 | `AO/KAGUYA` | image | sp_ | `GameRes.Formats.Kaguya.AoFormat` | - | yes | yes | bridge | KaGuYa script engine image format |
 | `AP` | image | bg_, cg_, cgw, sp_, aps, alp, prs | `GameRes.Formats.Kaguya.ApFormat` | - | yes | yes | bridge | KaGuYa script engine image format |
@@ -573,13 +573,13 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `BMP/RLE` | image | bmp | `GameRes.Formats.Interheart.BmpRleFormat` | - | yes | yes | bridge | Candy Soft RLE-compressed bitmap |
 | `BMP/uGOS` | image | bmp | `GameRes.Formats.uGOS.DetBmpFormat` | - | yes | yes | bridge | μ-GameOperationSystem compressed bitmap |
 | `BMZ` | image | bmz | `GameRes.Formats.BlackRainbow.BmzFormat` | - | yes | yes | native | Compressed bitmap format |
-| `BM_` | image | bm_, gpp, meh, gr_ | `GameRes.Formats.Bm_Format` | - | yes | yes | bridge | LZ-compressed bitmap |
+| `BM_` | image | bm_, gpp, meh, gr_ | `GameRes.Formats.Bm_Format` | - | yes | yes | native | LZ-compressed bitmap |
 | `BPC` | image | bpc | `GameRes.Formats.CsWare.BpcFormat` | - | yes | yes | bridge | C's ware bitmap format |
 | `BPIC` | image | bpic | `GameRes.Formats.Softpal.BpicFormat` | - | yes | yes | native | Softpal engine image format |
 | `BSG` | image | bsg | `GameRes.Formats.Bishop.BsgFormat` | - | yes | yes | bridge | Bishop image format |
 | `BTN/SUR` | image | btn | `GameRes.Formats.Tama.BtnFormat` | - | yes | yes | native | TamaSoft ADV system button image |
 | `C24` | image | c24 | `GameRes.Formats.Foster.C24Format` | - | yes | yes | bridge | Foster game engine image format |
-| `C25` | image | c25 | `GameRes.Formats.Foster.C25Format` | - | yes | yes | bridge | BeF game engine image format |
+| `C25` | image | c25 | `GameRes.Formats.Foster.C25Format` | - | yes | yes | native | BeF game engine image format |
 | `CB` | image | CB, CLB | `GameRes.Formats.Seraphim.SeraphCbImage` | - | yes | yes | bridge | Seraphim engine image format |
 | `CBF` | image | cbf | `GameRes.Formats.Abel.CbfFormat` | - | yes | yes | bridge | Abel image format |
 | `CF` | image | cts | `GameRes.Formats.Seraphim.SeraphCfImage` | - | yes | yes | bridge | Seraphim engine image format |
@@ -608,7 +608,7 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `CZ` | image | cz, cz0, cz1, cz3 | `GameRes.Formats.Key.CzFormat` | - | yes | yes | bridge | Key compressed image format |
 | `CompressedBG` | image | , bgi | `GameRes.Formats.BGI.CompressedBGFormat` | - | yes | yes | bridge | BGI/Ethornell compressed image format |
 | `DAT/SPEED` | image |  | `GameRes.Formats.Jikkenshitsu.SpDatFormat` | - | yes | yes | bridge | Studio Jikkenshitsu image format |
-| `DBM` | image | dbm | `GameRes.Formats.SysD.DbmFormat` | - | yes | yes | bridge | SYSD engine bitmap format |
+| `DBM` | image | dbm | `GameRes.Formats.SysD.DbmFormat` | - | yes | yes | native | SYSD engine bitmap format |
 | `DCF` | image | dcf, pcf | `GameRes.Formats.AliceSoft.DcfFormat` | - | yes | yes | bridge | AliceSoft System incremental image |
 | `DDS` | image | dds | `GameRes.Formats.DirectDraw.DdsFormat` | - | yes | yes | bridge | Direct Draw Surface format |
 | `DGC` | image | dgc | `GameRes.Formats.Dac.DgcFormat` | - | yes | yes | bridge | DAC engine image format |
@@ -664,13 +664,13 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `GR2` | image | gr2 | `GameRes.Formats.AdvSys.Gr2Format` | - | yes | yes | bridge | AdvSys engine image format |
 | `GR2/Pola` | image | gr2 | `GameRes.Formats.AdvSys.PolaFormat` | - | yes | yes | bridge | AdvSys engine compressed image format |
 | `GR3` | image | grp | `GameRes.Formats.NeXAS.GrpFormat` | - | yes | yes | bridge | NeXAS engine image format |
-| `GRA` | image | gra | `GameRes.Formats.MnoViolet.GraFormat` | - | yes | yes | bridge | M no Violet image format |
+| `GRA` | image | gra | `GameRes.Formats.MnoViolet.GraFormat` | - | yes | yes | native | M no Violet image format |
 | `GRA/VS` | image | gra | `GameRes.Formats.Kurumi.GraFormat` | - | yes | yes | native | Virgin Snow image format |
 | `GRC` | image | grc | `GameRes.Formats.Jikkenshitsu.GrcFormat` | - | yes | yes | bridge | Studio Jikkenshitsu image format |
 | `GRD` | image | grd | `GameRes.Formats.Silky.GrdFormat` | - | yes | yes | native | Silky's compressed bitmap format |
 | `GRD/SJ` | image | grd | `GameRes.Formats.Jikkenshitsu.GrdFormat` | - | yes | yes | bridge | Studio Jikkenshitsu image format |
 | `GRD/TMR-HIRO` | image | grd,  | `GameRes.Formats.TmrHiro.GrdFormat` | - | yes | yes | bridge | Tmr-Hiro ADV System image format |
-| `GRP` | image | grp | `GameRes.Formats.Amaterasu.GrpFormat` | - | yes | yes | bridge | âge proprietary image format |
+| `GRP` | image | grp | `GameRes.Formats.Amaterasu.GrpFormat` | - | yes | yes | native | âge proprietary image format |
 | `GRP/CHERRY` | image | grp | `GameRes.Formats.Cherry.GrpFormat` | - | yes | yes | bridge | Cherry Soft compressed image format |
 | `GRP/CHERRY3` | image | grp | `GameRes.Formats.Cherry.Grp3Format` | - | yes | - | bridge | Cherry Soft compressed image format |
 | `GRP/ENC` | image | grp | `GameRes.Formats.Cherry.GrpEncFormat` | - | yes | - | bridge | Cherry Soft encrypted image format |
@@ -680,7 +680,7 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `GWD` | image | gwd | `GameRes.Formats.AdvSys.GwdFormat` | - | yes | yes | bridge | AdvSys3 engine image format |
 | `GXT` | image | gxt | `GameRes.Formats.Cri.GxtFormat` | - | yes | yes | bridge | CRI Middleware image format |
 | `GYU` | image | gyu, lvg | `GameRes.Formats.ExHibit.GyuFormat` | - | yes | yes | bridge | ExHIBIT engine image format |
-| `GsPIC` | image | pic | `GameRes.Formats.Gs.PicFormat` | - | yes | yes | bridge | GsPack image format |
+| `GsPIC` | image | pic | `GameRes.Formats.Gs.PicFormat` | - | yes | yes | native | GsPack image format |
 | `HBM` | image | hbm | `GameRes.Formats.Rits.HbmFormat` | - | yes | yes | native | Rit's image format |
 | `HG2` | image | hg2 | `GameRes.Formats.CatSystem.Hg2Format` | - | yes | yes | bridge | CatSystem engine image format |
 | `HG3` | image | hg3 | `GameRes.Formats.CatSystem.Hg3Format` | - | yes | yes | bridge | CatSystem engine image format |
@@ -693,7 +693,7 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `IBM/ICE` | image | ibm | `GameRes.Formats.Ice.IbmFormat` | - | yes | yes | bridge | Ice Soft compressed bitmap |
 | `IES` | image | ies | `GameRes.Formats.BaseUnit.IesFormat` | - | yes | yes | bridge | IPAC image format |
 | `IES/RAW` | image | ies | `GameRes.Formats.BaseUnit.IesRawFormat` | - | yes | yes | bridge | IPAC image format |
-| `IGF` | image | igf | `GameRes.Formats.Silky.IgfFormat` | - | yes | yes | bridge | Silky's image format |
+| `IGF` | image | igf | `GameRes.Formats.Silky.IgfFormat` | - | yes | yes | native | Silky's image format |
 | `IMG` | image | img | `GameRes.Formats.ScrPlayer.ImgFormat` | - | yes | yes | bridge | ScrPlayer image format |
 | `IMG/BMP` | image | img | `GameRes.Formats.Lilim.ImgBmpFormat` | - | yes | yes | bridge | Lilim obfuscated bitmap |
 | `IMG/PNG` | image | img | `GameRes.Formats.Lilim.ImgPngFormat` | - | yes | yes | bridge | Lilim obfuscated image |
@@ -722,10 +722,10 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `MCG` | image | mcg | `GameRes.Formats.FC01.McgFormat` | - | yes | yes | bridge | F&C Co. image format |
 | `MCG/MEBIUS` | image | mcg, msk | `GameRes.Formats.Mebius.McgFormat` | - | yes | yes | bridge | Mebius image format |
 | `MFC` | image | mfc | `GameRes.Formats.Vitamin.MfcFormat` | - | yes | yes | bridge | Vitamin image with alpha channel |
-| `MFG` | image | mfp | `GameRes.Formats.Silky.MfgFormat` | - | yes | yes | bridge | Silky's RGB image format |
+| `MFG` | image | mfp | `GameRes.Formats.Silky.MfgFormat` | - | yes | yes | native | Silky's RGB image format |
 | `MG2` | image | mg2 | `GameRes.Formats.Valkyria.Mg2Format` | - | yes | yes | bridge | Valkyria image format |
 | `MGD/NSystem` | image | mgd | `GameRes.Formats.NSystem.MgdFormat` | - | yes | yes | bridge | NSystem image format |
-| `MGF` | image | mgf | `GameRes.Formats.Malie.MgfFormat` | - | yes | yes | bridge | Malie engine image format |
+| `MGF` | image | mgf | `GameRes.Formats.Malie.MgfFormat` | - | yes | yes | native | Malie engine image format |
 | `MGR` | image | mgr | `GameRes.Formats.Propeller.MgrFormat` | - | yes | yes | bridge | Propeller image format |
 | `MGX` | image | grx | `GameRes.Formats.UMeSoft.MgxFormat` | - | yes | yes | bridge | U-Me Soft multi-frame image |
 | `MI4` | image | mi4 | `GameRes.Formats.ShiinaRio.Mi4Format` | - | yes | yes | bridge | ShiinaRio image format |
@@ -742,14 +742,14 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `NG3` | image | ng3 | `GameRes.Formats.Basil.Ng3Format` | - | yes | yes | native | BasiL image format |
 | `NGP` | image | ngp | `GameRes.Formats.Nags.NgpFormat` | - | yes | yes | native | NAGS engine image format |
 | `OPF` | image | opf | `GameRes.Formats.HCSystem.OpfFormat` | - | yes | yes | native | hcsystem engine image format |
-| `P/4AG` | image | p | `GameRes.Formats.Xuse.P4AGFormat` | - | yes | yes | bridge | Xuse/Eternal obfuscated PNG image |
-| `PB00` | image | pb | `GameRes.Formats.Mixwill.Pb00Format` | - | yes | yes | bridge | Mixwill soft image format |
+| `P/4AG` | image | p | `GameRes.Formats.Xuse.P4AGFormat` | - | yes | yes | native | Xuse/Eternal obfuscated PNG image |
+| `PB00` | image | pb | `GameRes.Formats.Mixwill.Pb00Format` | - | yes | yes | native | Mixwill soft image format |
 | `PB2` | image | pb2 | `GameRes.Formats.Purple.Pb2Format` | - | yes | yes | bridge | CVNS engine image format |
 | `PB3` | image | pb3 | `GameRes.Formats.Purple.Pb3Format` | - | yes | yes | bridge | Purple Software image format |
 | `PBM` | image | pbm | `GameRes.Formats.Nekopunch.PbmFormat` | - | yes | yes | bridge | Studio Nekopunch compressed bitmap |
 | `PCG` | image | pcg | `GameRes.Formats.Parsley.PcgFormat` | - | yes | yes | native | Software House Parsley image format |
 | `PDT` | image | pdt | `GameRes.Formats.RealLive.PdtFormat` | - | yes | yes | bridge | AVG32 engine image format |
-| `PGA` | image | pga | `GameRes.Formats.Palette.PgaFormat` | - | yes | yes | bridge | Palette obfuscated PNG image |
+| `PGA` | image | pga | `GameRes.Formats.Palette.PgaFormat` | - | yes | yes | native | Palette obfuscated PNG image |
 | `PGD/00_C` | image | pgd | `GameRes.Formats.Softpal.Pgd00Format` | - | yes | yes | bridge | Image format used by Softpal subsidiaries |
 | `PGD/11_C` | image | pgd | `GameRes.Formats.Softpal.Pgd11Format` | - | yes | yes | bridge | Image format used by Softpal subsidiaries |
 | `PGD/GE` | image | pgd | `GameRes.Formats.Softpal.PgdGeFormat` | - | yes | yes | bridge | Image format used by Softpal subsidiaries |
@@ -784,14 +784,14 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `S25` | image | s25 | `GameRes.Formats.ShiinaRio.S25Format` | - | yes | yes | bridge | ShiinaRio image format |
 | `S5I` | image | s5i | `GameRes.Formats.Rugp.S5iFormat` | - | yes | yes | bridge | rUGP engine image format |
 | `SBI` | image | cmp | `GameRes.Formats.Vitamin.SbiFormat` | - | yes | yes | bridge | Vitamin image format |
-| `SCP` | image |  | `GameRes.Formats.Scoop.ScpFormat` | - | yes | yes | bridge | Scoop compressed bitmap |
+| `SCP` | image |  | `GameRes.Formats.Scoop.ScpFormat` | - | yes | yes | native | Scoop compressed bitmap |
 | `SG` | image | sg | `GameRes.Formats.Ivory.SgFormat` | - | yes | yes | bridge | Ivory image format |
 | `SGF` | image | sgf | `GameRes.Formats.Eternity.SgfFormat` | - | yes | yes | bridge | Eternity engine image format |
 | `SGX` | image | grx | `GameRes.Formats.UMeSoft.SgxFormat` | - | yes | - | bridge | U-Me Soft multi-frame image format |
 | `SPC` | image | spc | `GameRes.Formats.Cri.SpcFormat` | - | yes | yes | bridge | CRI MiddleWare compressed texture format |
 | `SPD` | image | spd | `GameRes.Formats.TopCat.SpdFormat` | - | yes | yes | bridge | TopCat compressed image format |
 | `SPL` | image | spl | `GameRes.Formats.Zyx.SplFormat` | - | yes | yes | bridge | Zyx tiled image format |
-| `SUR` | image | sur | `GameRes.Formats.Tama.SurFormat` | - | yes | yes | bridge | TamaSoft ADV system image |
+| `SUR` | image | sur | `GameRes.Formats.Tama.SurFormat` | - | yes | yes | native | TamaSoft ADV system image |
 | `SYG` | image | syg | `GameRes.Formats.WestVision.SygFormat` | - | yes | yes | native | Risa game platform system image |
 | `TAN` | image | tan | `GameRes.Formats.Ikura.TanFormat` | - | yes | yes | bridge | D.O. animation resource |
 | `TB1` | image | tb1 | `GameRes.Formats.TinkerBell.Tb1Format` | - | yes | yes | native | TinkerBell image format |
@@ -806,23 +806,23 @@ This table tracks all 800+ visual novel archive, image, audio, and script format
 | `TIM2` | image | tm2, ext | `GameRes.Formats.DigitalWorks.Tim2Format` | - | yes | yes | bridge | PlayStation/2 image format |
 | `TLG` | image | tlg, tlg5, tlg6 | `GameRes.Formats.KiriKiri.TlgFormat` | - | yes | yes | bridge | KiriKiri game engine image format |
 | `TRI` | image | tri | `GameRes.Formats.Triangle.TriFormat` | - | yes | yes | bridge | Triangle image format |
-| `TX` | image | tmx, tx | `GameRes.Formats.DigitalWorks.TxFormat` | - | yes | yes | bridge | Digital Works texture format |
+| `TX` | image | tmx, tx | `GameRes.Formats.DigitalWorks.TxFormat` | - | yes | yes | native | Digital Works texture format |
 | `TXT/uGOS` | image |  | `GameRes.Formats.uGOS.TxtFormat` | - | yes | yes | bridge | μ-GameOperationSystem tiled bitmap |
-| `UTAGE` | image | utage | `GameRes.Formats.Unity.Utage.UtageFormat` | - | yes | yes | bridge | Utage engine encrypted image |
+| `UTAGE` | image | utage | `GameRes.Formats.Unity.Utage.UtageFormat` | - | yes | yes | native | Utage engine encrypted image |
 | `VRS/DO` | image | vrs | `GameRes.Formats.Ikura.DoFormat` | - | yes | yes | bridge | D.O. image format |
 | `WBM` | image | wbm | `GameRes.Formats.WildBug.WbmFormat` | - | yes | yes | bridge | Wild Bug's image format |
 | `WBM/HYPATIA` | image | wbm | `GameRes.Formats.Hypatia.WbmFormat` | - | yes | yes | native | Hypatia bitmap format |
 | `WCG` | image | wcg | `GameRes.Formats.Liar.WcgFormat` | - | yes | yes | bridge | Liar-soft proprietary image format |
 | `WIP` | image | wip, wi0, msk, mos | `GameRes.Formats.Will.WipFormat` | - | yes | yes | bridge | Will Co. image format |
-| `WM2` | image | wm2 | `GameRes.Formats.FC01.Wm2Format` | - | yes | yes | bridge | F&C Co. bitmap mask |
+| `WM2` | image | wm2 | `GameRes.Formats.FC01.Wm2Format` | - | yes | yes | native | F&C Co. bitmap mask |
 | `WMK` | image | wmk | `GameRes.Formats.Cocktail.WmkFormat` | - | yes | yes | bridge | Cocktail Soft bitmap mask format |
 | `XL24` | image | bmp | `GameRes.Formats.Terios.Xl24Format` | - | yes | yes | bridge | "Pandora.box" image format |
 | `XMG` | image | xmg | `GameRes.Formats.Ikura.XmgFormat` | - | yes | yes | bridge | ZyX image format |
 | `XTX` | image | xtx | `GameRes.Formats.Cri.XtxFormat` | - | yes | yes | bridge | Xbox 360 texture format |
-| `YCG` | image | ycg | `GameRes.Formats.YuRis.YcgFormat` | - | yes | yes | bridge | YU-RIS compressed image format |
+| `YCG` | image | ycg | `GameRes.Formats.YuRis.YcgFormat` | - | yes | yes | native | YU-RIS compressed image format |
 | `YGP` | image | ygp | `GameRes.Formats.Ikura.YgpFormat` | - | yes | yes | bridge | Ikura GDL image format |
 | `YKG` | image | ykg | `GameRes.Formats.Yuka.YkgFormat` | - | yes | yes | bridge | Yuka engine image format |
-| `ZAW` | image | zaw | `GameRes.Formats.VnEngine.ZawFormat` | - | yes | yes | bridge | GEM/vnengine image format |
+| `ZAW` | image | zaw | `GameRes.Formats.VnEngine.ZawFormat` | - | yes | yes | native | GEM/vnengine image format |
 | `ZBM` | image | zbm | `GameRes.Formats.Crowd.ZbmFormat` | - | yes | yes | bridge | Crowd LZ-compressed bitmap |
 | `ZBM/BLUEGALE` | image | zbm | `GameRes.Formats.BlueGale.ZbmFormat` | - | yes | yes | bridge | BlueGale compressed image format |
 | `ZIT` | image | zit | `GameRes.Formats.Silky.ZitFormat` | - | yes | yes | bridge | Silky's image format |

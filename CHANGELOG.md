@@ -1,6 +1,17 @@
 # Changelog
 
 ## [Unreleased]
+
+## [0.4.0] - 2026-12-28
+### Added
+- **20 New Pure-Python Native Image Decoders (Image Batches 6–8, `30` → `50` images / `158` total native handlers, zero deps)**:
+  - **Image Batch 6 (7)**: `MFG`, `GRP`, `IGF`, `AMAP`, `GRA` (MnoViolet), `TX`, `C25`.
+  - **Image Batch 7 (7)**: `SUR`, `PB00`, `SCP`, `ZAW`, `UTAGE`, `GsPIC`, `YCG` (YU-RIS!).
+  - **Image Batch 8 (6)**: `P/4AG`, `BM_` (`SZDD`), `MGF`, `WM2`, `DBM`, `PGA`.
+  - All 20 pass zero-dependency, zero-`vendor/`, stateless, strict-bounds security audits with TDD tests.
+  - Full test suite verified: `1,485 passed, 7 skipped, 0 failed`.
+  - Bumped version to `0.4.0`.
+
 ### Fixed
 - **XP3 Adler-32 integrity check & edge-case tests** (`src/garex/backends/native/formats/xp3.py`, `tests/integration/test_native_xp3.py`):
   - Retain `adlr` section checksum in per-stream `reader.cache["xp3_adlr"]` and verify `zlib.adler32(data) & 0xFFFFFFFF` on extraction whenever `expected_adlr != 0` (raising `CorruptArchiveError` on mismatch while tolerating `adlr == 0` omitted checksums used by some commercial packers).

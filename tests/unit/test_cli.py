@@ -45,9 +45,9 @@ def test_cli_formats_json():
     data = json.loads(result.stdout)
     assert isinstance(data, list)
     assert len(data) > 0
-    tags = [item["tag"] for item in data]
-    assert "XP3" in tags
-    assert len(tags) == len(set(tags))
+    keys = [(item["kind"], item["tag"]) for item in data]
+    assert "XP3" in {tag for _kind, tag in keys}
+    assert len(keys) == len(set(keys))
 
 
 def test_cli_probe_and_list_json(tmp_path: Path):

@@ -111,6 +111,9 @@ cd GarEx
 pip install -e ".[dev]"
 ```
 
+> [!NOTE]
+> `pip install garex` includes all **138 pure-Python native handlers** (108 archives + 30 image decoders) with zero extra dependencies. The optional Windows C# bridge (`garex-bridge.exe`, `GameRes.dll`, `ArcFormats.dll`, `Formats.dat`) is **not bundled on PyPI** — see [docs/BUILDING.md](docs/BUILDING.md) to build it locally if you need the remaining bridge-only formats.
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---

@@ -64,6 +64,9 @@ cd GarEx
 pip install -e ".[dev]"
 ```
 
+> [!NOTE]
+> `pip install garex` には **138 個の純 Python ネイティブハンドラ**（アーカイブ 108・画像 30）が含まれており、追加依存ゼロで動作します。オプションの Windows C# ブリッジ（`garex-bridge.exe`、`GameRes.dll`、`ArcFormats.dll`、`Formats.dat`）は **PyPI パッケージには同梱されていません**。ブリッジ専用フォーマットが必要な場合は [docs/BUILDING.md](docs/BUILDING.md) に従ってローカルビルドしてください。
+
 ---
 
 ## クイックスタート

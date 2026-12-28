@@ -1,6 +1,11 @@
 # Changelog
 
 ## [Unreleased]
+### Fixed
+- **XP3 Adler-32 integrity check & edge-case tests** (`src/garex/backends/native/formats/xp3.py`, `tests/integration/test_native_xp3.py`):
+  - Retain `adlr` section checksum in per-stream `reader.cache["xp3_adlr"]` and verify `zlib.adler32(data) & 0xFFFFFFFF` on extraction whenever `expected_adlr != 0` (raising `CorruptArchiveError` on mismatch while tolerating `adlr == 0` omitted checksums used by some commercial packers).
+  - Added tests for non-ASCII UTF-16LE filenames (`シナリオ/日本語テスト_桜.ks`), 0-byte files, incompressible raw segments, Adler-32 tamper detection, `../` path traversal blocking (`UnsafePathError`), and corrupt header/index variants.
+  - Verified against 20 real commercial `.xp3` files (`ok=16, encrypted=4, adlr_mismatch=0, other=0`) and `pytest` (`13 passed`).
 
 ## [0.3.0] - 2026-12-28
 ### Added

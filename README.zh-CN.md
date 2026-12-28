@@ -22,7 +22,10 @@
   <p align="center">
     <strong>现代、高性能的视觉小说封包浏览、解包与重打包库及 CLI 工具</strong>
     <br />
-    <strong>138 个纯 Python 原生处理器</strong>（封包 108 · 图像 30，零外部依赖） &middot; 通过通用桥接支持 <strong>全部 831 种格式</strong>
+    <br />
+    <strong>100+ 引擎与格式已实现纯 Python 原生支持 — 持续更新中！</strong>
+    <br />
+    <strong>封包 108</strong> &middot; <strong>图像解码 30</strong> &middot; <strong>零外部依赖</strong> &middot; 可选桥接支持 <strong>全部 831 种格式</strong>
     <br />
     <br />
     <a href="docs/ENGINE_STATUS.md"><strong>查看支持引擎列表 »</strong></a>
@@ -35,6 +38,10 @@
     <a href="https://github.com/TakoYune/GarEx/issues/new?labels=enhancement">请求新格式</a>
   </p>
 </div>
+
+> [!IMPORTANT]
+> **100+ 视觉小说引擎与格式现已 100% 纯 Python 原生支持！**  
+> 目前已内置 **138 个纯 Python 原生处理器**（**108 个封包 + 30 个图像解码器**），可在 Windows / Linux / macOS 上**零外部依赖**直接运行，并仍在持续更新新增更多格式。
 
 ---
 

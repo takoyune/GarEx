@@ -22,7 +22,10 @@
   <p align="center">
     <strong>モダンで高速なビジュアルノベル向けアーカイブ展開・閲覧・リパックライブラリ & CLI</strong>
     <br />
-    <strong>138 個の純 Python ネイティブハンドラ</strong>（アーカイブ 108・画像 30、外部依存ゼロ） &middot; ユニバーサルブリッジ経由で <strong>全 831 フォーマット</strong> に対応
+    <br />
+    <strong>100 以上のエンジン・フォーマットを純 Python 化済み — 今後も継続アップデート！</strong>
+    <br />
+    <strong>アーカイブ 108</strong> &middot; <strong>画像デコーダ 30</strong> &middot; <strong>外部依存ゼロ</strong> &middot; オプションブリッジで <strong>全 831 フォーマット</strong>
     <br />
     <br />
     <a href="docs/ENGINE_STATUS.md"><strong>対応エンジン一覧を見る »</strong></a>
@@ -35,6 +38,10 @@
     <a href="https://github.com/TakoYune/GarEx/issues/new?labels=enhancement">フォーマット要望</a>
   </p>
 </div>
+
+> [!IMPORTANT]
+> **100 種類以上のビジュアルノベルエンジン・フォーマットが 100% 純 Python 対応！**  
+> 現在 **138 個の純 Python ネイティブハンドラ**（**アーカイブ 108 + 画像デコーダ 30**）を搭載し、Windows / Linux / macOS で**外部依存ゼロ**で動作します。今後も対応フォーマットを継続的に追加予定です。
 
 ---
 

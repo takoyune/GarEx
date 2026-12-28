@@ -25,7 +25,10 @@
   <p align="center">
     <strong>A modern, high-performance visual novel archive extractor, browser, and repacker.</strong>
     <br />
-    <strong>138 pure-Python native handlers</strong> (108 archives &middot; 30 images, zero deps) &middot; <strong>831 total formats</strong> via universal bridge
+    <br />
+    <strong>100+ engines &amp; formats already pure Python — and actively growing!</strong>
+    <br />
+    <strong>108 archive handlers</strong> &middot; <strong>30 image decoders</strong> &middot; <strong>zero external dependencies</strong> &middot; <strong>831 total</strong> via optional bridge
     <br />
     <br />
     <a href="docs/ENGINE_STATUS.md"><strong>Explore Supported Engines »</strong></a>
@@ -38,6 +41,10 @@
     <a href="https://github.com/TakoYune/GarEx/issues/new?labels=enhancement">Request Format</a>
   </p>
 </div>
+
+> [!IMPORTANT]
+> **100+ Visual Novel Engines & Formats Now 100% Pure Python!**  
+> GarEx currently ships **138 native pure-Python handlers** (**108 archives + 30 image decoders**) that run cross-platform on Windows, Linux, and macOS with **zero runtime dependencies** — and we are **actively porting more formats regularly**.
 
 <!-- TABLE OF CONTENTS -->
 <details>

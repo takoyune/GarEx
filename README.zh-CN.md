@@ -64,6 +64,9 @@ cd GarEx
 pip install -e ".[dev]"
 ```
 
+> [!NOTE]
+> `pip install garex` 内置全部 **138 个纯 Python 原生处理器**（封包 108 · 图像 30），零额外依赖即可跨平台运行。可选的 Windows C# 桥接程序（`garex-bridge.exe`、`GameRes.dll`、`ArcFormats.dll`、`Formats.dat`）**未随 PyPI 包分发**；如需其余桥接格式，请参阅 [docs/BUILDING.md](docs/BUILDING.md) 在本地构建。
+
 ---
 
 ## 快速开始
